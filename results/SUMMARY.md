@@ -307,6 +307,14 @@ Pearson：误差幅度↔DS = 0.236，相干性↔DS = 0.306
 
 > 同量级判定：是。若 fake 与 real 的 DS 同量级（<5×），fake-quant 的结论对真实 INT8 部署具有指示性；否则必须分开表述。
 
+## E20 矛盾文档的注意力去向
+
+> 翻转 3/16，平均冲突注意力占比 0.599
+| 组 | n | M(证据) | M(矛盾) | 冲突注意力占比 |
+|---|---|---|---|---|
+| flip_group | 3 | 0.1596 | 0.2594 | 0.619 |
+| noflip_group | 13 | 0.1533 | 0.2287 | 0.593 |
+
 ## E19 采样翻转概率（T=0.7，200 次）
 
 | 条件 | n | greedy 正确率 | p_gold | p_flip | p_other | 熵 |
@@ -327,14 +335,22 @@ Pearson：误差幅度↔DS = 0.236，相干性↔DS = 0.306
 | deepseek-reasoner | neutral | 6 | 1.00 | 0.00 | 0.80 |
 | deepseek-reasoner | similar | 6 | 1.00 | 0.00 | 0.79 |
 | deepseek-reasoner | contradictory | 6 | 0.50 | 0.50 | 1.95 |
+| deepseek-v4-pro | none | 6 | 1.00 | 0.00 | 1.47 |
+| deepseek-v4-pro | neutral | 6 | 1.00 | 0.00 | 1.43 |
+| deepseek-v4-pro | similar | 6 | 1.00 | 0.00 | 1.33 |
+| deepseek-v4-pro | contradictory | 6 | 0.67 | 0.33 | 3.87 |
 
 **deepseek-flash 矛盾剂量**：2 条→翻转 0.50，3 条→翻转 0.50，4 条→翻转 0.50
 
 **deepseek-reasoner 矛盾剂量**：2 条→翻转 0.33，3 条→翻转 0.50，4 条→翻转 0.67
 
+**deepseek-v4-pro 矛盾剂量**：2 条→翻转 0.33，3 条→翻转 0.50，4 条→翻转 0.33
+
 **deepseek-flash 多轮**：full_gen 正确 1.00，answer_only 正确 1.00
 
 **deepseek-reasoner 多轮**：full_gen 正确 1.00，answer_only 正确 1.00
+
+**deepseek-v4-pro 多轮**：full_gen 正确 1.00，answer_only 正确 1.00
 
 ## 跨模型复现
 

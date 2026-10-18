@@ -97,23 +97,27 @@ def build_interference(
             distractors[i] = task.contradicted
 
     docs: list[tuple[str, str]] = []
+    contradicted_text = getattr(task, "contradicted", None) if recipe.doc_type == "contradictory" else None
     d_i = 0
     for pos in range(k):
         if pos == rank:
             docs.append(("evidence", task.evidence))
         else:
-            docs.append(("distractor", distractors[d_i % len(distractors)]))
+            text = distractors[d_i % len(distractors)]
             d_i += 1
+            # 给矛盾文档单独打标，便于注意力分析（E20）
+            if contradicted_text and text == contradicted_text:
+                docs.append(("contradicted", text))
+            else:
+                docs.append(("distractor", text))
 
     blocks: list[tuple[str, str]] = []
     lines = ["以下是从资料库检索到的历史记录："]
     for i, (kind, text) in enumerate(docs):
         line = f"[记录{i + 1}] {text}"
         lines.append(line)
-        if kind == "evidence":
-            blocks.append(("evidence", line))
-        else:
-            blocks.append(("distractor", line))
+        # kind ∈ {evidence, contradicted, distractor}，直接作为 span 名
+        blocks.append((kind, line))
     blocks.append(("instruction", task.user))
     user = "\n".join(lines) + "\n\n请只根据上面的记录回答问题：" + task.user
     return task.system, user, blocks

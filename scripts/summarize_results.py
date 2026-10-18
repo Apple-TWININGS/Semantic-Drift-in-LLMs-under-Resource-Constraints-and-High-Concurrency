@@ -556,6 +556,21 @@ def main() -> None:
         if verdict:
             parts.append(f"\n> 同量级判定：{'是' if verdict.get('same_order') else '否'}。{verdict.get('note','')}")
 
+    e20 = jload("e20_attention_conflict", "summary.json")
+    if e20.get("n"):
+        parts.append("\n## E20 矛盾文档的注意力去向\n")
+        rows = []
+        for grp in ("flip_group", "noflip_group"):
+            v = e20.get(grp) or {}
+            rows.append([
+                grp, str(v.get("n", 0)),
+                fmt(v.get("mass_evidence") or 0, 4),
+                fmt(v.get("mass_contradicted") or 0, 4),
+                fmt(v.get("conflict_share") or 0, 3),
+            ])
+        parts.append(f"> 翻转 {e20.get('n_flip')}/{e20.get('n')}，平均冲突注意力占比 {fmt(e20.get('mean_conflict_share', 0), 3)}")
+        parts.append(table(["组", "n", "M(证据)", "M(矛盾)", "冲突注意力占比"], rows))
+
     e19 = jload("e19_sampling", "summary.json")
     if e19.get("by_cond"):
         parts.append("\n## E19 采样翻转概率（T=0.7，200 次）\n")

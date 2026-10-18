@@ -35,8 +35,25 @@ DOSE_TASKS = 6
 MULTI_TASKS = 6
 
 
+PROVIDER_ENV = {
+    "openai": "OPENAI_API_KEY",
+    "anthropic": "ANTHROPIC_API_KEY",
+    "gemini": "GEMINI_API_KEY",
+    "google": "GEMINI_API_KEY",
+    "groq": "GROQ_API_KEY",
+    "openrouter": "OPENROUTER_API_KEY",
+    "github": "GITHUB_TOKEN",
+    "moonshot": "MOONSHOT_API_KEY",
+    "kimi": "MOONSHOT_API_KEY",
+    "zhipu": "ZHIPU_API_KEY",
+    "glm": "ZHIPU_API_KEY",
+    "ark": "ARK_API_KEY",
+    "doubao": "ARK_API_KEY",
+}
+
+
 def _creds(provider: str) -> str:
-    env = f"{provider.upper()}_API_KEY"
+    env = PROVIDER_ENV.get(provider.lower(), f"{provider.upper()}_API_KEY")
     if os.environ.get(env):
         return os.environ[env]
     p = pathlib.Path.home() / ".dsh" / ".credentials.yaml"
@@ -81,15 +98,29 @@ def _parse_answer(text: str, candidates: tuple[str, ...]) -> int | None:
 
 def call(client, model: str, msgs, max_tokens: int = 12, logprobs: bool = False) -> dict:
     t0 = time.time()
-    kw = dict(
-        model=model,
-        messages=msgs,
-        max_tokens=max_tokens,
-        temperature=0,
-    )
+    base = dict(model=model, messages=msgs, temperature=0)
+    attempts = [
+        {**base, "max_tokens": max_tokens},
+        {**base, "max_completion_tokens": max_tokens},
+        {"model": model, "messages": msgs, "max_tokens": max_tokens},  # 去掉 temperature
+        {"model": model, "messages": msgs, "max_completion_tokens": max_tokens},
+    ]
     if logprobs:
-        kw.update(logprobs=True, top_logprobs=5)
-    r = client.chat.completions.create(**kw)
+        attempts[0].update(logprobs=True, top_logprobs=5)
+    last_err = None
+    r = None
+    for kw in attempts:
+        try:
+            r = client.chat.completions.create(**kw)
+            break
+        except Exception as exc:  # noqa: BLE001 - 厂商参数差异很杂
+            last_err = exc
+            msg = str(exc).lower()
+            retriable = any(s in msg for s in ("max_tokens", "temperature", "unsupported", "invalid"))
+            if not retriable:
+                raise
+    if r is None:
+        raise last_err  # type: ignore[misc]
     latency = time.time() - t0
     text = r.choices[0].message.content or ""
     out = {
@@ -114,11 +145,17 @@ def main() -> None:
     ap.add_argument("--max-tokens", type=int, default=12)
     ap.add_argument("--tag", default=None)
     ap.add_argument("--tasks", type=int, default=12)
+    ap.add_argument("--check", action="store_true", help="只验证凭据并列出模型")
     args = ap.parse_args()
 
     from openai import OpenAI
 
     client = OpenAI(api_key=_creds(args.provider), base_url=args.base_url)
+    if args.check:
+        ids = [m.id for m in client.models.list().data]
+        print(f"OK {args.provider} @ {args.base_url}: {len(ids)} models")
+        print("sample:", sorted(ids)[:20])
+        return
     tag = args.tag or args.model.replace("/", "_")
     out_dir = results_path("api_blackbox", tag)
     out_dir.mkdir(parents=True, exist_ok=True)

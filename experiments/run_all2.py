@@ -29,6 +29,7 @@ import e15_multiturn
 import e16_history_policy
 import e17_realquant
 import e19_sampling
+import e20_attention_conflict
 import report2
 
 STAGES = {
@@ -44,6 +45,7 @@ STAGES = {
     "e16": ("E16 历史保留策略", e16_history_policy.main),
     "e17": ("E17 真实 INT8 vs fake-quant", e17_realquant.main),
     "e19": ("E19 采样翻转概率", e19_sampling.main),
+    "e20": ("E20 矛盾注意力", e20_attention_conflict.main),
     "fig": ("v2 出图", report2.main),
 }
 

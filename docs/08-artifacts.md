@@ -25,6 +25,7 @@
 | E17 | 真实 INT8 kernel vs fake-quant | `results/e17_realquant/` | `python experiments/e17_realquant.py` | ~4min |
 | E18 | 托管大模型黑盒外部效度（DeepSeek-Flash / reasoner） | `results/api_blackbox/<tag>/` | `python experiments/api_blackbox.py --model deepseek-chat --tag deepseek-flash` | ~2min / 9k tokens |
 | E19 | 采样翻转概率（greedy 低估检验） | `results/e19_sampling/` | `python experiments/e19_sampling.py` | ~1min |
+| E20 | 矛盾文档注意力去向 | `results/e20_attention_conflict/` | `python experiments/e20_attention_conflict.py` | ~1min |
 | 跨模型 | 机制在 3 个模型上是否复现 | `results/crossmodel/` | `run_all2.py --only cross` | ~8min |
 
 ## 每个 rows.jsonl 的列（关键字段）
