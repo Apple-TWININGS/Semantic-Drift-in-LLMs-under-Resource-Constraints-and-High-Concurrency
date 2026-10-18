@@ -26,17 +26,17 @@ v2 的目标是把三个现象分别推进到**能经受反例、统计检验与
 - 产物：`results/e7_kv_mechanism/{rows.jsonl,summary.json}`，图 `fig7_channels.png`
 
 ### E8 语义漂移临界点 ✅
-- 剂量 0–20（步长 2）× 5 个任务族 × 4 实例；证据排名 0/中/末
+- 剂量 0–20（步长 2）× 5 个任务族 × 6 实例（29 个参考答对）；证据排名 0/中/末
 - 模型：M1(剂量) / M2(margin) / M3(剂量+margin) / M4(+交互)，按任务分组 5 折
 - 产物：`results/e8_threshold/{rows.jsonl,summary.json}`，图 `fig8_dose_response.png`
 
 ### E9 交互效应 ✅
-- 网格：KV 精度 {fp32, int8, int4} × 噪声剂量 {0, 6, 12} × 15 任务
+- 网格：KV 精度 {fp32, int8, int4} × 噪声剂量 {0, 6, 12} × 14 个参考答对任务
 - 比较 M1 可加 / M2 交互 / M3 margin+交互（留出 AUC）
 - 产物：`results/e9_interaction/{rows.jsonl,summary.json}`，图 `fig9_interaction.png`
 
 ### E10 四类干扰 ✅
-- 中性 / 相似 / 矛盾 × 证据排名（第 1 / 中 / 末）× 12 任务
+- 中性 / 相似 / 矛盾 × 证据排名（第 1 / 中 / 末）× 23 个参考答对任务
 - 产物：`results/e10_interference/{rows.jsonl,summary.json}`，图 `fig10_interference.png`
 
 ### E11 部署层 ✅（CPU 代理）

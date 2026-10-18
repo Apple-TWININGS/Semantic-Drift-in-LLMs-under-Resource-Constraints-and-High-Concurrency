@@ -15,8 +15,8 @@
     },
     "generation": {
       "n": 4,
-      "jsd_mean": 0.68995,
-      "jsd_max": 0.693096,
+      "jsd_mean": 0.691154,
+      "jsd_max": 0.6931,
       "bitwise_equal_rate": 0.0,
       "first_token_correct_rate": 1.0,
       "stopped_with_eos_rate": 0.0

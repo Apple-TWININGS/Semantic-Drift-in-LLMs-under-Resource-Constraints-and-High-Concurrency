@@ -226,10 +226,15 @@ GENERATORS = {
 
 
 def build_tasks(per_family: int = 6, seed: int = 20260419) -> list[GenTask]:
-    """生成任务集；id 里带序号，便于按实例做留出划分。"""
-    rng = random.Random(seed)
+    """生成任务集；id 里带序号，便于按实例做留出划分。
+
+    **每个族用独立 RNG**（种子由 seed+族名派生）：这样 `multihop_0` 在任何
+    `per_family` 下都是同一道题，实验结果才可跨实验对齐。
+    （早期版本共用一个 RNG 流，导致 per_family 改变时所有族的实例都变——已修。）
+    """
     out: list[GenTask] = []
     for family, gen in GENERATORS.items():
+        rng = random.Random(f"{seed}|{family}")
         for i in range(per_family):
             out.append(gen(rng, i))
     return out
@@ -321,9 +326,9 @@ EN_GENERATORS = {
 
 
 def build_tasks_en(per_family: int = 4, seed: int = 20260419) -> list[GenTask]:
-    rng = random.Random(seed)
     out: list[GenTask] = []
     for family, gen in EN_GENERATORS.items():
+        rng = random.Random(f"{seed}|en|{family}")
         for i in range(per_family):
             out.append(gen(rng, i))
     return out

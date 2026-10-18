@@ -1,5 +1,5 @@
 {
-  "n_rows": 56,
+  "n_rows": 64,
   "constraints": {
     "ds_max": 0.2,
     "accuracy_min": 0.0
@@ -11,80 +11,80 @@
       "kv_bits": 8,
       "granularity": "per_token",
       "retrieval_k": 2,
-      "n_ctx": 114.4,
-      "accuracy": 0.857,
-      "ds_cand": 0.0616,
-      "cost": 29373.7
+      "n_ctx": 113.8,
+      "accuracy": 1.0,
+      "ds_cand": 0.0454,
+      "cost": 29200.0
     },
     {
       "config": "kv8_per_token_k6",
       "kv_bits": 8,
       "granularity": "per_token",
       "retrieval_k": 6,
-      "n_ctx": 231.4,
-      "accuracy": 0.714,
-      "ds_cand": 0.0976,
-      "cost": 59485.7
+      "n_ctx": 230.8,
+      "accuracy": 0.625,
+      "ds_cand": 0.1028,
+      "cost": 59312.0
     },
     {
       "config": "kv8_per_tensor_k2",
       "kv_bits": 8,
       "granularity": "per_tensor",
       "retrieval_k": 2,
-      "n_ctx": 114.4,
-      "accuracy": 0.857,
-      "ds_cand": 0.0674,
-      "cost": 29373.7
+      "n_ctx": 113.8,
+      "accuracy": 0.875,
+      "ds_cand": 0.0409,
+      "cost": 29200.0
     },
     {
       "config": "kv8_per_tensor_k6",
       "kv_bits": 8,
       "granularity": "per_tensor",
       "retrieval_k": 6,
-      "n_ctx": 231.4,
-      "accuracy": 0.857,
-      "ds_cand": 0.0676,
-      "cost": 59485.7
+      "n_ctx": 230.8,
+      "accuracy": 0.625,
+      "ds_cand": 0.0974,
+      "cost": 59312.0
     },
     {
       "config": "kv4_per_token_k2",
       "kv_bits": 4,
       "granularity": "per_token",
       "retrieval_k": 2,
-      "n_ctx": 114.4,
-      "accuracy": 0.714,
-      "ds_cand": 0.298,
-      "cost": 14726.9
+      "n_ctx": 113.8,
+      "accuracy": 0.375,
+      "ds_cand": 0.3808,
+      "cost": 14640.0
     },
     {
       "config": "kv4_per_token_k6",
       "kv_bits": 4,
       "granularity": "per_token",
       "retrieval_k": 6,
-      "n_ctx": 231.4,
-      "accuracy": 0.286,
-      "ds_cand": 0.4563,
-      "cost": 29862.9
+      "n_ctx": 230.8,
+      "accuracy": 0.375,
+      "ds_cand": 0.3327,
+      "cost": 29776.0
     },
     {
       "config": "kv4_per_tensor_k2",
       "kv_bits": 4,
       "granularity": "per_tensor",
       "retrieval_k": 2,
-      "n_ctx": 114.4,
-      "accuracy": 0.286,
-      "ds_cand": 0.4292,
-      "cost": 14726.9
+      "n_ctx": 113.8,
+      "accuracy": 0.375,
+      "ds_cand": 0.3872,
+      "cost": 14640.0
     },
     {
       "config": "kv4_per_tensor_k6",
       "kv_bits": 4,
       "granularity": "per_tensor",
       "retrieval_k": 6,
-      "n_ctx": 231.4,
-      "accuracy": 0.143,
-      "ds_cand": 0.4171,
-      "cost": 29862.9
+      "n_ctx": 230.8,
+      "accuracy": 0.375,
+      "ds_cand": 0.4073,
+      "cost": 29776.0
     }
   ],
   "pareto_frontier": [
@@ -93,10 +93,10 @@
       "kv_bits": 8,
       "granularity": "per_token",
       "retrieval_k": 2,
-      "n_ctx": 114.4,
-      "accuracy": 0.857,
-      "ds_cand": 0.0616,
-      "cost": 29373.7
+      "n_ctx": 113.8,
+      "accuracy": 1.0,
+      "ds_cand": 0.0454,
+      "cost": 29200.0
     }
   ],
   "best_accuracy": {
@@ -104,19 +104,19 @@
     "kv_bits": 8,
     "granularity": "per_token",
     "retrieval_k": 2,
-    "n_ctx": 114.4,
-    "accuracy": 0.857,
-    "ds_cand": 0.0616,
-    "cost": 29373.7
+    "n_ctx": 113.8,
+    "accuracy": 1.0,
+    "ds_cand": 0.0454,
+    "cost": 29200.0
   },
   "cheapest_feasible": {
     "config": "kv8_per_token_k2",
     "kv_bits": 8,
     "granularity": "per_token",
     "retrieval_k": 2,
-    "n_ctx": 114.4,
-    "accuracy": 0.857,
-    "ds_cand": 0.0616,
-    "cost": 29373.7
+    "n_ctx": 113.8,
+    "accuracy": 1.0,
+    "ds_cand": 0.0454,
+    "cost": 29200.0
   }
 }

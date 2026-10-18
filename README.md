@@ -46,6 +46,7 @@ rather than a single headline number.
 | 4 | Neutral noise vs. *similar* vs. *contradictory* evidence | E10 | `results/e10_interference/` | ✅ |
 | 5 | Does the drift survive batching / KV-cache / generation? | E11 | `results/e11_deployment/` | ✅ (CPU lower bound) |
 | 6 | Cheapest deployment config under accuracy + drift constraints | E12 | `results/e12_pareto/` | ✅ |
+| 6b | Does reference `margin` predict flipping? | E13 | `results/flip_prediction/` | ✅ (it does not) |
 | 7 | Does the mechanism replicate on other models? | crossmodel | `results/crossmodel/` | ⚠️ partial (see caveat) |
 | — | v1 baseline (numerics, context, repetition, conflict, entropy) | E1–E6 | `results/e1..e6` | ✅ |
 
@@ -62,36 +63,36 @@ Same 4-bit budget, three different targets — the drift separates by **what the
 
 | target | DS (candidate JSD) | interpretation |
 |---|---|---|
-| only K (`k_int4`) | **0.654** | errors enter the **attention score** path |
-| only V (`v_int4`) | 0.274 | errors enter the **value** path |
-| K+V (`kv_int4`) | 0.680 | both |
+| only K (`k_int4`) | **0.663** | errors enter the **attention score** path |
+| only V (`v_int4`) | 0.304 | errors enter the **value** path |
+| K+V (`kv_int4`) | 0.678 | both |
 
-`k_int4 ≈ kv_int4 > v_int4`: the score path dominates by **2.4×** (n=26 tasks). Granularity (per-token vs per-channel vs
+`k_int4 ≈ kv_int4 > v_int4`: the score path dominates by **2.2×** (n=29 tasks). Granularity (per-token vs per-channel vs
 per-tensor) changes the error's cross-position structure but screens off much less than the
-K-vs-V split — and `err_norm` / `coherence` alone barely predict DS (R²=0.029, n=260),
+K-vs-V split — and `err_norm` / `coherence` together explain only ~10% of DS variance (R²=0.099, n=290),
 which is reported as a negative result rather than a success.
 
 **Layer localization** is the second mechanism result: quantizing only layers 0–7 gives
-DS=0.586, layers 8–15 gives 0.378, layers 16–23 gives only 0.270 — with nearly identical error
+DS=0.585, layers 8–15 gives 0.403, layers 16–23 gives only 0.294 — with nearly identical error
 magnitudes (0.186 / 0.160 / 0.166). Early layers carry the attention structure that later layers
 inherit, consistent with the pivot-token account (IntactKV).
 
 ### 2. Neutral dilution almost never flips the answer (E8); contradiction does (E10)
 
-234 dose interventions (5 families × 4 instances × 11 doses, plus an evidence-rank sweep) produced
-only **12 flips (5.1%)**, all concentrated in the two-hop family, with **no monotone dose–response**.
+355 dose interventions (5 families × 6 instances × 11 doses, plus an evidence-rank sweep) produced
+**zero flips**. Neutral distractor text dilutes attention mass (7.4×) without ever changing the decision.
 Once the reference condition actually contains the evidence, neutral distractor text dilutes
 attention mass (7.4×) without changing the decision.
 
-What does flip answers is **contradictory evidence**: 19% flip vs 0% (neutral) vs 0% (similar)
-vs 0% (none), with a 8.8× larger margin loss (+4.32 vs +0.49) — while the model pays *more*
-attention to the evidence (0.114 vs 0.078). The failure is in conflict resolution, not retrieval. v1's "noise flips the
+What does flip answers is **contradictory evidence**: 14% flip vs 1% (neutral) / 3% (similar) /
+0% (none), with a **2.7×** larger margin loss (+3.38 vs +1.24) — while the model pays *more*
+attention to the evidence (0.116 vs 0.079). The failure is in conflict resolution, not retrieval. v1's "noise flips the
 answer" claim came from bare-question prompts without an evidence document; see
 [`docs/05-findings.md`](docs/05-findings.md) F2/F4 for the correction.
 
 ### 3. No super-additive interaction between precision and noise (E9)
 
-Leave-out-task AUC: additive model **0.929** > interaction model 0.909 > margin+interaction 0.855.
+Leave-out-task AUC: interaction **0.907** ≈ additive 0.896 > margin+interaction 0.892 (CIs overlap).
 Precision is the main driver (int4 flips 46% at zero noise), and adding noise on top only moves it
 to 62%. The "two harmless factors become lethal together" story is not supported by this grid.
 
@@ -117,13 +118,13 @@ explain more variance than the three factors combined. v2 replaces it with a **t
 
 ### 7. Flip prediction: trauma intensity beats reference margin (E13)
 
-Pooled over 629 rows from E7/E9/E10, leave-out-task 5-fold CV gives:
+Pooled over 738 rows from E7/E9/E10, leave-out-task 5-fold CV gives:
 
 | model | features | held-out AUC | Brier |
 |---|---|---|---|
-| M1 | `margin_ref` only | **0.489** | 0.225 |
-| M2 | `kv_err_norm` + `n_conflict` | **0.798** | 0.169 |
-| M3 | margin + trauma + dose | 0.774 | 0.174 |
+| M1 | `margin_ref` only | **0.425** | 0.211 |
+| M2 | `kv_err_norm` + `n_conflict` | **0.811** | 0.150 |
+| M3 | margin + trauma + dose | 0.772 | 0.159 |
 
 `margin_ref` **alone does not predict flipping** (AUC ≈ chance). Trauma intensity does — and adding
 margin on top of trauma *hurts* slightly. Within the conflict-dose experiment alone, margin becomes
@@ -134,10 +135,10 @@ therefore "score the perturbation, not the task's confidence".
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on
-DeepSeek-R1-Distill-Qwen-1.5B (K/V = 0.117/0.033) but not on the reduced 7-task subset of
-Qwen2.5-0.5B (0.377/0.474) nor on SmolLM2-135M (0.137/0.181). R1-Distill only reaches 44%
-reference accuracy under this prompt protocol, so its numbers are indicative at best.
-The channel claim therefore holds for **one model on 26 tasks**, not as a general law —
+DeepSeek-R1-Distill-Qwen-1.5B (K/V = 0.117/0.033) and on the reduced 9-task subset of Qwen2.5-0.5B (0.404/0.307), but not on
+SmolLM2-135M (0.144/0.196). R1-Distill only reaches 33% reference accuracy under this prompt
+protocol, so its numbers are indicative at best. The channel claim therefore holds for
+**two of three models** — suggestive, not a general law —
 which is exactly the kind of counterexample the v2 program was designed to surface.
 
 ---
@@ -177,6 +178,7 @@ experiments/
   e10_interference neutral / similar / contradictory × evidence rank
   e11_deployment   batch invariance, KV cache, 16-token generation
   e12_pareto       cost vs accuracy vs drift frontier
+  e13_flip_prediction  pooled flip model: margin vs trauma intensity, leave-out-task CV
   crossmodel       Qwen-0.5B / R1-Distill-1.5B / SmolLM2-135M
 docs/              hypothesis list · formulas (two-layer) · literature · protocol · findings · paper · plan
 literature/        79 verified arXiv entries + three survey drafts

@@ -1,14 +1,14 @@
 {
-  "n_rows": 117,
+  "n_rows": 126,
   "models": {
     "M1_additive": {
       "cv": {
         "model": "M1_additive",
-        "auc_mean": 0.9287,
-        "auc_std": 0.0511,
-        "brier_mean": 0.1648,
-        "acc_mean": 0.8241,
-        "n_folds": 4
+        "auc_mean": 0.8959,
+        "auc_std": 0.0837,
+        "brier_mean": 0.1264,
+        "acc_mean": 0.8444,
+        "n_folds": 5
       },
       "fit": {
         "names": [
@@ -21,27 +21,27 @@
           "family=retrieval"
         ],
         "coef": [
-          -10.71058,
-          28.36368,
-          0.14822,
-          -3.22457,
-          5.54292,
-          7.35221,
-          6.47463
+          -4.80568,
+          26.94706,
+          0.02325,
+          0.59678,
+          1.90411,
+          1.91546,
+          -0.21633
         ],
         "se": [
-          5.81724,
-          5.68279,
-          0.08552,
-          15.982,
-          5.69725,
-          5.72165,
-          5.70701
+          1.15087,
+          4.65371,
+          0.06214,
+          1.01305,
+          1.08604,
+          1.08503,
+          1.01968
         ],
-        "n": 117,
-        "n_pos": 24,
-        "auc": 0.9655,
-        "brier": 0.0599,
+        "n": 126,
+        "n_pos": 31,
+        "auc": 0.9192,
+        "brier": 0.0785,
         "converged": true
       },
       "features": [
@@ -56,11 +56,11 @@
     "M2_interaction": {
       "cv": {
         "model": "M2_interaction",
-        "auc_mean": 0.9092,
-        "auc_std": 0.0778,
-        "brier_mean": 0.1672,
-        "acc_mean": 0.8009,
-        "n_folds": 4
+        "auc_mean": 0.9074,
+        "auc_std": 0.0759,
+        "brier_mean": 0.1264,
+        "acc_mean": 0.8444,
+        "n_folds": 5
       },
       "fit": {
         "names": [
@@ -74,29 +74,29 @@
           "family=retrieval"
         ],
         "coef": [
-          -10.92016,
-          30.53419,
-          0.18218,
-          -0.30641,
-          -3.22289,
-          5.47093,
-          7.26244,
-          6.38524
+          -4.58338,
+          25.17082,
+          -0.01502,
+          0.30409,
+          0.59974,
+          1.91273,
+          1.92403,
+          -0.21763
         ],
         "se": [
-          5.87662,
-          9.73777,
-          0.14928,
-          1.06832,
-          15.98493,
-          5.70098,
-          5.72743,
-          5.71261
+          1.27458,
+          6.58003,
+          0.12268,
+          0.83982,
+          1.01579,
+          1.08918,
+          1.08815,
+          1.02229
         ],
-        "n": 117,
-        "n_pos": 24,
-        "auc": 0.9655,
-        "brier": 0.0595,
+        "n": 126,
+        "n_pos": 31,
+        "auc": 0.9205,
+        "brier": 0.0784,
         "converged": true
       },
       "features": [
@@ -112,11 +112,11 @@
     "M3_margin_interaction": {
       "cv": {
         "model": "M3_margin_interaction",
-        "auc_mean": 0.8549,
-        "auc_std": 0.0995,
-        "brier_mean": 0.2015,
-        "acc_mean": 0.787,
-        "n_folds": 4
+        "auc_mean": 0.8917,
+        "auc_std": 0.0889,
+        "brier_mean": 0.1824,
+        "acc_mean": 0.7889,
+        "n_folds": 5
       },
       "fit": {
         "names": [
@@ -131,31 +131,31 @@
           "family=retrieval"
         ],
         "coef": [
-          -9.98497,
-          35.41274,
-          0.20126,
-          -0.29238,
-          -0.50862,
-          -3.05311,
-          6.37746,
-          8.55079,
-          9.12193
+          -3.3512,
+          30.25283,
+          -0.02007,
+          0.36742,
+          -0.46886,
+          0.2489,
+          3.33223,
+          2.59303,
+          1.78243
         ],
         "se": [
-          5.58509,
-          10.80479,
-          0.15735,
-          1.12782,
-          0.21051,
-          16.21459,
-          5.40514,
-          5.45049,
-          5.54475
+          1.37464,
+          7.78631,
+          0.13083,
+          0.89437,
+          0.16397,
+          1.08633,
+          1.22408,
+          1.26949,
+          1.30255
         ],
-        "n": 117,
-        "n_pos": 24,
-        "auc": 0.9758,
-        "brier": 0.0511,
+        "n": 126,
+        "n_pos": 31,
+        "auc": 0.9501,
+        "brier": 0.0688,
         "converged": true
       },
       "features": [
@@ -181,53 +181,53 @@
       "6": {
         "flip_rate": 0.0,
         "correct_rate": 1.0,
-        "ds_cand": 0.0066,
+        "ds_cand": 0.0007,
         "attn_jsd": NaN
       },
       "12": {
-        "flip_rate": 0.077,
-        "correct_rate": 0.923,
-        "ds_cand": 0.0137,
+        "flip_rate": 0.0,
+        "correct_rate": 1.0,
+        "ds_cand": 0.0007,
         "attn_jsd": NaN
       }
     },
     "kv_int8": {
       "0": {
-        "flip_rate": 0.0,
-        "correct_rate": 1.0,
-        "ds_cand": 0.0169,
+        "flip_rate": 0.071,
+        "correct_rate": 0.929,
+        "ds_cand": 0.0339,
         "attn_jsd": NaN
       },
       "6": {
-        "flip_rate": 0.077,
-        "correct_rate": 0.923,
-        "ds_cand": 0.0356,
+        "flip_rate": 0.071,
+        "correct_rate": 0.929,
+        "ds_cand": 0.0483,
         "attn_jsd": NaN
       },
       "12": {
-        "flip_rate": 0.077,
-        "correct_rate": 0.923,
-        "ds_cand": 0.0506,
+        "flip_rate": 0.071,
+        "correct_rate": 0.929,
+        "ds_cand": 0.0589,
         "attn_jsd": NaN
       }
     },
     "kv_int4": {
       "0": {
-        "flip_rate": 0.462,
-        "correct_rate": 0.538,
-        "ds_cand": 0.2739,
+        "flip_rate": 0.643,
+        "correct_rate": 0.357,
+        "ds_cand": 0.3512,
         "attn_jsd": NaN
       },
       "6": {
-        "flip_rate": 0.538,
-        "correct_rate": 0.462,
-        "ds_cand": 0.3148,
+        "flip_rate": 0.643,
+        "correct_rate": 0.357,
+        "ds_cand": 0.3478,
         "attn_jsd": NaN
       },
       "12": {
-        "flip_rate": 0.615,
-        "correct_rate": 0.385,
-        "ds_cand": 0.3392,
+        "flip_rate": 0.714,
+        "correct_rate": 0.286,
+        "ds_cand": 0.3657,
         "attn_jsd": NaN
       }
     }

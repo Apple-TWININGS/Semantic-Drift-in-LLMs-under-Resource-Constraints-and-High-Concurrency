@@ -89,3 +89,17 @@ def test_evidence_rank_moves_evidence():
 def test_distractor_dose():
     assert distractor_dose(InterferenceRecipe("x", "none", n_docs=0)) == 0.0
     assert abs(distractor_dose(InterferenceRecipe("x", "neutral", n_docs=5)) - 0.8) < 1e-12
+
+def test_instances_stable_across_per_family():
+    """同一个 task id 在不同 per_family 下必须是同一道题。"""
+    small = {t.id: (t.user, t.candidates) for t in build_tasks(3)}
+    large = {t.id: (t.user, t.candidates) for t in build_tasks(6)}
+    for tid, payload in small.items():
+        assert large[tid] == payload, tid
+
+
+def test_en_instances_stable():
+    small = {t.id: (t.user, t.candidates) for t in build_tasks_en(2)}
+    large = {t.id: (t.user, t.candidates) for t in build_tasks_en(4)}
+    for tid, payload in small.items():
+        assert large[tid] == payload, tid

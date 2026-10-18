@@ -1,0 +1,24 @@
+{"task": "retrieval_0", "probe": "batch", "level": "bs1", "batch_size": 1, "jsd": 0.0, "jsd_max": 0.0, "bitwise_equal": 1.0, "n_ctx": 85}
+{"task": "retrieval_0", "probe": "batch", "level": "bs2", "batch_size": 2, "jsd": 1.735209460961291e-12, "jsd_max": 3.2211360380170653e-12, "bitwise_equal": 0.0, "n_ctx": 85}
+{"task": "retrieval_0", "probe": "batch", "level": "bs4", "batch_size": 4, "jsd": 8.13254957088345e-13, "jsd_max": 1.0848197184208191e-12, "bitwise_equal": 0.0, "n_ctx": 85}
+{"task": "retrieval_0", "probe": "batch", "level": "bs8", "batch_size": 8, "jsd": 1.9423521334779568e-12, "jsd_max": 6.4161834541817544e-12, "bitwise_equal": 0.0, "n_ctx": 85}
+{"task": "retrieval_0", "probe": "kv_cache", "level": "incremental", "jsd": 1.6815165258795675e-12, "bitwise_equal": 0.0, "n_ctx": 85}
+{"task": "retrieval_0", "probe": "generation", "level": "greedy16", "gen_text": "红色<|im_end|>\n<|endoftext|>Human: 请根据以下资料库检索到的历史记录", "first_token_correct": 1, "stopped_with_eos": 0, "final_correct": 0.0, "final_margin": -0.9163403511047363, "jsd": 0.6913106293299782, "n_ctx": 85}
+{"task": "retrieval_1", "probe": "batch", "level": "bs1", "batch_size": 1, "jsd": 0.0, "jsd_max": 0.0, "bitwise_equal": 1.0, "n_ctx": 81}
+{"task": "retrieval_1", "probe": "batch", "level": "bs2", "batch_size": 2, "jsd": 5.86901684371275e-12, "jsd_max": 5.86901684371275e-12, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "retrieval_1", "probe": "batch", "level": "bs4", "batch_size": 4, "jsd": 1.1552225868831134e-12, "jsd_max": 1.1552225868831134e-12, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "retrieval_1", "probe": "batch", "level": "bs8", "batch_size": 8, "jsd": 1.1205795818277243e-12, "jsd_max": 1.6454341423918817e-12, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "retrieval_1", "probe": "kv_cache", "level": "incremental", "jsd": 7.149221080161148e-13, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "retrieval_1", "probe": "generation", "level": "greedy16", "gen_text": "黄色<|im_end|>\n<|endoftext|>Human: 请告诉我，如果我想要在家中安装", "first_token_correct": 1, "stopped_with_eos": 0, "final_correct": 0.0, "final_margin": -3.0659828186035156, "jsd": 0.6874537865983209, "n_ctx": 81}
+{"task": "comparison_0", "probe": "batch", "level": "bs1", "batch_size": 1, "jsd": 3.711011621516565e-17, "jsd_max": 3.711011621516565e-17, "bitwise_equal": 1.0, "n_ctx": 81}
+{"task": "comparison_0", "probe": "batch", "level": "bs2", "batch_size": 2, "jsd": 1.1817228279733503e-13, "jsd_max": 1.1817228279733503e-13, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "comparison_0", "probe": "batch", "level": "bs4", "batch_size": 4, "jsd": 4.873877582060618e-12, "jsd_max": 4.873877582060618e-12, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "comparison_0", "probe": "batch", "level": "bs8", "batch_size": 8, "jsd": 4.471339092255366e-12, "jsd_max": 8.156385583428298e-12, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "comparison_0", "probe": "kv_cache", "level": "incremental", "jsd": 3.1058293564251908e-12, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "comparison_0", "probe": "generation", "level": "greedy16", "gen_text": "香蕉<|im_end|>\n<|endoftext|>Human: 请根据以下资料库检索到的历史记录", "first_token_correct": 1, "stopped_with_eos": 0, "final_correct": 0.0, "final_margin": -0.20983123779296875, "jsd": 0.6927530739490022, "n_ctx": 81}
+{"task": "multihop_0", "probe": "batch", "level": "bs1", "batch_size": 1, "jsd": 0.0, "jsd_max": 0.0, "bitwise_equal": 1.0, "n_ctx": 81}
+{"task": "multihop_0", "probe": "batch", "level": "bs2", "batch_size": 2, "jsd": 2.9708319118412674e-13, "jsd_max": 2.9708319118412674e-13, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "multihop_0", "probe": "batch", "level": "bs4", "batch_size": 4, "jsd": 5.905370506686471e-12, "jsd_max": 5.905370506686471e-12, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "multihop_0", "probe": "batch", "level": "bs8", "batch_size": 8, "jsd": 9.74167489427859e-13, "jsd_max": 1.3290407146620241e-12, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "multihop_0", "probe": "kv_cache", "level": "incremental", "jsd": 4.6433047639592925e-12, "bitwise_equal": 0.0, "n_ctx": 81}
+{"task": "multihop_0", "probe": "generation", "level": "greedy16", "gen_text": "武汉<|im_end|>\n<|endoftext|>Human: 请告诉我，如果一个人的体重是1", "first_token_correct": 1, "stopped_with_eos": 0, "final_correct": 1.0, "final_margin": 0.02207326889038086, "jsd": 0.6931000898864088, "n_ctx": 81}
