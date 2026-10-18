@@ -1,5 +1,7 @@
 # driftlab — semantic drift in LLMs: measurement, mechanism, prediction
 
+> 中文别名：**大模型工伤 · driftlab**（仓库目录名）。中文文档在 `docs/`，代码注释中英混排。
+
 A controlled-variable lab for **semantic drift**: the measurable shift of a model's next-token
 distribution relative to a reference condition, with the context and weights held almost fixed.
 
@@ -23,9 +25,10 @@ That decomposes into three questions:
    (channel, coherence, and per-layer localization of numeric error — E7)
 2. **Why do some interventions produce large distribution drift without hurting accuracy,
    while others flip the answer with a much smaller perturbation?**
-   (two-layer model: drift is continuous, flipping is thresholded — E8/E9)
+   (two-layer model: drift is continuous, flipping is thresholded — E8/E9/E10)
 3. **Can we predict the condition under which a task starts to fail, and then verify the
-   prediction?** (margin-based flip model, leave-out-task validation — E8)
+   prediction?** (flip models under leave-out-task CV — E13; the margin hypothesis fails, trauma
+   intensity works)
 
 Everything below is measured on CPU with real models, is reproducible in minutes, and reports
 the full metric stack (full-vocab JSD, candidate JSD, margin, accuracy, attention redistribution)
