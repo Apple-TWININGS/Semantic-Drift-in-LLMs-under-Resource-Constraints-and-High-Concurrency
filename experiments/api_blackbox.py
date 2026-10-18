@@ -111,20 +111,25 @@ def main() -> None:
     ap.add_argument("--model", default="deepseek-chat")
     ap.add_argument("--base-url", default="https://api.deepseek.com")
     ap.add_argument("--provider", default="deepseek")
+    ap.add_argument("--max-tokens", type=int, default=12)
+    ap.add_argument("--tag", default=None)
+    ap.add_argument("--tasks", type=int, default=12)
     args = ap.parse_args()
 
     from openai import OpenAI
 
     client = OpenAI(api_key=_creds(args.provider), base_url=args.base_url)
-    out_dir = results_path("api_blackbox")
+    tag = args.tag or args.model.replace("/", "_")
+    out_dir = results_path("api_blackbox", tag)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "rows.jsonl").write_text("", encoding="utf-8")
 
-    tasks = [t for t in build_tasks(per_family=3) if t.family in ("retrieval", "comparison", "multihop", "convert")]
-    tasks = tasks[:12]
+    tasks = [t for t in build_tasks(per_family=4) if t.family in ("retrieval", "comparison", "multihop", "convert")]
+    tasks = tasks[: args.tasks]
     say(f"任务 {len(tasks)} 条；模型 {args.model} @ {args.base_url}")
 
     rows: list[dict] = []
+    _mt = args.max_tokens
 
     # 1) 基线 + 四类干扰
     base_answer: dict[str, int | None] = {}
@@ -132,7 +137,7 @@ def main() -> None:
         cids = None
         for t in TYPES:
             msgs = _messages(task, t, n_docs=1 if t == "none" else 5)
-            r = call(client, args.model, msgs)
+            r = call(client, args.model, msgs, max_tokens=_mt)
             idx = _parse_answer(r["text"], task.candidates)
             if t == "none":
                 base_answer[task.id] = idx
@@ -153,7 +158,7 @@ def main() -> None:
         cids = None
         for n in (2, 3, 4):
             msgs = _messages(task, "contradictory", n_docs=n + 1)
-            r = call(client, args.model, msgs)
+            r = call(client, args.model, msgs, max_tokens=_mt)
             idx = _parse_answer(r["text"], task.candidates)
             rows.append({
                 "task": task.id, "family": task.family, "probe": "conflict_dose",
@@ -169,13 +174,13 @@ def main() -> None:
         cids = None
         for policy in ("full_gen", "answer_only"):
             # 先生成一段输出（模拟"模型上一轮说了什么"）
-            first = call(client, args.model, _messages(task, "none", 1), max_tokens=12)
+            first = call(client, args.model, _messages(task, "none", 1), max_tokens=_mt)
             if policy == "full_gen":
                 assistant = first["text"]
             else:
                 assistant = (first["text"] or "").strip()[:2]
             # 带历史再问一次
-            ask = call(client, args.model, _messages(task, "none", 1, assistant=assistant), max_tokens=12)
+            ask = call(client, args.model, _messages(task, "none", 1, assistant=assistant), max_tokens=_mt)
             idx = _parse_answer(ask["text"], task.candidates)
             rows.append({
                 "task": task.id, "family": task.family, "probe": "multiturn",
@@ -190,7 +195,7 @@ def main() -> None:
     det_task = tasks[0]
     det_answers = []
     for _ in range(3):
-        r = call(client, args.model, _messages(det_task, "none", 1), logprobs=True)
+        r = call(client, args.model, _messages(det_task, "none", 1), max_tokens=_mt, logprobs=True)
         det_answers.append(r["text"])
         rows.append({
             "task": det_task.id, "family": det_task.family, "probe": "determinism",

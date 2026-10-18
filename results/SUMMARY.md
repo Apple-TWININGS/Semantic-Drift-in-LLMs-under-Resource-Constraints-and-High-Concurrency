@@ -307,30 +307,26 @@ Pearson：误差幅度↔DS = 0.236，相干性↔DS = 0.306
 
 > 同量级判定：是。若 fake 与 real 的 DS 同量级（<5×），fake-quant 的结论对真实 INT8 部署具有指示性；否则必须分开表述。
 
-## E18 托管大模型外部效度（DeepSeek-Flash）
+## E18 托管大模型外部效度（API 黑盒）
 
-> model=deepseek-chat → routed=deepseek-flash，tokens=9103
-| 干扰类型 | n | 正确率 | 翻转率 | 延迟(s) |
-|---|---|---|---|---|
-| none | 12 | 1.00 | 0.00 | 0.94 |
-| neutral | 12 | 1.00 | 0.00 | 0.75 |
-| similar | 12 | 1.00 | 0.00 | 0.79 |
-| contradictory | 12 | 0.75 | 0.25 | 0.87 |
+| 模型/标签 | 干扰类型 | n | 正确率 | 翻转率 | 延迟(s) |
+|---|---|---|---|---|---|
+| deepseek-flash | none | 12 | 1.00 | 0.00 | 0.75 |
+| deepseek-flash | neutral | 12 | 1.00 | 0.00 | 0.75 |
+| deepseek-flash | similar | 12 | 1.00 | 0.00 | 0.76 |
+| deepseek-flash | contradictory | 12 | 0.75 | 0.25 | 0.63 |
+| deepseek-reasoner | none | 6 | 1.00 | 0.00 | 1.16 |
+| deepseek-reasoner | neutral | 6 | 1.00 | 0.00 | 0.80 |
+| deepseek-reasoner | similar | 6 | 1.00 | 0.00 | 0.79 |
+| deepseek-reasoner | contradictory | 6 | 0.50 | 0.50 | 1.95 |
 
-**矛盾剂量**
+**deepseek-flash 矛盾剂量**：2 条→翻转 0.50，3 条→翻转 0.50，4 条→翻转 0.50
 
-| 矛盾条数 | n | 翻转率 | 正确率 |
-|---|---|---|---|
-| 2 | 6 | 0.50 | 0.50 |
-| 3 | 6 | 0.50 | 0.50 |
-| 4 | 6 | 0.50 | 0.50 |
+**deepseek-reasoner 矛盾剂量**：2 条→翻转 0.33，3 条→翻转 0.50，4 条→翻转 0.67
 
-**多轮历史策略**
+**deepseek-flash 多轮**：full_gen 正确 1.00，answer_only 正确 1.00
 
-| 策略 | n | 正确率 | 翻转率 |
-|---|---|---|---|
-| full_gen | 6 | 1.00 | 0.00 |
-| answer_only | 6 | 1.00 | 0.00 |
+**deepseek-reasoner 多轮**：full_gen 正确 1.00，answer_only 正确 1.00
 
 ## 跨模型复现
 

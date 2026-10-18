@@ -184,9 +184,12 @@ Same prompt-level battery on DeepSeek-Flash (12 tasks, temperature 0, 3 repeats 
 | none / neutral / similar | 1.00 | 0.00 |
 | contradictory | 0.75 | 0.25 |
 
-The qualitative pattern (dilution harmless, contradiction harmful) replicates. The dose–response
-and multi-turn degradation do **not**: flip rate is 0.50 at 2/3/4 conflicting docs, and both
-history policies stay at 1.00. API access gives answer-level signals only — `top_logprobs` floors
+The qualitative pattern (dilution harmless, contradiction harmful) replicates. On `deepseek-chat`
+the dose–response and multi-turn degradation do **not** replicate (flip 0.50 at 2/3/4 conflicting
+docs; both history policies 1.00). The reasoning configuration (`deepseek-reasoner`, 6 tasks) is
+*more* contradiction-sensitive (flip 0.50) and **does** show a dose–response
+(0.33 → 0.50 → 0.67 for 2/3/4 conflicting docs) — but both endpoints report the served model as
+`deepseek-flash`, so this is a configuration contrast, not two models. API access gives answer-level signals only — `top_logprobs` floors
 non-chosen tokens at -9999, so no margin or distribution metrics, and no KV/weight interventions.
 
 ### Caveat we take seriously: cross-model replication is only partial
