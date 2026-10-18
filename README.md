@@ -192,6 +192,21 @@ docs; both history policies 1.00). The reasoning configuration (`deepseek-reason
 `deepseek-flash`, so this is a configuration contrast, not two models. API access gives answer-level signals only — `top_logprobs` floors
 non-chosen tokens at -9999, so no margin or distribution metrics, and no KV/weight interventions.
 
+### 12. Greedy single-sample understates instability (E19)
+
+One forward pass per condition, 200 samples at T=0.7 from the full vocabulary (8 tasks):
+
+| condition | greedy acc | p_gold | p_other (off-candidate) | entropy |
+|---|---|---|---|---|
+| none | 0.50 | 0.49 | 0.38 | 0.36 |
+| neutral | 0.62 | 0.59 | 0.29 | 0.26 |
+| contradictory | 0.50 | **0.38** | **0.47** | **0.59** |
+
+Greedy accuracy looks unchanged, but the probability of the correct token drops 22% and entropy
+rises 64%. Nearly half of the samples land outside the candidate set under contradiction, so
+candidate-level flip rates systematically understate what a user experiences. Every temperature-0
+result in this repo is therefore an optimistic estimate.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

@@ -556,6 +556,20 @@ def main() -> None:
         if verdict:
             parts.append(f"\n> 同量级判定：{'是' if verdict.get('same_order') else '否'}。{verdict.get('note','')}")
 
+    e19 = jload("e19_sampling", "summary.json")
+    if e19.get("by_cond"):
+        parts.append("\n## E19 采样翻转概率（T=0.7，200 次）\n")
+        parts.append(
+            table(
+                ["条件", "n", "greedy 正确率", "p_gold", "p_flip", "p_other", "熵"],
+                [
+                    [c, str(v["n"]), fmt(v["greedy_correct_rate"], 2), fmt(v["p_gold_mean"], 2),
+                     fmt(v["p_flip_mean"], 2), fmt(v["p_other_mean"], 2), fmt(v["entropy_mean"], 2)]
+                    for c, v in e19["by_cond"].items()
+                ],
+            )
+        )
+
     api_dir = R / "api_blackbox"
     api_runs = []
     if api_dir.exists():
