@@ -24,6 +24,8 @@ import e10_interference
 import e11_deployment
 import e12_pareto
 import e13_flip_prediction
+import e14_threshold_ci
+import e15_multiturn
 import report2
 
 STAGES = {
@@ -34,6 +36,8 @@ STAGES = {
     "e12": ("E12 Pareto 优化", e12_pareto.main),
     "cross": ("跨模型复现", crossmodel.main),
     "e13": ("E13 翻转预测（留出任务）", e13_flip_prediction.main),
+    "e14": ("E14 矛盾剂量临界点（纯分析）", e14_threshold_ci.main),
+    "e15": ("E15 多轮自我污染", e15_multiturn.main),
     "fig": ("v2 出图", report2.main),
 }
 

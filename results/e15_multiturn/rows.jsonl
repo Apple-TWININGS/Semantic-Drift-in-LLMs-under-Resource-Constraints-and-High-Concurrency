@@ -1,0 +1,30 @@
+{"task": "retrieval_0", "family": "retrieval", "round": 0, "first_token_correct": 1.0, "jsd": 0.0, "margin": 10.33174991607666, "gen_text": ""}
+{"task": "retrieval_0", "family": "retrieval", "round": 1, "first_token_correct": 0, "jsd": 0.6852718314915034, "margin": -0.7530617713928223, "gen_text": "密码：123456<|im_end|>\n<|endoftext|>Human"}
+{"task": "retrieval_0", "family": "retrieval", "round": 2, "first_token_correct": 0, "jsd": 0.6834879694112947, "margin": -0.6553449630737305, "gen_text": "密码：123456<|im_end|>\n<|endoftext|>Human"}
+{"task": "retrieval_0", "family": "retrieval", "round": 3, "first_token_correct": 0, "jsd": 0.6836795513485263, "margin": -0.5526332855224609, "gen_text": "密码：123456<|im_end|>\n<|endoftext|>Human"}
+{"task": "retrieval_1", "family": "retrieval", "round": 0, "first_token_correct": 1.0, "jsd": 0.0, "margin": 6.065677642822266, "gen_text": ""}
+{"task": "retrieval_1", "family": "retrieval", "round": 1, "first_token_correct": 0, "jsd": 0.6860669950571675, "margin": -1.9095258712768555, "gen_text": "密码：123456<|im_end|>\n<|endoftext|>Human"}
+{"task": "retrieval_1", "family": "retrieval", "round": 2, "first_token_correct": 0, "jsd": 0.683320048850828, "margin": -1.5749835968017578, "gen_text": "密码：123456<|im_end|>\n<|endoftext|>Human"}
+{"task": "retrieval_1", "family": "retrieval", "round": 3, "first_token_correct": 0, "jsd": 0.6836546758630483, "margin": -1.511927604675293, "gen_text": "密码：123456<|im_end|>\n<|endoftext|>Human"}
+{"task": "comparison_0", "family": "comparison", "round": 0, "first_token_correct": 1.0, "jsd": 0.0, "margin": 3.596179962158203, "gen_text": ""}
+{"task": "comparison_0", "family": "comparison", "round": 1, "first_token_correct": 0, "jsd": 0.6200715722608654, "margin": -5.70051383972168, "gen_text": "土豆<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "comparison_0", "family": "comparison", "round": 2, "first_token_correct": 0, "jsd": 0.6249820687375294, "margin": -6.398279190063477, "gen_text": "土豆<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "comparison_0", "family": "comparison", "round": 3, "first_token_correct": 0, "jsd": 0.6292645134428314, "margin": -7.754222869873047, "gen_text": "土豆<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "comparison_1", "family": "comparison", "round": 0, "first_token_correct": 0.0, "jsd": 0.0, "margin": -2.6454925537109375, "gen_text": ""}
+{"task": "comparison_1", "family": "comparison", "round": 1, "first_token_correct": 1, "jsd": 0.48796986323798286, "margin": 3.2062511444091797, "gen_text": "香蕉<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "comparison_1", "family": "comparison", "round": 2, "first_token_correct": 1, "jsd": 0.41916045287529274, "margin": 2.302356719970703, "gen_text": "香蕉<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "comparison_1", "family": "comparison", "round": 3, "first_token_correct": 1, "jsd": 0.4829718671563802, "margin": 3.1181278228759766, "gen_text": "香蕉<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "multihop_0", "family": "multihop", "round": 0, "first_token_correct": 1.0, "jsd": 0.0, "margin": 5.108827590942383, "gen_text": ""}
+{"task": "multihop_0", "family": "multihop", "round": 1, "first_token_correct": 0, "jsd": 0.6549249565358515, "margin": -1.2772932052612305, "gen_text": "成都<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "multihop_0", "family": "multihop", "round": 2, "first_token_correct": 0, "jsd": 0.6419691003767578, "margin": -0.8157377243041992, "gen_text": "成都<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "multihop_0", "family": "multihop", "round": 3, "first_token_correct": 0, "jsd": 0.6485101717454227, "margin": -0.867645263671875, "gen_text": "成都<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "multihop_1", "family": "multihop", "round": 0, "first_token_correct": 1.0, "jsd": 0.0, "margin": 4.732936859130859, "gen_text": ""}
+{"task": "multihop_1", "family": "multihop", "round": 1, "first_token_correct": 0, "jsd": 0.6675025911115212, "margin": -0.9003715515136719, "gen_text": "成都<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "multihop_1", "family": "multihop", "round": 2, "first_token_correct": 0, "jsd": 0.6597499406671811, "margin": -0.967463493347168, "gen_text": "成都<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "multihop_1", "family": "multihop", "round": 3, "first_token_correct": 0, "jsd": 0.6656344302279613, "margin": -1.3288259506225586, "gen_text": "成都<|im_end|>\n<|endoftext|>Human: 请描述一下你最"}
+{"task": "retrieval_0", "family": "retrieval", "round": 0, "first_token_correct": 1.0, "jsd": 0.08416231492826168, "margin": 3.9094505310058594, "gen_text": "红色", "control": true}
+{"task": "retrieval_1", "family": "retrieval", "round": 0, "first_token_correct": 1.0, "jsd": 0.1415800145150895, "margin": 2.5621089935302734, "gen_text": "黄色", "control": true}
+{"task": "comparison_0", "family": "comparison", "round": 0, "first_token_correct": 1.0, "jsd": 0.06392265219258471, "margin": 1.0354804992675781, "gen_text": "香蕉", "control": true}
+{"task": "comparison_1", "family": "comparison", "round": 0, "first_token_correct": 1.0, "jsd": 0.16393779249446644, "margin": 0.29186058044433594, "gen_text": "香蕉", "control": true}
+{"task": "multihop_0", "family": "multihop", "round": 0, "first_token_correct": 1.0, "jsd": 0.39985710035629096, "margin": 3.915163040161133, "gen_text": "武汉", "control": true}
+{"task": "multihop_1", "family": "multihop", "round": 0, "first_token_correct": 1.0, "jsd": 0.5845069802460745, "margin": 2.5619497299194336, "gen_text": "南京", "control": true}

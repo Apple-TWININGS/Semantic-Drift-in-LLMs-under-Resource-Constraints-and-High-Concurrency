@@ -18,6 +18,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from pathlib import Path
 
@@ -59,6 +60,9 @@ def main() -> None:
             tasks = build_tasks_en(per_family=3)
         else:
             tasks = [t for t in build_tasks(per_family=3) if t.family in ZH_FAMILIES]
+        # 每个模型可以使用自己的 system prompt（推理型模型需要显式"不要思考"）
+        if spec.get("system"):
+            tasks = [dataclasses.replace(t, system=spec["system"]) for t in tasks]
 
         refs = make_taskrefs(bundle, tasks)
         ok = [r for r in refs if r.ref_stats["cand_acc"] > 0]

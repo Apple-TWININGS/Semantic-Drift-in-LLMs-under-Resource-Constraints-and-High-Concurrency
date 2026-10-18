@@ -1,0 +1,40 @@
+{
+  "n_rows": 24,
+  "by_round": {
+    "0": {
+      "n": 6,
+      "first_token_acc": 0.833,
+      "jsd_mean": 0.0,
+      "margin_mean": 4.532
+    },
+    "1": {
+      "n": 6,
+      "first_token_acc": 0.167,
+      "jsd_mean": 0.6336,
+      "margin_mean": -1.222
+    },
+    "2": {
+      "n": 6,
+      "first_token_acc": 0.167,
+      "jsd_mean": 0.6188,
+      "margin_mean": -1.352
+    },
+    "3": {
+      "n": 6,
+      "first_token_acc": 0.167,
+      "jsd_mean": 0.6323,
+      "margin_mean": -1.483
+    }
+  },
+  "stickiness": {
+    "n_wrong_round1": 5,
+    "still_wrong_round2": 1.0,
+    "still_wrong_round3": 1.0
+  },
+  "control_gold": {
+    "n": 6,
+    "acc": 1.0,
+    "jsd_mean": 0.2397,
+    "margin_mean": 2.379
+  }
+}

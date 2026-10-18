@@ -1,0 +1,44 @@
+{
+  "n_rows": 92,
+  "n_tasks": 23,
+  "families": {
+    "comparison": {
+      "n_tasks": 7,
+      "identified": false,
+      "reason": "该族在矛盾剂量下从未翻转，临界点不可识别",
+      "flip_rate_by_dose": {
+        "1.0": 0.0,
+        "2.0": 0.0,
+        "3.0": 0.0,
+        "4.0": 0.0
+      }
+    },
+    "multihop": {
+      "n_tasks": 8,
+      "identified": false,
+      "reason": "该族在矛盾剂量下从未翻转，临界点不可识别",
+      "flip_rate_by_dose": {
+        "1.0": 0.0,
+        "2.0": 0.0,
+        "3.0": 0.0,
+        "4.0": 0.0
+      }
+    },
+    "retrieval": {
+      "n_tasks": 8,
+      "coef_conflict": 5.5383,
+      "intercept": -21.0998,
+      "critical_n_conflict": 3.81,
+      "ci_low": 3.48,
+      "ci_high": 4.13,
+      "observed_max_n_conflict": 4.0,
+      "in_range": true,
+      "flip_rate_by_dose": {
+        "1.0": 0.0,
+        "2.0": 0.0,
+        "3.0": 0.0,
+        "4.0": 0.75
+      }
+    }
+  }
+}

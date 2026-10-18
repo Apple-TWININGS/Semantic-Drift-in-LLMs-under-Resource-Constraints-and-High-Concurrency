@@ -132,13 +132,35 @@ useful (AUC 0.858 vs dose-only 0.841), so the honest statement is: *margin is co
 informative, not a general predictor*. The user-facing answer to "when does a task fail?" is
 therefore "score the perturbation, not the task's confidence".
 
+### 8. Multi-turn self-contamination is a separate failure channel (E15)
+
+Feed the model's own 12-token continuation back as assistant history and ask again:
+
+| round | first-token acc | JSD vs clean | margin |
+|---|---|---|---|
+| 0 (clean) | 0.83 | 0.00 | +4.53 |
+| 1 | **0.17** | 0.63 | −1.22 |
+| 2–3 | 0.17 | ~0.62 | −1.4 |
+
+One round collapses the answer and it never recovers (5/5 wrong at round 1 stay wrong). The
+control — appending the **gold answer** instead of the generated text — keeps accuracy at **1.00**
+(JSD 0.24). So the failure is "the history is model-generated junk", not "there is history".
+Single-turn evaluation therefore systematically underestimates multi-turn degradation.
+
+### 9. Critical dose comes with an interval (E14)
+
+For the conflict-sensitive family (retrieval), the flip threshold is **n\*=3.81 contradicting
+documents, 95% CI [3.48, 4.13]** (task-level bootstrap). Comparison and multi-hop families never
+flip under contradiction, so their threshold is *not identifiable* — reported as such rather than
+extrapolated.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on
-DeepSeek-R1-Distill-Qwen-1.5B (K/V = 0.117/0.033) and on the reduced 9-task subset of Qwen2.5-0.5B (0.404/0.307), but not on
-SmolLM2-135M (0.144/0.196). R1-Distill only reaches 33% reference accuracy under this prompt
-protocol, so its numbers are indicative at best. The channel claim therefore holds for
-**two of three models** — suggestive, not a general law —
+DeepSeek-R1-Distill-Qwen-1.5B (K/V = 0.106/0.080) and on the reduced 9-task subset of Qwen2.5-0.5B (0.404/0.307), but not on
+SmolLM2-135M (0.144/0.196). R1-Distill reaches 56% reference accuracy after a prompt fix
+("answer only, do not think"), so its numbers are indicative at best. The channel claim
+holds for **two of three models** — suggestive, not a general law —
 which is exactly the kind of counterexample the v2 program was designed to surface.
 
 ---

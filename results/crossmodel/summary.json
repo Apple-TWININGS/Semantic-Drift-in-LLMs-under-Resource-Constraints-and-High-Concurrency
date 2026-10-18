@@ -62,51 +62,51 @@
       "params_m": 1777.09,
       "kv_heads": 2,
       "n_tasks": 9,
-      "ref_accuracy": 0.333,
+      "ref_accuracy": 0.556,
       "channels": {
         "k_int4": {
-          "n": 3,
-          "ds_cand": 0.2051,
+          "n": 5,
+          "ds_cand": 0.1059,
           "attn_jsd": NaN,
-          "flip": 0.333,
-          "correct": 0.667
+          "flip": 0.4,
+          "correct": 0.6
         },
         "v_int4": {
-          "n": 3,
-          "ds_cand": 0.0227,
+          "n": 5,
+          "ds_cand": 0.0796,
           "attn_jsd": NaN,
-          "flip": 0.667,
-          "correct": 0.333
+          "flip": 0.8,
+          "correct": 0.2
         },
         "kv_int4": {
-          "n": 3,
-          "ds_cand": 0.1206,
+          "n": 5,
+          "ds_cand": 0.0791,
           "attn_jsd": NaN,
-          "flip": 0.333,
-          "correct": 0.667
+          "flip": 0.4,
+          "correct": 0.6
         }
       },
       "dose": {
         "dose0": {
-          "n": 3,
-          "ds_cand": -0.0,
+          "n": 5,
+          "ds_cand": 0.0,
           "attn_jsd": NaN,
           "flip": 0.0,
           "correct": 1.0
         },
         "dose6": {
-          "n": 3,
-          "ds_cand": 0.0125,
+          "n": 5,
+          "ds_cand": 0.0268,
           "attn_jsd": NaN,
-          "flip": 0.333,
-          "correct": 0.667
+          "flip": 0.2,
+          "correct": 0.8
         },
         "dose12": {
-          "n": 3,
-          "ds_cand": 0.0025,
+          "n": 5,
+          "ds_cand": 0.015,
           "attn_jsd": NaN,
-          "flip": 0.0,
-          "correct": 1.0
+          "flip": 0.2,
+          "correct": 0.8
         }
       },
       "k_dominates_v": true,

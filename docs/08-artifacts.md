@@ -19,6 +19,8 @@
 | E11 | 部署层：batch / KV cache / 生成 | `results/e11_deployment/` | `run_all2.py --only e11` | ~2min |
 | E12 | 成本-准确率-漂移 Pareto 前沿 | `results/e12_pareto/` | `run_all2.py --only e12` | ~4min |
 | E13 | 翻转预测：margin vs 创伤强度（留出任务） | `results/flip_prediction/` | `python experiments/e13_flip_prediction.py`（纯分析，无需模型） | ~1s |
+| E14 | 矛盾剂量临界点 + 任务级 bootstrap CI | `results/threshold_ci/` | `python experiments/e14_threshold_ci.py`（纯分析） | ~1s |
+| E15 | 多轮自我污染（含 gold 对照） | `results/e15_multiturn/` | `python experiments/e15_multiturn.py` | ~2min |
 | 跨模型 | 机制在 3 个模型上是否复现 | `results/crossmodel/` | `run_all2.py --only cross` | ~8min |
 
 ## 每个 rows.jsonl 的列（关键字段）

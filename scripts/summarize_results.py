@@ -490,6 +490,42 @@ def main() -> None:
             "reference margin **不是**可靠的翻转预测变量。"
         )
 
+    e14 = jload("threshold_ci", "summary.json")
+    if e14.get("families"):
+        parts.append("\n## E14 矛盾剂量的临界点（任务级 bootstrap）\n")
+        rows = []
+        for fam, v in e14["families"].items():
+            if v.get("identified"):
+                rows.append([
+                    fam, str(v.get("n_tasks", "")), "是",
+                    fmt(v.get("critical_n_conflict", 0), 1),
+                    f"[{fmt(v.get('ci_low', 0), 1)}, {fmt(v.get('ci_high', 0), 1)}]",
+                    str(v.get("observed_max_n_conflict", "")),
+                ])
+            else:
+                rows.append([fam, str(v.get("n_tasks", "")), "否（不可识别）", "—", "—",
+                             str(v.get("observed_max_n_conflict", ""))])
+        parts.append(table(["任务族", "任务数", "可识别", "临界矛盾条数 n*", "95% CI", "观测上限"], rows))
+
+    e15 = jload("e15_multiturn", "summary.json")
+    if e15.get("by_round"):
+        parts.append("\n## E15 多轮自我污染\n")
+        parts.append(
+            table(
+                ["轮次", "n", "首 token 正确率", "相对干净的 JSD", "margin"],
+                [
+                    [k, str(v["n"]), fmt(v["first_token_acc"], 2), fmt(v["jsd_mean"], 4), fmt(v["margin_mean"], 2)]
+                    for k, v in e15["by_round"].items()
+                ],
+            )
+        )
+        s = e15.get("stickiness") or {}
+        if s:
+            parts.append(
+                f"\n错误粘性：round1 错的任务中，round2 仍错 {fmt(s.get('still_wrong_round2', 0), 2)}、"
+                f"round3 仍错 {fmt(s.get('still_wrong_round3', 0), 2)}（n={s.get('n_wrong_round1')}）"
+            )
+
     cm = jload("crossmodel", "summary.json")
     if cm.get("models"):
         parts.append("\n## 跨模型复现\n")

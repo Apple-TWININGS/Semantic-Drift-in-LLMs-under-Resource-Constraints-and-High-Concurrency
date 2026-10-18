@@ -9,6 +9,8 @@ models:
     label: r1-distill-1.5b
     lang: zh
     note: 同 tokenizer 家族、不同训练配方、约 3× 参数 —— 规模+训练配方对照
+    # 推理型模型：默认的"只输出答案"会触发思考链，测下来这句准确率最高（0.33→0.50）
+    system: "直接回答，不要解释，不要思考，只输出答案。"
   - name: HuggingFaceTB/SmolLM2-135M-Instruct
     label: smollm2-135m
     lang: en
