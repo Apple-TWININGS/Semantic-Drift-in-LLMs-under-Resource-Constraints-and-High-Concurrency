@@ -1,0 +1,9 @@
+# 运行实验所需的最小依赖（版本下限，实际见 results 中各实验记录的 torch/transformers 版本）
+torch>=2.1
+transformers>=4.40
+numpy>=1.24
+matplotlib>=3.7
+PyYAML>=6.0
+
+# 测试
+pytest>=7

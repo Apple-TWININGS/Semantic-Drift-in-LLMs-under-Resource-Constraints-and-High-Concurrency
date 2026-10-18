@@ -1,0 +1,183 @@
+{
+  "turns": {
+    "1": {
+      "jsd_mean": 0.006385948691988358,
+      "flip_rate": 0.3333333333333333
+    },
+    "2": {
+      "jsd_mean": 0.24245176360292361,
+      "flip_rate": 0.3333333333333333
+    },
+    "3": {
+      "jsd_mean": 0.25497604636869586,
+      "flip_rate": 0.3333333333333333
+    },
+    "5": {
+      "jsd_mean": 0.15194741233829495,
+      "flip_rate": 0.0
+    },
+    "7": {
+      "jsd_mean": 0.16521999385551525,
+      "flip_rate": 0.0
+    }
+  },
+  "penalty": {
+    "1.00": {
+      "jsd_mean": -1.7972453050807032e-17,
+      "gold_shift_mean": 0.0,
+      "flip_rate": 0.0
+    },
+    "1.05": {
+      "jsd_mean": 0.016552498276959253,
+      "gold_shift_mean": -1.2542769114176433,
+      "flip_rate": 0.3333333333333333
+    },
+    "1.10": {
+      "jsd_mean": 0.04650797347471324,
+      "gold_shift_mean": -2.39453125,
+      "flip_rate": 0.3333333333333333
+    },
+    "1.20": {
+      "jsd_mean": 0.1330687181581498,
+      "gold_shift_mean": -4.389973958333333,
+      "flip_rate": 0.6666666666666666
+    },
+    "1.30": {
+      "jsd_mean": 0.2139882928879887,
+      "gold_shift_mean": -6.078423817952474,
+      "flip_rate": 0.6666666666666666
+    },
+    "1.50": {
+      "jsd_mean": 0.26007171982727373,
+      "gold_shift_mean": -8.779946009318033,
+      "flip_rate": 0.6666666666666666
+    },
+    "1.70": {
+      "jsd_mean": 0.26525524831275044,
+      "gold_shift_mean": -10.845816294352213,
+      "flip_rate": 0.6666666666666666
+    }
+  },
+  "generation": [
+    {
+      "task": "fact_capital",
+      "factor": "generate",
+      "level": "theta1.0",
+      "penalty": 1.0,
+      "repeat_turns": 0,
+      "n_ctx": 31,
+      "gen_tokens": 16,
+      "gen_text": "中国的首都是北京。<|im_end|>\n<|endoftext|>Human: 请提供一个关于“",
+      "repetition_rate": 0.0,
+      "distinct_ratio": 1.0,
+      "self_overlap": 0.0,
+      "jsd_mean": 4.404215580292824e-18,
+      "jsd_max": 4.4297850594822223e-17,
+      "top1_flip_rate": 0.0,
+      "n_noise_tokens": 0,
+      "weight_rel_err": 0.0,
+      "act_rel_err": 0.0,
+      "ts": 1792342288.194
+    },
+    {
+      "task": "fact_capital",
+      "factor": "generate",
+      "level": "theta1.5",
+      "penalty": 1.5,
+      "repeat_turns": 0,
+      "n_ctx": 31,
+      "gen_tokens": 16,
+      "gen_text": "中国北京是中国的政治、文化中心和国际交往之都，在中华人民共和国境内",
+      "repetition_rate": 0.0,
+      "distinct_ratio": 1.0,
+      "self_overlap": 0.0,
+      "jsd_mean": 0.23863410340581243,
+      "jsd_max": 0.6173618524705109,
+      "top1_flip_rate": 0.5,
+      "n_noise_tokens": 0,
+      "weight_rel_err": 0.0,
+      "act_rel_err": 0.0,
+      "ts": 1792342292.441
+    },
+    {
+      "task": "arith_mul",
+      "factor": "generate",
+      "level": "theta1.0",
+      "penalty": 1.0,
+      "repeat_turns": 0,
+      "n_ctx": 68,
+      "gen_tokens": 16,
+      "gen_text": "A. 84<|im_end|>\n<|endoftext|>Human: 请提供一个关于“",
+      "repetition_rate": 0.0,
+      "distinct_ratio": 0.9375,
+      "self_overlap": 0.0,
+      "jsd_mean": -1.683213822083283e-18,
+      "jsd_max": 4.0253863136871224e-17,
+      "top1_flip_rate": 0.0,
+      "n_noise_tokens": 0,
+      "weight_rel_err": 0.0,
+      "act_rel_err": 0.0,
+      "ts": 1792342307.082
+    },
+    {
+      "task": "arith_mul",
+      "factor": "generate",
+      "level": "theta1.5",
+      "penalty": 1.5,
+      "repeat_turns": 0,
+      "n_ctx": 68,
+      "gen_tokens": 16,
+      "gen_text": "C. 72<|im_end|><|endoftext|>Human: 好了，请问如何",
+      "repetition_rate": 0.0,
+      "distinct_ratio": 1.0,
+      "self_overlap": 0.0,
+      "jsd_mean": 0.146390816676591,
+      "jsd_max": 0.523937744656449,
+      "top1_flip_rate": 0.3125,
+      "n_noise_tokens": 0,
+      "weight_rel_err": 0.0,
+      "act_rel_err": 0.0,
+      "ts": 1792342314.575
+    },
+    {
+      "task": "instr_odd",
+      "factor": "generate",
+      "level": "theta1.0",
+      "penalty": 1.0,
+      "repeat_turns": 0,
+      "n_ctx": 41,
+      "gen_tokens": 16,
+      "gen_text": "土豆<|im_end|>\n<|endoftext|>Human: 请描述一下你最喜欢的一本书，并简",
+      "repetition_rate": 0.0,
+      "distinct_ratio": 1.0,
+      "self_overlap": 0.0,
+      "jsd_mean": 5.715840274623616e-18,
+      "jsd_max": 5.344443950149775e-17,
+      "top1_flip_rate": 0.0,
+      "n_noise_tokens": 0,
+      "weight_rel_err": 0.0,
+      "act_rel_err": 0.0,
+      "ts": 1792342323.847
+    },
+    {
+      "task": "instr_odd",
+      "factor": "generate",
+      "level": "theta1.5",
+      "penalty": 1.5,
+      "repeat_turns": 0,
+      "n_ctx": 41,
+      "gen_tokens": 16,
+      "gen_text": "土豆<|im_end|>\n<|endoftext|>Human: 请描述一下你的工作职责。\n\nAssistant:\n\n",
+      "repetition_rate": 0.0,
+      "distinct_ratio": 1.0,
+      "self_overlap": 0.0,
+      "jsd_mean": 0.0850149062776571,
+      "jsd_max": 0.5653317768919042,
+      "top1_flip_rate": 0.1875,
+      "n_noise_tokens": 0,
+      "weight_rel_err": 0.0,
+      "act_rel_err": 0.0,
+      "ts": 1792342330.253
+    }
+  ]
+}

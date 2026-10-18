@@ -1,0 +1,20 @@
+{
+  "fact_conflict": {
+    "jsd_mean": 0.2904243926247915,
+    "split_ratio_mean": 0.31062472926889956,
+    "top2_gap_mean": 0.5466022144410204,
+    "fact_mass_mean": 0.3326433617538167
+  },
+  "fact_split": {
+    "jsd_mean": 0.3674369063123422,
+    "split_ratio_mean": 0.6047040002201439,
+    "top2_gap_mean": 0.16368652370916145,
+    "fact_mass_mean": 0.3083303631199206
+  },
+  "instr_conflict": {
+    "jsd_mean": 0.2839650209929947,
+    "split_ratio_mean": 0.10819932028326772,
+    "top2_gap_mean": 0.07434455458486862,
+    "fact_mass_mean": 9.006113433959505e-05
+  }
+}

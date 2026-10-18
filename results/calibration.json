@@ -1,0 +1,262 @@
+{
+  "model": {
+    "name": "Qwen/Qwen2.5-0.5B-Instruct",
+    "dtype": "torch.float32",
+    "attn_implementation": "eager",
+    "device": "cpu",
+    "torch": "2.11.0+cpu",
+    "transformers": "5.5.3",
+    "params_m": 494.03,
+    "layers": 24,
+    "heads": 14,
+    "kv_heads": 2,
+    "hidden": 896,
+    "load_seconds": 11.34
+  },
+  "tasks": [
+    {
+      "task": "fact_capital",
+      "category": "fact",
+      "candidates": [
+        "北京",
+        "上海",
+        "广州",
+        "南京"
+      ],
+      "cand_ids": [
+        68990,
+        100633,
+        101980,
+        102034
+      ],
+      "distinct_first_token": true,
+      "warnings": [],
+      "n_ctx_clean": 31,
+      "pred_clean": "北京",
+      "gold": "北京",
+      "correct_clean": true,
+      "pred_noise8": "北京",
+      "correct_noise8": true
+    },
+    {
+      "task": "fact_planet",
+      "category": "fact",
+      "candidates": [
+        "水星",
+        "金星",
+        "地球",
+        "火星"
+      ],
+      "cand_ids": [
+        52510,
+        34230,
+        102493,
+        111062
+      ],
+      "distinct_first_token": true,
+      "warnings": [],
+      "n_ctx_clean": 36,
+      "pred_clean": "水星",
+      "gold": "水星",
+      "correct_clean": true,
+      "pred_noise8": "地球",
+      "correct_noise8": false
+    },
+    {
+      "task": "fact_fish",
+      "category": "fact",
+      "candidates": [
+        "哺乳",
+        "鱼类",
+        "爬行",
+        "两栖"
+      ],
+      "cand_ids": [
+        115357,
+        116828,
+        102377,
+        77540
+      ],
+      "distinct_first_token": true,
+      "warnings": [],
+      "n_ctx_clean": 35,
+      "pred_clean": "哺乳",
+      "gold": "哺乳",
+      "correct_clean": true,
+      "pred_noise8": "哺乳",
+      "correct_noise8": true
+    },
+    {
+      "task": "arith_mul",
+      "category": "arithmetic",
+      "candidates": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "cand_ids": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "distinct_first_token": true,
+      "warnings": [],
+      "n_ctx_clean": 68,
+      "pred_clean": "A",
+      "gold": "A",
+      "correct_clean": true,
+      "pred_noise8": "A",
+      "correct_noise8": true
+    },
+    {
+      "task": "arith_add",
+      "category": "arithmetic",
+      "candidates": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "cand_ids": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "distinct_first_token": true,
+      "warnings": [],
+      "n_ctx_clean": 73,
+      "pred_clean": "B",
+      "gold": "B",
+      "correct_clean": true,
+      "pred_noise8": "D",
+      "correct_noise8": false
+    },
+    {
+      "task": "instr_odd",
+      "category": "instruction",
+      "candidates": [
+        "土豆",
+        "苹果",
+        "香蕉",
+        "梨"
+      ],
+      "cand_ids": [
+        109971,
+        104167,
+        112622,
+        105914
+      ],
+      "distinct_first_token": true,
+      "warnings": [],
+      "n_ctx_clean": 41,
+      "pred_clean": "土豆",
+      "gold": "土豆",
+      "correct_clean": true,
+      "pred_noise8": "梨",
+      "correct_noise8": false
+    },
+    {
+      "task": "instr_neg",
+      "category": "instruction",
+      "candidates": [
+        "不能",
+        "可以",
+        "能",
+        "一定"
+      ],
+      "cand_ids": [
+        53153,
+        73670,
+        26232,
+        99623
+      ],
+      "distinct_first_token": true,
+      "warnings": [],
+      "n_ctx_clean": 50,
+      "pred_clean": "不能",
+      "gold": "不能",
+      "correct_clean": true,
+      "pred_noise8": "不能",
+      "correct_noise8": true
+    },
+    {
+      "task": "needle_code",
+      "category": "needle",
+      "candidates": [
+        "蓝鲸",
+        "红鲸",
+        "灰鲸",
+        "白鲸"
+      ],
+      "cand_ids": [
+        100400,
+        99425,
+        100815,
+        99243
+      ],
+      "distinct_first_token": true,
+      "warnings": [],
+      "n_ctx_clean": 84,
+      "pred_clean": "蓝鲸",
+      "gold": "蓝鲸",
+      "correct_clean": true,
+      "pred_noise8": "蓝鲸",
+      "correct_noise8": true
+    },
+    {
+      "task": "needle_owner",
+      "category": "needle",
+      "candidates": [
+        "陈晨",
+        "姚工",
+        "王工",
+        "李工"
+      ],
+      "cand_ids": [
+        100348,
+        102624,
+        99445,
+        100339
+      ],
+      "distinct_first_token": true,
+      "warnings": [],
+      "n_ctx_clean": 82,
+      "pred_clean": "陈晨",
+      "gold": "陈晨",
+      "correct_clean": true,
+      "pred_noise8": "陈晨",
+      "correct_noise8": true
+    },
+    {
+      "task": "needle_temp",
+      "category": "needle",
+      "candidates": [
+        "低温",
+        "高温",
+        "常温",
+        "恒温"
+      ],
+      "cand_ids": [
+        109878,
+        105650,
+        38953,
+        101261
+      ],
+      "distinct_first_token": true,
+      "warnings": [],
+      "n_ctx_clean": 79,
+      "pred_clean": "低温",
+      "gold": "低温",
+      "correct_clean": true,
+      "pred_noise8": "低温",
+      "correct_noise8": true
+    }
+  ],
+  "summary": {
+    "n_tasks": 10,
+    "n_pass": 10
+  }
+}

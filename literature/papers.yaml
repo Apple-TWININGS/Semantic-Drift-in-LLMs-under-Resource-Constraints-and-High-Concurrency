@@ -1,0 +1,637 @@
+generated_by: scripts/build_papers_index.py
+source_drafts:
+- literature\drafts\topic_a_numerics_attention.md
+- literature\drafts\topic_b_context_rag.md
+- literature\drafts\topic_c_degeneration_alignment.md
+n_unique_papers: 79
+n_by_topic:
+  A_numerics_attention: 28
+  C_degeneration_alignment: 25
+  B_context_rag: 30
+papers:
+- arxiv: '1810.11953'
+  title: 'Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift'
+  topic: C_degeneration_alignment
+  year: 1953
+  note: '- **ID**：arXiv:1810.11953 / DOI 10.48550/arXiv.1810.11953'
+  topics:
+  - C_degeneration_alignment
+  - C_degeneration_alignment
+- arxiv: '1904.09751'
+  title: The Curious Case of Neural Text Degeneration
+  topic: C_degeneration_alignment
+  year: 1904
+  note: '- **ID**：arXiv:1904.09751 / DOI 10.48550/arXiv.1904.09751'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '1908.04319'
+  title: Neural Text Generation with Unlikelihood Training
+  topic: C_degeneration_alignment
+  year: 1908
+  note: '- **ID**：arXiv:1908.04319 / DOI 10.48550/arXiv.1908.04319'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '1909.05858'
+  title: 'CTRL: A Conditional Transformer Language Model for Controllable Generation'
+  topic: C_degeneration_alignment
+  year: 1909
+  note: '- **ID**：arXiv:1909.05858 / DOI 10.48550/arXiv.1909.05858'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2109.08705'
+  title: Relating Neural Text Degeneration to Exposure Bias
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2109.08705 / DOI 10.48550/arXiv.2109.08705'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2203.02155'
+  title: Training language models to follow instructions with human feedback
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2203.02155 / DOI 10.48550/arXiv.2203.02155'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2205.14135'
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness'
+  topic: A_numerics_attention
+  year: 2022
+  note: Tri Dao et al., 2022 · arXiv:2205.14135（NeurIPS 2022）
+  topics:
+  - A_numerics_attention
+- arxiv: '2208.07339'
+  title: 'LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale'
+  topic: A_numerics_attention
+  year: 2022
+  note: Tim Dettmers et al., 2022 · arXiv:2208.07339（NeurIPS 2022）
+  topics:
+  - A_numerics_attention
+  - A_numerics_attention
+- arxiv: '2209.05433'
+  title: FP8 Formats for Deep Learning
+  topic: A_numerics_attention
+  year: 2022
+  note: Paulius Micikevicius et al., 2022 · arXiv:2209.05433（NVIDIA / Arm / Intel
+    联合提案）
+  topics:
+  - A_numerics_attention
+- arxiv: '2210.10760'
+  title: Scaling Laws for Reward Model Overoptimization
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2210.10760 / DOI 10.48550/arXiv.2210.10760'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2211.10438'
+  title: 'SmoothQuant: Accurate and Efficient Post-Training Quantization for Large
+    Language Models'
+  topic: A_numerics_attention
+  year: 2023
+  note: Guangxuan Xiao et al., 2023 · arXiv:2211.10438（ICML 2023）
+  topics:
+  - A_numerics_attention
+- arxiv: '2211.11014'
+  title: Understanding and Improving Knowledge Distillation for Quantization-Aware
+    Training of Large Transformer Encoders
+  topic: A_numerics_attention
+  year: 2022
+  note: Minsoo Kim et al., 2022 · arXiv:2211.11014（EMNLP 2022）
+  topics:
+  - A_numerics_attention
+- arxiv: '2211.17192'
+  title: Fast Inference from Transformers via Speculative Decoding
+  topic: A_numerics_attention
+  year: 2022
+  note: Yaniv Leviathan et al., 2022 · arXiv:2211.17192（ICML 2023 Oral）
+  topics:
+  - A_numerics_attention
+- arxiv: '2303.06296'
+  title: Stabilizing Transformer Training by Preventing Attention Entropy Collapse
+  topic: A_numerics_attention
+  year: 2023
+  note: Shuangfei Zhai et al., 2023 · arXiv:2303.06296（ICML 2023）
+  topics:
+  - A_numerics_attention
+- arxiv: '2303.11315'
+  title: Context-faithful Prompting for Large Language Models
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2303.11315](https://arxiv.org/abs/2303.11315)'
+  topics:
+  - B_context_rag
+- arxiv: '2304.03442'
+  title: 'Generative Agents: Interactive Simulacra of Human Behavior'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2304.03442](https://arxiv.org/abs/2304.03442)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2305.14627'
+  title: Enabling Large Language Models to Generate Text with Citations（ALCE）
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2305.14627](https://arxiv.org/abs/2305.14627)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2305.17493'
+  title: 'The Curse of Recursion: Training on Generated Data Makes Models Forget'
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2305.17493 / DOI 10.48550/arXiv.2305.17493'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2306.14048'
+  title: 'H₂O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language
+    Models'
+  topic: A_numerics_attention
+  year: 2023
+  note: Zhenyu Zhang et al., 2023 · arXiv:2306.14048（NeurIPS 2023）
+  topics:
+  - A_numerics_attention
+  - A_numerics_attention
+- arxiv: '2307.03172'
+  title: 'Lost in the Middle: How Language Models Use Long Contexts'
+  topic: A_numerics_attention
+  year: 2023
+  note: Nelson F. Liu et al., 2023 · arXiv:2307.03172（TACL 2024）
+  topics:
+  - A_numerics_attention
+  - B_context_rag
+  - C_degeneration_alignment
+- arxiv: '2308.12097'
+  title: Instruction Position Matters in Sequence Generation with Large Language Models
+  topic: B_context_rag
+  year: 2097
+  note: '- arXiv：[2308.12097](https://arxiv.org/abs/2308.12097)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2308.14508'
+  title: 可复用的数据集 / 基准 / 开源代码
+  topic: A_numerics_attention
+  year: null
+  note: '| LongBench | https://github.com/THUDM/LongBench （arXiv:2308.14508） | 中英双语
+    21 数据集 6 类长文本任务 |'
+  topics:
+  - A_numerics_attention
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2309.06180'
+  title: Efficient Memory Management for Large Language Model Serving with PagedAttention
+  topic: A_numerics_attention
+  year: 2023
+  note: Woosuk Kwon et al., 2023 · arXiv:2309.06180（SOSP 2023，vLLM）
+  topics:
+  - A_numerics_attention
+- arxiv: '2309.06256'
+  title: Mitigating the Alignment Tax of RLHF
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2309.06256 / DOI 10.48550/arXiv.2309.06256'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2309.15217'
+  title: 'Ragas: Automated Evaluation of Retrieval Augmented Generation'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2309.15217](https://arxiv.org/abs/2309.15217)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2309.17453'
+  title: Efficient Streaming Language Models with Attention Sinks
+  topic: A_numerics_attention
+  year: 2023
+  note: Guangxuan Xiao et al., 2023 · arXiv:2309.17453（ICLR 2024）
+  topics:
+  - A_numerics_attention
+  - A_numerics_attention
+- arxiv: '2310.08560'
+  title: 'MemGPT: Towards LLMs as Operating Systems'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2310.08560](https://arxiv.org/abs/2310.08560)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2310.13548'
+  title: Towards Understanding Sycophancy in Language Models
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2310.13548](https://arxiv.org/abs/2310.13548)'
+  topics:
+  - B_context_rag
+  - C_degeneration_alignment
+- arxiv: '2310.14971'
+  title: 'Penalty Decoding: Well Suppress the Self-Reinforcement Effect in Open-Ended
+    Text Generation'
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2310.14971 / DOI 10.48550/arXiv.2310.14971'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2310.20410'
+  title: 'FollowBench: A Multi-level Fine-grained Constraints Following Benchmark
+    for Large Language Models'
+  topic: B_context_rag
+  year: 2041
+  note: '- arXiv：[2310.20410](https://arxiv.org/abs/2310.20410)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2311.08147'
+  title: 'RECALL: A Benchmark for LLMs Robustness against External Counterfactual
+    Knowledge'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2311.08147](https://arxiv.org/abs/2311.08147)'
+  topics:
+  - B_context_rag
+- arxiv: '2311.08377'
+  title: Learning to Filter Context for Retrieval-Augmented Generation（FILCO）
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2311.08377](https://arxiv.org/abs/2311.08377)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2311.09476'
+  title: 'ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation
+    Systems'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2311.09476](https://arxiv.org/abs/2311.09476)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2312.06674'
+  title: Towards Verifiable Text Generation with Evolving Memory and Self-Reflection
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2312.06674](https://arxiv.org/abs/2312.06674)'
+  topics:
+  - B_context_rag
+- arxiv: '2401.00396'
+  title: 'RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented
+    Language Models'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2401.00396](https://arxiv.org/abs/2401.00396)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2401.14887'
+  title: 'The Power of Noise: Redefining Retrieval for RAG Systems'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2401.14887](https://arxiv.org/abs/2401.14887)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2401.17043'
+  title: 附表：正文外但已核验的支撑条目（不计入 28 篇统计）
+  topic: B_context_rag
+  year: 2024
+  note: Language Models** — Yuanjie Lyu et al., 2024，arXiv:[2401.17043](https://arxiv.org/abs/2401.17043)。
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2401.18079'
+  title: 'KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization'
+  topic: A_numerics_attention
+  year: 2024
+  note: Coleman Hooper et al., 2024 · arXiv:2401.18079（NeurIPS 2024）
+  topics:
+  - A_numerics_attention
+  - A_numerics_attention
+- arxiv: '2402.02750'
+  title: 'KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache'
+  topic: A_numerics_attention
+  year: 2024
+  note: Zirui Liu et al., 2024 · arXiv:2402.02750（ICML 2024）
+  topics:
+  - A_numerics_attention
+  - A_numerics_attention
+- arxiv: '2402.03744'
+  title: 'INSIDE: LLMs'' Internal States Retain the Power of Hallucination Detection'
+  topic: A_numerics_attention
+  year: 2024
+  note: Chao Chen et al., 2024 · arXiv:2402.03744（ICLR 2024）
+  topics:
+  - A_numerics_attention
+- arxiv: '2402.09345'
+  title: 'InfoRM: Mitigating Reward Hacking in RLHF via Information-Theoretic Reward
+    Modeling'
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2402.09345 / DOI 10.48550/arXiv.2402.09345'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2402.10962'
+  title: Measuring and Controlling Instruction (In)Stability in Language Model Dialogs
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2402.10962 / DOI 10.48550/arXiv.2402.10962'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2402.15089'
+  title: 'AttributionBench: How Hard is Automatic Attribution Evaluation?'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2402.15089](https://arxiv.org/abs/2402.15089)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2402.17762'
+  title: Massive Activations in Large Language Models
+  topic: A_numerics_attention
+  year: 2024
+  note: Mingjie Sun et al., 2024 · arXiv:2402.17762（COLM 2024）
+  topics:
+  - A_numerics_attention
+  - A_numerics_attention
+- arxiv: '2403.01241'
+  title: 'IntactKV: Improving Large Language Model Quantization by Keeping Pivot Tokens
+    Intact'
+  topic: A_numerics_attention
+  year: 2024
+  note: Ruikang Liu et al., 2024 · arXiv:2403.01241（ACL 2024 Findings）
+  topics:
+  - A_numerics_attention
+- arxiv: '2403.04797'
+  title: 'Found in the Middle: How Language Models Use Long Contexts Better via Plug-and-Play
+    Positional Encoding'
+  topic: A_numerics_attention
+  year: 2024
+  note: Zhenyu Zhang et al., 2024 · arXiv:2403.04797
+  topics:
+  - A_numerics_attention
+- arxiv: '2404.00456'
+  title: 'QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs'
+  topic: A_numerics_attention
+  year: 2024
+  note: Saleh Ashkboos et al., 2024 · arXiv:2404.00456
+  topics:
+  - A_numerics_attention
+  - A_numerics_attention
+- arxiv: '2404.01413'
+  title: Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating
+    Real and Synthetic Data
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2404.01413 / DOI 10.48550/arXiv.2404.01413'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2404.02060'
+  title: Long-context LLMs Struggle with Long In-context Learning（LongICLBench）
+  topic: B_context_rag
+  year: 2060
+  note: '- arXiv：[2404.02060](https://arxiv.org/abs/2404.02060)'
+  topics:
+  - B_context_rag
+- arxiv: '2404.05411'
+  title: 'Know When To Stop: A Study of Semantic Drift in Text Generation'
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2404.05411 / DOI 10.48550/arXiv.2404.05411'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2404.06654'
+  title: 可复用的数据集 / 基准 / 开源代码
+  topic: A_numerics_attention
+  year: null
+  note: '| RULER | https://github.com/hsiehjackson/RULER （arXiv:2404.06654） | NIAH
+    的可配置扩展 + 多跳追踪/聚合；报告长上下文真实有效长度的首选 |'
+  topics:
+  - A_numerics_attention
+- arxiv: '2404.14469'
+  title: 'SnapKV: LLM Knows What You are Looking for Before Generation'
+  topic: A_numerics_attention
+  year: 2024
+  note: Yuhong Li et al., 2024 · arXiv:2404.14469（NeurIPS 2024）
+  topics:
+  - A_numerics_attention
+  - A_numerics_attention
+- arxiv: '2404.15574'
+  title: Retrieval Head Mechanistically Explains Long-Context Factuality
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2404.15574](https://arxiv.org/abs/2404.15574)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2406.02900'
+  title: Scaling Laws for Reward Model Overoptimization in Direct Alignment Algorithms
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2406.02900 / DOI 10.48550/arXiv.2406.02900'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2406.15927'
+  title: 'Semantic Entropy Probes: Robust and Cheap Hallucination Detection in LLMs'
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2406.15927 / DOI 10.48550/arXiv.2406.15927'
+  topics:
+  - C_degeneration_alignment
+  - C_degeneration_alignment
+- arxiv: '2407.08608'
+  title: 'FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision'
+  topic: A_numerics_attention
+  year: 2024
+  note: Jay Shah et al., 2024 · arXiv:2407.08608
+  topics:
+  - A_numerics_attention
+  - A_numerics_attention
+- arxiv: '2409.00729'
+  title: 'ContextCite: Attributing Model Generation to Context'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2409.00729](https://arxiv.org/abs/2409.00729)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2410.02367'
+  title: 'SageAttention: Accurate 8-Bit Attention for Plug-and-play Inference Acceleration'
+  topic: A_numerics_attention
+  year: 2024
+  note: Jintao Zhang et al., 2024 · arXiv:2410.02367（ICLR 2025）
+  topics:
+  - A_numerics_attention
+- arxiv: '2410.03727'
+  title: 'FaithEval: Can Your Language Model Stay Faithful to Context, Even If "The
+    Moon is Made of Marshmallows"'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2410.03727](https://arxiv.org/abs/2410.03727)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2410.10781'
+  title: 'When Attention Sink Emerges in Language Models: An Empirical View'
+  topic: A_numerics_attention
+  year: 2024
+  note: Xiangming Gu et al., 2024 · arXiv:2410.10781（ICLR 2025 Spotlight）
+  topics:
+  - A_numerics_attention
+  - A_numerics_attention
+- arxiv: '2410.10813'
+  title: 'LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2410.10813](https://arxiv.org/abs/2410.10813)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2412.00648'
+  title: 'DFRot: Achieving Outlier-Free and Massive Activation-Free for Rotated LLMs
+    with Refined Rotation'
+  topic: A_numerics_attention
+  year: 2024
+  note: Jingyang Xiang & Sai Qian Zhang, 2024 · arXiv:2412.00648（COLM 2025）
+  topics:
+  - A_numerics_attention
+- arxiv: '2412.06593'
+  title: 'Anchoring Bias in Large Language Models: An Experimental Study'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2412.06593](https://arxiv.org/abs/2412.06593)'
+  topics:
+  - B_context_rag
+- arxiv: '2412.16545'
+  title: 'Attention Entropy is a Key Factor: An Analysis of Parallel Context Encoding'
+  topic: A_numerics_attention
+  year: 2024
+  note: Zhisong Zhang et al., 2024 · arXiv:2412.16545（ACL 2025）
+  topics:
+  - A_numerics_attention
+- arxiv: '2502.05167'
+  title: 关键问题回答：现有工作是否有「上下文噪声 → 注意力权重稀释」的量化公式？
+  topic: B_context_rag
+  year: null
+  note: NoLiMa（[2502.05167](https://arxiv.org/abs/2502.05167)）把随长度下降归因于注意力在无字面匹配时
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2502.08745'
+  title: 'IHEval: Evaluating Language Models on Following the Instruction Hierarchy'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2502.08745](https://arxiv.org/abs/2502.08745)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2502.15851'
+  title: 'Control Illusion: The Failure of Instruction Hierarchies in Large Language
+    Models'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2502.15851](https://arxiv.org/abs/2502.15851)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2504.02732'
+  title: Why do LLMs attend to the first token?
+  topic: A_numerics_attention
+  year: 2025
+  note: Federico Barbero et al., 2025 · arXiv:2504.02732
+  topics:
+  - A_numerics_attention
+- arxiv: '2505.06120'
+  title: LLMs Get Lost In Multi-Turn Conversation
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2505.06120 / DOI 10.48550/arXiv.2505.06120'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2505.06914'
+  title: 'The Distracting Effect: Understanding Irrelevant Passages in RAG'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2505.06914](https://arxiv.org/abs/2505.06914)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2506.09501'
+  title: Understanding and Mitigating Numerical Sources of Nondeterminism in LLM Inference
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2506.09501 / DOI 10.48550/arXiv.2506.09501'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2509.01093'
+  title: Natural Context Drift Undermines the Natural Language Understanding of Large
+    Language Models
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2509.01093 / DOI 10.48550/arXiv.2509.01093'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2509.04438'
+  title: 'The Telephone Game: Evaluating Semantic Drift in Unified Models'
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2509.04438 / DOI 10.48550/arXiv.2509.04438'
+  topics:
+  - C_degeneration_alignment
+  - C_degeneration_alignment
+- arxiv: '2511.17826'
+  title: Deterministic Inference across Tensor Parallel Sizes That Eliminates Training-Inference
+    Mismatch
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2511.17826 / DOI 10.48550/arXiv.2511.17826'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2512.10787'
+  title: 'Replace, Don''t Expand: Mitigating Context Dilution in Multi-Hop RAG via
+    Fixed-Budget Evidence Assembly'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2512.10787](https://arxiv.org/abs/2512.10787)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2512.14313'
+  title: 'Dynamic Context Selection for Retrieval-Augmented Generation: Mitigating
+    Distractors and Positional Bias'
+  topic: B_context_rag
+  year: null
+  note: '- arXiv：[2512.14313](https://arxiv.org/abs/2512.14313)'
+  topics:
+  - B_context_rag
+  - B_context_rag
+  - B_context_rag
+- arxiv: '2603.24124'
+  title: 'The Alignment Tax: Response Homogenization in Aligned LLMs and Its Implications
+    for Uncertainty Estimation'
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2603.24124 / DOI 10.48550/arXiv.2603.24124'
+  topics:
+  - C_degeneration_alignment
+- arxiv: '2605.26266'
+  title: Gap 1（最关键）：**没有 2022–2025 的端到端「quantization error → attention score perturbation
+    → output drift」实证论文**
+  topic: A_numerics_attention
+  year: 2026
+  note: 1. 量化误差注入后，**softmax 输出的概率质量迁移是否具有系统性方向**（偏向 sink / 偏向近期 token / 随机）？——2026
+    年的 Jensen bias 结果（arXiv:2605.26266，超出窗口）暗示「偏向被量化 key」是一种系统性偏差，但**在 LLM 文本生成上无人验证**。
+  topics:
+  - A_numerics_attention
+- arxiv: '2607.09791'
+  title: Gauge dependence and structured-output corruption in sign-branched repetition
+    penalties
+  topic: C_degeneration_alignment
+  year: null
+  note: '- **ID**：arXiv:2607.09791 / DOI 10.48550/arXiv.2607.09791'
+  topics:
+  - C_degeneration_alignment

@@ -1,0 +1,37 @@
+{
+  "noise2": {
+    "jsd_mean": 0.12595615900509638,
+    "flip_rate": 0.4,
+    "mass_needle_mean": NaN,
+    "mass_instruction_mean": 0.05631106309592724,
+    "noise_frac_mean": 0.5197650098698072
+  },
+  "noise4": {
+    "jsd_mean": 0.12216648449460206,
+    "flip_rate": 0.4,
+    "mass_needle_mean": NaN,
+    "mass_instruction_mean": 0.04042455367743969,
+    "noise_frac_mean": 0.6569025835145098
+  },
+  "noise8": {
+    "jsd_mean": 0.1256750385608129,
+    "flip_rate": 0.4,
+    "mass_needle_mean": NaN,
+    "mass_instruction_mean": 0.025755418092012407,
+    "noise_frac_mean": 0.78265239017948
+  },
+  "noise12": {
+    "jsd_mean": 0.12481658549380643,
+    "flip_rate": 0.4,
+    "mass_needle_mean": NaN,
+    "mass_instruction_mean": 0.019676132872700692,
+    "noise_frac_mean": 0.8346179999710183
+  },
+  "noise16": {
+    "jsd_mean": 0.1210279104838841,
+    "flip_rate": 0.4,
+    "mass_needle_mean": NaN,
+    "mass_instruction_mean": 0.01531414147466421,
+    "noise_frac_mean": 0.8715833923912092
+  }
+}
