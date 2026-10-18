@@ -32,6 +32,7 @@ class Observation:
     attn: dict[str, float]
     n_tokens: int
     seconds: float
+    rows: np.ndarray | None = None   # 最后一层 query 的注意力分布 (layers, H, L)
 
     @property
     def n_ctx(self) -> int:
@@ -74,7 +75,15 @@ def observe(
     """跑一次前向，返回 (观察结果, 量化扰动统计)。"""
     t0 = time.time()
     ids, used_text = truncate_to(bundle, text, max_tokens)
-    qstats: dict[str, float] = {"weight_rel_err": 0.0, "act_rel_err": 0.0}
+    qstats: dict[str, float] = {
+        "weight_rel_err": 0.0,
+        "act_rel_err": 0.0,
+        "kv_rel_err": 0.0,
+        "kv_err_norm": 0.0,
+        "kv_coherence": 0.0,
+        "w_qk_rel_err": 0.0,
+        "w_vo_rel_err": 0.0,
+    }
 
     if recipe is None or recipe.is_noop:
         probe = (
@@ -113,6 +122,7 @@ def observe(
             logits = out.logits[0, -1].float()
 
     attn = aggregate_stats(stats) if stats is not None else {}
+    last_rows = stats.get("last_rows") if stats is not None else None
     obs = Observation(
         text=used_text,
         ids=ids,
@@ -120,6 +130,7 @@ def observe(
         attn=attn,
         n_tokens=int(ids.shape[1]),
         seconds=time.time() - t0,
+        rows=last_rows,
     )
     return obs, qstats
 

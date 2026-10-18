@@ -1,0 +1,180 @@
+{
+  "n_rows": 130,
+  "n_kv_rows": 130,
+  "pearson": {
+    "err_vs_ds": 0.053359191068979045,
+    "coherence_vs_ds": 0.05796732485297343,
+    "err_vs_coherence": 0.5814185858077281
+  },
+  "ols": {
+    "intercept": 0.22764,
+    "err_coef": 0.10804,
+    "coherence_coef": 0.1973,
+    "r2": 0.0039,
+    "n": 130
+  },
+  "logistic_flip": {
+    "names": [
+      "intercept",
+      "err_norm",
+      "coherence"
+    ],
+    "coef": [
+      0.06985,
+      0.98443,
+      -0.64021
+    ],
+    "se": [
+      0.76127,
+      3.04155,
+      4.04146
+    ],
+    "n": 130,
+    "n_pos": 67,
+    "auc": 0.5276,
+    "brier": 0.2496,
+    "converged": true
+  },
+  "per_config": [
+    {
+      "config": "k_int4",
+      "desc": "只量化 K（改注意力分数）",
+      "ds_mean": 0.62781,
+      "ds_ci_low": 0.58373,
+      "ds_ci_high": 0.66132,
+      "ds_cand_mean": 0.30745,
+      "ds_cand_ci_low": 0.18105,
+      "ds_cand_ci_high": 0.43763,
+      "n": 13,
+      "flip": 0.462,
+      "coherence": 0.3079,
+      "err_norm": 0.1746
+    },
+    {
+      "config": "v_int4",
+      "desc": "只量化 V（改信息内容）",
+      "ds_mean": 0.31179,
+      "ds_ci_low": 0.16867,
+      "ds_ci_high": 0.4603,
+      "ds_cand_mean": 0.25589,
+      "ds_cand_ci_low": 0.11563,
+      "ds_cand_ci_high": 0.40324,
+      "n": 13,
+      "flip": 0.462,
+      "coherence": 0.172,
+      "err_norm": 0.1659
+    },
+    {
+      "config": "kv_int4_pertoken",
+      "desc": "K+V per-token",
+      "ds_mean": 0.66767,
+      "ds_ci_low": 0.65133,
+      "ds_ci_high": 0.6809,
+      "ds_cand_mean": 0.30165,
+      "ds_cand_ci_low": 0.15555,
+      "ds_cand_ci_high": 0.45635,
+      "n": 13,
+      "flip": 0.538,
+      "coherence": 0.2401,
+      "err_norm": 0.1708
+    },
+    {
+      "config": "kv_int4_perchannel",
+      "desc": "K+V per-channel",
+      "ds_mean": 0.40628,
+      "ds_ci_low": 0.29594,
+      "ds_ci_high": 0.51388,
+      "ds_cand_mean": 0.28725,
+      "ds_cand_ci_low": 0.15966,
+      "ds_cand_ci_high": 0.4024,
+      "n": 13,
+      "flip": 0.615,
+      "coherence": 0.2042,
+      "err_norm": 0.0846
+    },
+    {
+      "config": "kv_int4_pertensor",
+      "desc": "K+V per-tensor（最相干）",
+      "ds_mean": 0.68876,
+      "ds_ci_low": 0.68637,
+      "ds_ci_high": 0.69098,
+      "ds_cand_mean": 0.31055,
+      "ds_cand_ci_low": 0.16469,
+      "ds_cand_ci_high": 0.45345,
+      "n": 13,
+      "flip": 0.538,
+      "coherence": 0.2499,
+      "err_norm": 0.229
+    },
+    {
+      "config": "kv_int8_pertoken",
+      "desc": "K+V 8bit per-token",
+      "ds_mean": 0.29525,
+      "ds_ci_low": 0.13792,
+      "ds_ci_high": 0.44684,
+      "ds_cand_mean": 0.2536,
+      "ds_cand_ci_low": 0.12631,
+      "ds_cand_ci_high": 0.39917,
+      "n": 13,
+      "flip": 0.462,
+      "coherence": 0.1738,
+      "err_norm": 0.0099
+    },
+    {
+      "config": "kv_int8_pertensor",
+      "desc": "K+V 8bit per-tensor",
+      "ds_mean": 0.30945,
+      "ds_ci_low": 0.16189,
+      "ds_ci_high": 0.46567,
+      "ds_cand_mean": 0.26886,
+      "ds_cand_ci_low": 0.13621,
+      "ds_cand_ci_high": 0.41524,
+      "n": 13,
+      "flip": 0.462,
+      "coherence": 0.1682,
+      "err_norm": 0.0142
+    },
+    {
+      "config": "kv_int4_layers0_7",
+      "desc": "只量化前 1/3 层",
+      "ds_mean": 0.52205,
+      "ds_ci_low": 0.414,
+      "ds_ci_high": 0.60485,
+      "ds_cand_mean": 0.31734,
+      "ds_cand_ci_low": 0.16549,
+      "ds_cand_ci_high": 0.45477,
+      "n": 13,
+      "flip": 0.538,
+      "coherence": 0.316,
+      "err_norm": 0.1858
+    },
+    {
+      "config": "kv_int4_layers8_15",
+      "desc": "只量化中间 1/3 层",
+      "ds_mean": 0.39983,
+      "ds_ci_low": 0.2731,
+      "ds_ci_high": 0.51855,
+      "ds_cand_mean": 0.30519,
+      "ds_cand_ci_low": 0.17002,
+      "ds_cand_ci_high": 0.43166,
+      "n": 13,
+      "flip": 0.615,
+      "coherence": 0.2166,
+      "err_norm": 0.16
+    },
+    {
+      "config": "kv_int4_layers16_23",
+      "desc": "只量化后 1/3 层",
+      "ds_mean": 0.27218,
+      "ds_ci_low": 0.1148,
+      "ds_ci_high": 0.43952,
+      "ds_cand_mean": 0.25398,
+      "ds_cand_ci_low": 0.10939,
+      "ds_cand_ci_high": 0.40904,
+      "n": 13,
+      "flip": 0.462,
+      "coherence": 0.1728,
+      "err_norm": 0.1661
+    }
+  ]
+}

@@ -142,6 +142,30 @@ def restricted_margin(
     return float((t[id_a] - t[id_b]).item())
 
 
+def answer_stats(
+    logits: torch.Tensor | np.ndarray,
+    candidate_ids: Sequence[int],
+    gold: int,
+) -> dict[str, float]:
+    """答案层面的读数：正确概率、正确与最强竞争者的 logit margin、是否答对。
+
+    margin 是"阈值预测"的核心自变量：reference 条件下 margin 越小，
+    同一剂量的扰动越容易把答案翻过去。
+    """
+    t = torch.as_tensor(logits, dtype=torch.float64).flatten()
+    cand = list(candidate_ids)
+    probs = log_probs(t).exp()
+    gold_logit = float(t[cand[gold]].item())
+    others = [float(t[c].item()) for i, c in enumerate(cand) if i != gold]
+    best_other = max(others) if others else float("-inf")
+    return {
+        "gold_prob": float(probs[cand[gold]].item()),
+        "gold_logit": gold_logit,
+        "margin": gold_logit - best_other,
+        "cand_acc": float(int(t[torch.as_tensor(cand, dtype=torch.long)].argmax().item()) == gold),
+    }
+
+
 def drift_report(
     logits_ref: torch.Tensor | np.ndarray,
     logits_pert: torch.Tensor | np.ndarray,
@@ -292,3 +316,21 @@ def self_overlap(ids: Sequence[int]) -> float:
     if not tail:
         return 0.0
     return sum(g in head for g in tail) / len(tail)
+
+def attention_jsd(p: np.ndarray, q: np.ndarray, eps: float = 1e-12) -> float:
+    """两个注意力分布（最后一维是 key 位置）的平均 JSD。
+
+    K/V 量化是否"把注意力推走"的直接度量：它比 logits 层的 JSD 更靠近机制。
+    """
+    p = np.asarray(p, dtype=np.float64)
+    q = np.asarray(q, dtype=np.float64)
+    if p.shape != q.shape:
+        return float("nan")
+    p = np.clip(p, eps, None)
+    q = np.clip(q, eps, None)
+    p = p / p.sum(-1, keepdims=True)
+    q = q / q.sum(-1, keepdims=True)
+    m = 0.5 * (p + q)
+    kl_pm = (p * (np.log(p) - np.log(m))).sum(-1)
+    kl_qm = (q * (np.log(q) - np.log(m))).sum(-1)
+    return float(np.mean(0.5 * (kl_pm + kl_qm)))

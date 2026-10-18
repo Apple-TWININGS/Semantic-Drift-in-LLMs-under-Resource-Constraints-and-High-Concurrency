@@ -270,6 +270,229 @@ def main() -> None:
                 )
             )
 
+    # ======================= v2：机制实验 =======================
+    e7 = jload("e7_kv_mechanism", "summary.json")
+    if e7:
+        parts.append("\n## E7 KV 量化机制（K vs V / 粒度 / 层）\n")
+        per = e7.get("per_config") or []
+        if per:
+            parts.append(
+                table(
+                    ["配置", "说明", "DS 全词表", "DS 候选内", "翻转率", "误差幅度", "跨位置相干性", "n"],
+                    [
+                        [
+                            p["config"],
+                            p.get("desc", ""),
+                            f"{fmt(p['ds_mean'], 4)} [{fmt(p['ds_ci_low'], 3)},{fmt(p['ds_ci_high'], 3)}]",
+                            fmt(p["ds_cand_mean"], 4),
+                            fmt(p.get("flip", 0), 2),
+                            fmt(p["err_norm"], 4),
+                            fmt(p["coherence"], 3),
+                            str(p["n"]),
+                        ]
+                        for p in per
+                    ],
+                )
+            )
+        if e7.get("ols"):
+            o = e7["ols"]
+            parts.append(
+                f"\n回归：DS ≈ {fmt(o['intercept'], 4)} + {fmt(o['err_coef'], 4)}·err "
+                f"+ {fmt(o['coherence_coef'], 4)}·coherence（R²={fmt(o['r2'], 3)}, n={o['n']}）"
+            )
+            p_ = e7.get("pearson") or {}
+            parts.append(
+                f"\nPearson：误差幅度↔DS = {fmt(p_.get('err_vs_ds', 0), 3)}，"
+                f"相干性↔DS = {fmt(p_.get('coherence_vs_ds', 0), 3)}"
+            )
+
+    e8 = jload("e8_threshold", "summary.json")
+    if e8:
+        parts.append("\n## E8 中性噪声的剂量-反应（负面结果）\n")
+        if e8.get("note"):
+            parts.append(f"> {e8['note']}")
+            parts.append(
+                f"> 翻转 {e8.get('n_flips', '?')}/{e8.get('n_rows', '?')} "
+                f"（{fmt(e8.get('flip_rate', 0), 3)}）"
+            )
+        bf = e8.get("by_family") or {}
+        if bf:
+            parts.append(
+                table(
+                    ["任务族", "n", "翻转率", "各剂量翻转数"],
+                    [
+                        [
+                            f,
+                            str(v["n"]),
+                            fmt(v["flip_rate"], 3),
+                            ", ".join(f"{d}:{c}" for d, c in v["flips_by_dose"].items() if c),
+                        ]
+                        for f, v in bf.items()
+                    ],
+                )
+            )
+        models = e8.get("models") or {}
+        if models:
+            parts.append(
+                table(
+                    ["模型", "特征", "留出 AUC", "Brier", "全样本 AUC"],
+                    [
+                        [
+                            m,
+                            ", ".join(models[m]["features"]),
+                            f"{fmt(models[m]['cv']['auc_mean'], 3)} ± {fmt(models[m]['cv']['auc_std'], 3)}",
+                            fmt(models[m]["cv"]["brier_mean"], 3),
+                            fmt(models[m]["fit"]["auc"], 3),
+                        ]
+                        for m in models
+                    ],
+                )
+            )
+        crit = e8.get("critical_dose") or {}
+        obs = e8.get("observed_first_flip_dose") or {}
+        if crit:
+            parts.append(
+                table(
+                    ["任务族", "margin 中位数", "临界剂量 (p=0.5)", "实测首次翻转剂量"],
+                    [
+                        [
+                            k,
+                            fmt(v["margin_ref_median"], 2),
+                            fmt(v["critical_dose_p50"], 1)
+                            if v["critical_dose_p50"] is not None
+                            else "—",
+                            str(obs.get(k)),
+                        ]
+                        for k, v in crit.items()
+                    ],
+                )
+            )
+
+    e9 = jload("e9_interaction", "summary.json")
+    if e9:
+        parts.append("\n## E9 交互效应\n")
+        grid = e9.get("grid") or {}
+        if grid:
+            doses = sorted({int(d) for g in grid.values() for d in g})
+            parts.append(
+                table(
+                    ["KV 精度"] + [f"dose {d}" for d in doses],
+                    [
+                        [str(c)]
+                        + [
+                            f"flip {fmt(grid[c][str(d)]['flip_rate'], 2)} / acc {fmt(grid[c][str(d)]['correct_rate'], 2)}"
+                            for d in doses
+                        ]
+                        for c in grid
+                    ],
+                )
+            )
+        models = e9.get("models") or {}
+        if models:
+            parts.append("\n**模型比较（留出任务 5 折）**\n")
+            parts.append(
+                table(
+                    ["模型", "留出 AUC", "Brier"],
+                    [
+                        [
+                            m,
+                            f"{fmt(models[m]['cv']['auc_mean'], 3)} ± {fmt(models[m]['cv']['auc_std'], 3)}",
+                            fmt(models[m]["cv"]["brier_mean"], 3),
+                        ]
+                        for m in models
+                    ],
+                )
+            )
+
+    e10 = jload("e10_interference", "summary.json")
+    if e10.get("by_type"):
+        parts.append("\n## E10 四类干扰\n")
+        parts.append(
+            table(
+                ["干扰类型", "翻转率", "正确率", "margin 损失", "证据注意力", "干扰注意力"],
+                [
+                    [
+                        t,
+                        fmt(v["flip_rate"], 2),
+                        fmt(v["correct_rate"], 2),
+                        fmt(v["margin_drop"], 2),
+                        fmt(v.get("attn_mass_evidence", 0), 4),
+                        fmt(v.get("attn_mass_distractor", 0), 4),
+                    ]
+                    for t, v in e10["by_type"].items()
+                ],
+            )
+        )
+
+    e11 = jload("e11_deployment", "summary.json")
+    if e11.get("by_probe"):
+        parts.append("\n## E11 部署层（CPU 下界）\n")
+        parts.append(
+            table(
+                ["探针", "n", "JSD 均值", "JSD 最大", "位级一致率"],
+                [
+                    [
+                        k,
+                        str(v["n"]),
+                        fmt(v["jsd_mean"], 6),
+                        fmt(v["jsd_max"], 6),
+                        fmt(v["bitwise_equal_rate"], 2),
+                    ]
+                    for k, v in e11["by_probe"].items()
+                ],
+            )
+        )
+
+    e12 = jload("e12_pareto", "summary.json")
+    if e12.get("points"):
+        parts.append("\n## E12 部署优化（Pareto）\n")
+        parts.append(
+            table(
+                ["配置", "KV bit", "粒度", "检索 k", "n_ctx", "准确率", "DS", "成本"],
+                [
+                    [
+                        p["config"],
+                        str(p["kv_bits"]),
+                        p["granularity"],
+                        str(p["retrieval_k"]),
+                        fmt(p["n_ctx"], 0),
+                        fmt(p["accuracy"], 2),
+                        fmt(p["ds_cand"], 4),
+                        fmt(p["cost"], 0),
+                    ]
+                    for p in e12["points"]
+                ],
+            )
+        )
+        front = e12.get("pareto_frontier") or []
+        if front:
+            parts.append("\n**Pareto 前沿**：" + "、".join(p["config"] for p in front))
+
+    cm = jload("crossmodel", "summary.json")
+    if cm.get("models"):
+        parts.append("\n## 跨模型复现\n")
+        rows = []
+        for label, v in cm["models"].items():
+            if "channels" not in v:
+                rows.append([label, "—", "—", "—", "—", str(v.get("skipped", ""))[:40]])
+                continue
+            rows.append(
+                [
+                    label,
+                    str(v.get("params_m", "")),
+                    f"{fmt(v['channels']['k_int4']['ds_cand'], 4)} / {fmt(v['channels']['v_int4']['ds_cand'], 4)}",
+                    f"{fmt(v['dose']['dose0']['flip'], 2)} → {fmt(v['dose']['dose12']['flip'], 2)}",
+                    "✅" if v.get("k_dominates_v") else "❌",
+                    fmt(v["ref_accuracy"], 2),
+                ]
+            )
+        parts.append(
+            table(
+                ["模型", "参数量(M)", "DS: K / V", "翻转率 dose0→12", "K 主导", "参考准确率"],
+                rows,
+            )
+        )
+
     (R / "SUMMARY.md").write_text("\n".join(parts) + "\n", encoding="utf-8")
     print(f"→ {R / 'SUMMARY.md'}")
 

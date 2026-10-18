@@ -1,0 +1,235 @@
+{
+  "n_rows": 117,
+  "models": {
+    "M1_additive": {
+      "cv": {
+        "model": "M1_additive",
+        "auc_mean": 0.9287,
+        "auc_std": 0.0511,
+        "brier_mean": 0.1648,
+        "acc_mean": 0.8241,
+        "n_folds": 4
+      },
+      "fit": {
+        "names": [
+          "intercept",
+          "E",
+          "dose",
+          "family=convert",
+          "family=instruction",
+          "family=multihop",
+          "family=retrieval"
+        ],
+        "coef": [
+          -10.71058,
+          28.36368,
+          0.14822,
+          -3.22457,
+          5.54292,
+          7.35221,
+          6.47463
+        ],
+        "se": [
+          5.81724,
+          5.68279,
+          0.08552,
+          15.982,
+          5.69725,
+          5.72165,
+          5.70701
+        ],
+        "n": 117,
+        "n_pos": 24,
+        "auc": 0.9655,
+        "brier": 0.0599,
+        "converged": true
+      },
+      "features": [
+        "E",
+        "dose",
+        "family=convert",
+        "family=instruction",
+        "family=multihop",
+        "family=retrieval"
+      ]
+    },
+    "M2_interaction": {
+      "cv": {
+        "model": "M2_interaction",
+        "auc_mean": 0.9092,
+        "auc_std": 0.0778,
+        "brier_mean": 0.1672,
+        "acc_mean": 0.8009,
+        "n_folds": 4
+      },
+      "fit": {
+        "names": [
+          "intercept",
+          "E",
+          "dose",
+          "E_x_dose",
+          "family=convert",
+          "family=instruction",
+          "family=multihop",
+          "family=retrieval"
+        ],
+        "coef": [
+          -10.92016,
+          30.53419,
+          0.18218,
+          -0.30641,
+          -3.22289,
+          5.47093,
+          7.26244,
+          6.38524
+        ],
+        "se": [
+          5.87662,
+          9.73777,
+          0.14928,
+          1.06832,
+          15.98493,
+          5.70098,
+          5.72743,
+          5.71261
+        ],
+        "n": 117,
+        "n_pos": 24,
+        "auc": 0.9655,
+        "brier": 0.0595,
+        "converged": true
+      },
+      "features": [
+        "E",
+        "dose",
+        "E_x_dose",
+        "family=convert",
+        "family=instruction",
+        "family=multihop",
+        "family=retrieval"
+      ]
+    },
+    "M3_margin_interaction": {
+      "cv": {
+        "model": "M3_margin_interaction",
+        "auc_mean": 0.8549,
+        "auc_std": 0.0995,
+        "brier_mean": 0.2015,
+        "acc_mean": 0.787,
+        "n_folds": 4
+      },
+      "fit": {
+        "names": [
+          "intercept",
+          "E",
+          "dose",
+          "E_x_dose",
+          "margin_ref",
+          "family=convert",
+          "family=instruction",
+          "family=multihop",
+          "family=retrieval"
+        ],
+        "coef": [
+          -9.98497,
+          35.41274,
+          0.20126,
+          -0.29238,
+          -0.50862,
+          -3.05311,
+          6.37746,
+          8.55079,
+          9.12193
+        ],
+        "se": [
+          5.58509,
+          10.80479,
+          0.15735,
+          1.12782,
+          0.21051,
+          16.21459,
+          5.40514,
+          5.45049,
+          5.54475
+        ],
+        "n": 117,
+        "n_pos": 24,
+        "auc": 0.9758,
+        "brier": 0.0511,
+        "converged": true
+      },
+      "features": [
+        "E",
+        "dose",
+        "E_x_dose",
+        "margin_ref",
+        "family=convert",
+        "family=instruction",
+        "family=multihop",
+        "family=retrieval"
+      ]
+    }
+  },
+  "grid": {
+    "fp32": {
+      "0": {
+        "flip_rate": 0.0,
+        "correct_rate": 1.0,
+        "ds_cand": -0.0,
+        "attn_jsd": NaN
+      },
+      "6": {
+        "flip_rate": 0.0,
+        "correct_rate": 1.0,
+        "ds_cand": 0.0066,
+        "attn_jsd": NaN
+      },
+      "12": {
+        "flip_rate": 0.077,
+        "correct_rate": 0.923,
+        "ds_cand": 0.0137,
+        "attn_jsd": NaN
+      }
+    },
+    "kv_int8": {
+      "0": {
+        "flip_rate": 0.0,
+        "correct_rate": 1.0,
+        "ds_cand": 0.0169,
+        "attn_jsd": NaN
+      },
+      "6": {
+        "flip_rate": 0.077,
+        "correct_rate": 0.923,
+        "ds_cand": 0.0356,
+        "attn_jsd": NaN
+      },
+      "12": {
+        "flip_rate": 0.077,
+        "correct_rate": 0.923,
+        "ds_cand": 0.0506,
+        "attn_jsd": NaN
+      }
+    },
+    "kv_int4": {
+      "0": {
+        "flip_rate": 0.462,
+        "correct_rate": 0.538,
+        "ds_cand": 0.2739,
+        "attn_jsd": NaN
+      },
+      "6": {
+        "flip_rate": 0.538,
+        "correct_rate": 0.462,
+        "ds_cand": 0.3148,
+        "attn_jsd": NaN
+      },
+      "12": {
+        "flip_rate": 0.615,
+        "correct_rate": 0.385,
+        "ds_cand": 0.3392,
+        "attn_jsd": NaN
+      }
+    }
+  }
+}

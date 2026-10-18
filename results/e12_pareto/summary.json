@@ -1,0 +1,122 @@
+{
+  "n_rows": 56,
+  "constraints": {
+    "ds_max": 0.2,
+    "accuracy_min": 0.0
+  },
+  "cost_model": "32 bytes × n_ctx (fp32 KV 等价) + 40 × k",
+  "points": [
+    {
+      "config": "kv8_per_token_k2",
+      "kv_bits": 8,
+      "granularity": "per_token",
+      "retrieval_k": 2,
+      "n_ctx": 114.4,
+      "accuracy": 0.857,
+      "ds_cand": 0.0616,
+      "cost": 29373.7
+    },
+    {
+      "config": "kv8_per_token_k6",
+      "kv_bits": 8,
+      "granularity": "per_token",
+      "retrieval_k": 6,
+      "n_ctx": 231.4,
+      "accuracy": 0.714,
+      "ds_cand": 0.0976,
+      "cost": 59485.7
+    },
+    {
+      "config": "kv8_per_tensor_k2",
+      "kv_bits": 8,
+      "granularity": "per_tensor",
+      "retrieval_k": 2,
+      "n_ctx": 114.4,
+      "accuracy": 0.857,
+      "ds_cand": 0.0674,
+      "cost": 29373.7
+    },
+    {
+      "config": "kv8_per_tensor_k6",
+      "kv_bits": 8,
+      "granularity": "per_tensor",
+      "retrieval_k": 6,
+      "n_ctx": 231.4,
+      "accuracy": 0.857,
+      "ds_cand": 0.0676,
+      "cost": 59485.7
+    },
+    {
+      "config": "kv4_per_token_k2",
+      "kv_bits": 4,
+      "granularity": "per_token",
+      "retrieval_k": 2,
+      "n_ctx": 114.4,
+      "accuracy": 0.714,
+      "ds_cand": 0.298,
+      "cost": 14726.9
+    },
+    {
+      "config": "kv4_per_token_k6",
+      "kv_bits": 4,
+      "granularity": "per_token",
+      "retrieval_k": 6,
+      "n_ctx": 231.4,
+      "accuracy": 0.286,
+      "ds_cand": 0.4563,
+      "cost": 29862.9
+    },
+    {
+      "config": "kv4_per_tensor_k2",
+      "kv_bits": 4,
+      "granularity": "per_tensor",
+      "retrieval_k": 2,
+      "n_ctx": 114.4,
+      "accuracy": 0.286,
+      "ds_cand": 0.4292,
+      "cost": 14726.9
+    },
+    {
+      "config": "kv4_per_tensor_k6",
+      "kv_bits": 4,
+      "granularity": "per_tensor",
+      "retrieval_k": 6,
+      "n_ctx": 231.4,
+      "accuracy": 0.143,
+      "ds_cand": 0.4171,
+      "cost": 29862.9
+    }
+  ],
+  "pareto_frontier": [
+    {
+      "config": "kv8_per_token_k2",
+      "kv_bits": 8,
+      "granularity": "per_token",
+      "retrieval_k": 2,
+      "n_ctx": 114.4,
+      "accuracy": 0.857,
+      "ds_cand": 0.0616,
+      "cost": 29373.7
+    }
+  ],
+  "best_accuracy": {
+    "config": "kv8_per_token_k2",
+    "kv_bits": 8,
+    "granularity": "per_token",
+    "retrieval_k": 2,
+    "n_ctx": 114.4,
+    "accuracy": 0.857,
+    "ds_cand": 0.0616,
+    "cost": 29373.7
+  },
+  "cheapest_feasible": {
+    "config": "kv8_per_token_k2",
+    "kv_bits": 8,
+    "granularity": "per_token",
+    "retrieval_k": 2,
+    "n_ctx": 114.4,
+    "accuracy": 0.857,
+    "ds_cand": 0.0616,
+    "cost": 29373.7
+  }
+}

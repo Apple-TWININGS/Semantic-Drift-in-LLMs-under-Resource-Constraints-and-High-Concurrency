@@ -1,0 +1,15 @@
+# 跨模型复现用的模型清单。
+# 全部要求：HF 因果 LM、支持 output_attentions（eager）、本地已缓存。
+models:
+  - name: Qwen/Qwen2.5-0.5B-Instruct
+    label: qwen2.5-0.5b
+    lang: zh
+    note: 主实验模型（24 层 / 14 头 / 2 KV 头）
+  - name: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+    label: r1-distill-1.5b
+    lang: zh
+    note: 同 tokenizer 家族、不同训练配方、约 3× 参数 —— 规模+训练配方对照
+  - name: HuggingFaceTB/SmolLM2-135M-Instruct
+    label: smollm2-135m
+    lang: en
+    note: 不同家族 / 不同 tokenizer / 小 4× —— 架构与语言对照（用英文任务子集）

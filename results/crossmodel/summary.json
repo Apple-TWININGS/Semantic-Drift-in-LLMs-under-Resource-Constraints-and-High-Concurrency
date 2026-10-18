@@ -1,0 +1,172 @@
+{
+  "models": {
+    "qwen2.5-0.5b": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "lang": "zh",
+      "params_m": 494.03,
+      "kv_heads": 2,
+      "n_tasks": 9,
+      "ref_accuracy": 0.778,
+      "channels": {
+        "k_int4": {
+          "n": 7,
+          "ds_cand": 0.3773,
+          "attn_jsd": NaN,
+          "flip": 0.571,
+          "correct": 0.429
+        },
+        "v_int4": {
+          "n": 7,
+          "ds_cand": 0.4744,
+          "attn_jsd": NaN,
+          "flip": 0.857,
+          "correct": 0.143
+        },
+        "kv_int4": {
+          "n": 7,
+          "ds_cand": 0.3837,
+          "attn_jsd": NaN,
+          "flip": 0.714,
+          "correct": 0.286
+        }
+      },
+      "dose": {
+        "dose0": {
+          "n": 7,
+          "ds_cand": -0.0,
+          "attn_jsd": NaN,
+          "flip": 0.0,
+          "correct": 1.0
+        },
+        "dose6": {
+          "n": 7,
+          "ds_cand": 0.0122,
+          "attn_jsd": NaN,
+          "flip": 0.0,
+          "correct": 1.0
+        },
+        "dose12": {
+          "n": 7,
+          "ds_cand": 0.0254,
+          "attn_jsd": NaN,
+          "flip": 0.143,
+          "correct": 0.857
+        }
+      },
+      "k_dominates_v": false,
+      "flip_increases_with_dose": true
+    },
+    "r1-distill-1.5b": {
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "lang": "zh",
+      "params_m": 1777.09,
+      "kv_heads": 2,
+      "n_tasks": 9,
+      "ref_accuracy": 0.444,
+      "channels": {
+        "k_int4": {
+          "n": 4,
+          "ds_cand": 0.1171,
+          "attn_jsd": NaN,
+          "flip": 0.75,
+          "correct": 0.25
+        },
+        "v_int4": {
+          "n": 4,
+          "ds_cand": 0.0331,
+          "attn_jsd": NaN,
+          "flip": 0.5,
+          "correct": 0.5
+        },
+        "kv_int4": {
+          "n": 4,
+          "ds_cand": 0.0944,
+          "attn_jsd": NaN,
+          "flip": 0.5,
+          "correct": 0.5
+        }
+      },
+      "dose": {
+        "dose0": {
+          "n": 4,
+          "ds_cand": 0.0,
+          "attn_jsd": NaN,
+          "flip": 0.0,
+          "correct": 1.0
+        },
+        "dose6": {
+          "n": 4,
+          "ds_cand": 0.0155,
+          "attn_jsd": NaN,
+          "flip": 0.5,
+          "correct": 0.5
+        },
+        "dose12": {
+          "n": 4,
+          "ds_cand": 0.0115,
+          "attn_jsd": NaN,
+          "flip": 0.25,
+          "correct": 0.75
+        }
+      },
+      "k_dominates_v": true,
+      "flip_increases_with_dose": true
+    },
+    "smollm2-135m": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "lang": "en",
+      "params_m": 134.52,
+      "kv_heads": 3,
+      "n_tasks": 9,
+      "ref_accuracy": 0.333,
+      "channels": {
+        "k_int4": {
+          "n": 3,
+          "ds_cand": 0.1368,
+          "attn_jsd": NaN,
+          "flip": 0.667,
+          "correct": 0.333
+        },
+        "v_int4": {
+          "n": 3,
+          "ds_cand": 0.1805,
+          "attn_jsd": NaN,
+          "flip": 1.0,
+          "correct": 0.0
+        },
+        "kv_int4": {
+          "n": 3,
+          "ds_cand": 0.1212,
+          "attn_jsd": NaN,
+          "flip": 0.667,
+          "correct": 0.333
+        }
+      },
+      "dose": {
+        "dose0": {
+          "n": 3,
+          "ds_cand": 0.0,
+          "attn_jsd": NaN,
+          "flip": 0.0,
+          "correct": 1.0
+        },
+        "dose6": {
+          "n": 3,
+          "ds_cand": 0.0474,
+          "attn_jsd": NaN,
+          "flip": 0.333,
+          "correct": 0.667
+        },
+        "dose12": {
+          "n": 3,
+          "ds_cand": 0.0695,
+          "attn_jsd": NaN,
+          "flip": 0.667,
+          "correct": 0.333
+        }
+      },
+      "k_dominates_v": false,
+      "flip_increases_with_dose": true
+    }
+  }
+}

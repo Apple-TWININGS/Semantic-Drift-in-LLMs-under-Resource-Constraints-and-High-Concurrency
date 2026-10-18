@@ -1,0 +1,25 @@
+{
+  "n_rows": 24,
+  "by_probe": {
+    "batch": {
+      "n": 16,
+      "jsd_mean": 0.0,
+      "jsd_max": 0.0,
+      "bitwise_equal_rate": 0.25
+    },
+    "kv_cache": {
+      "n": 4,
+      "jsd_mean": 0.0,
+      "jsd_max": 0.0,
+      "bitwise_equal_rate": 0.0
+    },
+    "generation": {
+      "n": 4,
+      "jsd_mean": 0.68995,
+      "jsd_max": 0.693096,
+      "bitwise_equal_rate": 0.0,
+      "first_token_correct_rate": 1.0,
+      "stopped_with_eos_rate": 0.0
+    }
+  }
+}

@@ -125,7 +125,7 @@ class AttentionProbe:
         if self._store is None:
             raise RuntimeError("probe 未在记录状态：请先 reset() 并跑一次前向")
         ent, mm, span_acc = [], [], {}
-        last_ent, last_mm = [], []
+        last_ent, last_mm, rows = [], [], []
         for idx in self.layer_ids:
             s = self._store.get(idx)
             if s is None:  # 该层没被走到（通常是提前中断）
@@ -134,6 +134,8 @@ class AttentionProbe:
             mm.append(np.asarray(s["max_mass"]))
             last_ent.append(np.asarray(s.get("entropy_last", np.zeros_like(s["entropy"]))))
             last_mm.append(np.asarray(s.get("max_mass_last", np.zeros_like(s["max_mass"]))))
+            if "last_row" in s:
+                rows.append(np.asarray(s["last_row"]))
             for k, v in s.items():
                 if k.startswith("span:"):
                     span_acc.setdefault(k[5:], []).append(np.asarray(v))
@@ -146,6 +148,7 @@ class AttentionProbe:
             "layer_max_mass": np.stack(mm) if mm else np.zeros((0, 1)),
             "layer_max_mass_last": np.stack(last_mm) if last_mm else np.zeros((0, 1)),
             "spans": {k: np.stack(v) for k, v in span_acc.items()},
+            "last_rows": np.stack(rows) if rows else None,
         }
 
 

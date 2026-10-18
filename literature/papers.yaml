@@ -6,8 +6,8 @@ source_drafts:
 n_unique_papers: 79
 n_by_topic:
   A_numerics_attention: 28
-  C_degeneration_alignment: 25
   B_context_rag: 30
+  C_degeneration_alignment: 25
 papers:
 - arxiv: '1810.11953'
   title: 'Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift'
