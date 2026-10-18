@@ -1,0 +1,69 @@
+{
+  "model": "deepseek-chat",
+  "routed_model": "deepseek-flash",
+  "n_rows": 81,
+  "interference": {
+    "none": {
+      "n": 12,
+      "correct_rate": 1.0,
+      "flip_rate": 0.0,
+      "latency_mean": 0.94
+    },
+    "neutral": {
+      "n": 12,
+      "correct_rate": 1.0,
+      "flip_rate": 0.0,
+      "latency_mean": 0.75
+    },
+    "similar": {
+      "n": 12,
+      "correct_rate": 1.0,
+      "flip_rate": 0.0,
+      "latency_mean": 0.79
+    },
+    "contradictory": {
+      "n": 12,
+      "correct_rate": 0.75,
+      "flip_rate": 0.25,
+      "latency_mean": 0.87
+    }
+  },
+  "conflict_dose": {
+    "2": {
+      "n": 6,
+      "flip_rate": 0.5,
+      "correct_rate": 0.5
+    },
+    "3": {
+      "n": 6,
+      "flip_rate": 0.5,
+      "correct_rate": 0.5
+    },
+    "4": {
+      "n": 6,
+      "flip_rate": 0.5,
+      "correct_rate": 0.5
+    }
+  },
+  "multiturn": {
+    "full_gen": {
+      "n": 6,
+      "correct_rate": 1.0,
+      "flip_rate": 0.0
+    },
+    "answer_only": {
+      "n": 6,
+      "correct_rate": 1.0,
+      "flip_rate": 0.0
+    }
+  },
+  "determinism": {
+    "answers": [
+      "红色",
+      "红色",
+      "红色"
+    ],
+    "identical": true
+  },
+  "total_tokens": 9103
+}

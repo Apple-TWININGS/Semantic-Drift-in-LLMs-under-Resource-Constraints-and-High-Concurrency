@@ -556,6 +556,30 @@ def main() -> None:
         if verdict:
             parts.append(f"\n> 同量级判定：{'是' if verdict.get('same_order') else '否'}。{verdict.get('note','')}")
 
+    api = jload("api_blackbox", "summary.json")
+    if api.get("interference"):
+        parts.append("\n## E18 托管大模型外部效度（DeepSeek-Flash）\n")
+        parts.append(f"> model={api.get('model')} → routed={api.get('routed_model')}，tokens={api.get('total_tokens')}")
+        rows = [
+            [t_, str(v["n"]), fmt(v["correct_rate"], 2), fmt(v["flip_rate"], 2), fmt(v["latency_mean"], 2)]
+            for t_, v in api["interference"].items()
+        ]
+        parts.append(table(["干扰类型", "n", "正确率", "翻转率", "延迟(s)"], rows))
+        if api.get("conflict_dose"):
+            parts.append("\n**矛盾剂量**\n")
+            parts.append(table(
+                ["矛盾条数", "n", "翻转率", "正确率"],
+                [[k, str(v["n"]), fmt(v["flip_rate"], 2), fmt(v["correct_rate"], 2)]
+                 for k, v in api["conflict_dose"].items()],
+            ))
+        if api.get("multiturn"):
+            parts.append("\n**多轮历史策略**\n")
+            parts.append(table(
+                ["策略", "n", "正确率", "翻转率"],
+                [[k, str(v["n"]), fmt(v["correct_rate"], 2), fmt(v["flip_rate"], 2)]
+                 for k, v in api["multiturn"].items()],
+            ))
+
     cm = jload("crossmodel", "summary.json")
     if cm.get("models"):
         parts.append("\n## 跨模型复现\n")

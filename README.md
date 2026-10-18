@@ -174,6 +174,21 @@ DS agrees within 1.07×, but fake-quant **overstates flips and understates accur
 distribution-drift conclusions transfer to real INT8 deployment; flip-rate conclusions do not,
 and performance claims require real kernels.
 
+### 11. External validity on a hosted model: pattern replicates, dose/multi-turn do not (E18)
+
+Same prompt-level battery on DeepSeek-Flash (12 tasks, temperature 0, 3 repeats identical,
+`deepseek-chat` routes to `deepseek-flash`, 9.1k tokens):
+
+| interference | correct | flip |
+|---|---|---|
+| none / neutral / similar | 1.00 | 0.00 |
+| contradictory | 0.75 | 0.25 |
+
+The qualitative pattern (dilution harmless, contradiction harmful) replicates. The dose–response
+and multi-turn degradation do **not**: flip rate is 0.50 at 2/3/4 conflicting docs, and both
+history policies stay at 1.00. API access gives answer-level signals only — `top_logprobs` floors
+non-chosen tokens at -9999, so no margin or distribution metrics, and no KV/weight interventions.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

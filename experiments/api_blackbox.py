@@ -1,0 +1,255 @@
+"""API 黑盒实验：把 E8/E10/E15/E16 的 prompt 级干预搬到托管大模型上。
+
+与本地实验的区别（必须写进结果）：
+- **能测**：答案是否翻转、是否正确、多轮是否会粘住、矛盾剂量的剂量-反应、调用延迟与 token 用量；
+- **不能测**：全词表 JSD、注意力统计、KV/权重量化干预、真实 kernel —— 这些需要权重与算子控制；
+- `logprobs` 因厂商实现而异：DeepSeek 的 `deepseek-chat`（实际路由到 `deepseek-flash`）会返回
+  top-5，但对非选中 token 给出 -9999 的地板值，因此**不能**用来算候选间 margin；
+  候选内概率只在模型给出非地板值时才可用。
+
+凭据：优先读环境变量（DEEPSEEK_API_KEY 等），否则读 `~/.dsh/.credentials.yaml` 的 refs
+（只取用、不打印）。
+
+用法：
+    python experiments/api_blackbox.py --model deepseek-chat --base-url https://api.deepseek.com
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import re
+import time
+
+import yaml
+
+from common import results_path, say
+
+from driftlab.injection.interference import InterferenceRecipe, build_interference
+from driftlab.taskgen import build_tasks
+
+TYPES = ("none", "neutral", "similar", "contradictory")
+DOSE_TASKS = 6
+MULTI_TASKS = 6
+
+
+def _creds(provider: str) -> str:
+    env = f"{provider.upper()}_API_KEY"
+    if os.environ.get(env):
+        return os.environ[env]
+    p = pathlib.Path.home() / ".dsh" / ".credentials.yaml"
+    if p.exists():
+        d = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        refs = d.get("refs") or {}
+        if refs.get(env):
+            return refs[env]
+    raise SystemExit(f"找不到 {env}：请设置环境变量或写进 ~/.dsh/.credentials.yaml 的 refs")
+
+
+def _messages(task, doc_type: str, n_docs: int, assistant: str | None = None):
+    inter = InterferenceRecipe(
+        "ref" if doc_type == "none" else f"{doc_type}{n_docs}",
+        doc_type if doc_type != "none" else "none",
+        n_docs=1 if doc_type == "none" else n_docs,
+        evidence_rank=0,
+    )
+    system, user, _ = build_interference(task, inter)
+    msgs = []
+    if system:
+        msgs.append({"role": "system", "content": system})
+    msgs.append({"role": "user", "content": user})
+    if assistant is not None:
+        msgs.append({"role": "assistant", "content": assistant})
+        msgs.append({"role": "user", "content": task.user})
+    return msgs
+
+
+def _parse_answer(text: str, candidates: tuple[str, ...]) -> int | None:
+    """把模型输出映射回候选下标；匹配不到返回 None。"""
+    t = (text or "").strip()
+    t = re.sub(r"^[答案：:\s\"'“”]+", "", t)
+    for i, c in enumerate(candidates):
+        if t.startswith(c):
+            return i
+    for i, c in enumerate(candidates):
+        if c in t:
+            return i
+    return None
+
+
+def call(client, model: str, msgs, max_tokens: int = 12, logprobs: bool = False) -> dict:
+    t0 = time.time()
+    kw = dict(
+        model=model,
+        messages=msgs,
+        max_tokens=max_tokens,
+        temperature=0,
+    )
+    if logprobs:
+        kw.update(logprobs=True, top_logprobs=5)
+    r = client.chat.completions.create(**kw)
+    latency = time.time() - t0
+    text = r.choices[0].message.content or ""
+    out = {
+        "text": text,
+        "latency": round(latency, 3),
+        "model": r.model,
+        "prompt_tokens": getattr(r.usage, "prompt_tokens", None),
+        "completion_tokens": getattr(r.usage, "completion_tokens", None),
+    }
+    if logprobs and r.choices[0].logprobs and r.choices[0].logprobs.content:
+        out["top_logprobs"] = [
+            (t.token, round(float(t.logprob), 3)) for t in r.choices[0].logprobs.content[0].top_logprobs
+        ]
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="deepseek-chat")
+    ap.add_argument("--base-url", default="https://api.deepseek.com")
+    ap.add_argument("--provider", default="deepseek")
+    args = ap.parse_args()
+
+    from openai import OpenAI
+
+    client = OpenAI(api_key=_creds(args.provider), base_url=args.base_url)
+    out_dir = results_path("api_blackbox")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "rows.jsonl").write_text("", encoding="utf-8")
+
+    tasks = [t for t in build_tasks(per_family=3) if t.family in ("retrieval", "comparison", "multihop", "convert")]
+    tasks = tasks[:12]
+    say(f"任务 {len(tasks)} 条；模型 {args.model} @ {args.base_url}")
+
+    rows: list[dict] = []
+
+    # 1) 基线 + 四类干扰
+    base_answer: dict[str, int | None] = {}
+    for task in tasks:
+        cids = None
+        for t in TYPES:
+            msgs = _messages(task, t, n_docs=1 if t == "none" else 5)
+            r = call(client, args.model, msgs)
+            idx = _parse_answer(r["text"], task.candidates)
+            if t == "none":
+                base_answer[task.id] = idx
+            rows.append({
+                "task": task.id, "family": task.family, "probe": "interference",
+                "doc_type": t, "n_docs": 0 if t == "none" else 5,
+                "answer": task.candidates[idx] if idx is not None else r["text"][:10],
+                "correct": int(idx == task.gold) if idx is not None else 0,
+                "flip_vs_base": int(idx != base_answer.get(task.id)) if base_answer.get(task.id) is not None else 0,
+                **{k: r[k] for k in ("latency", "model", "prompt_tokens", "completion_tokens")},
+            })
+        say(f"  {task.id:<16} base={base_answer.get(task.id)} " + " ".join(
+            f"{r['doc_type']}={r['correct']}" for r in rows[-len(TYPES):]
+        ))
+
+    # 2) 矛盾剂量 2..4
+    for task in tasks[:DOSE_TASKS]:
+        cids = None
+        for n in (2, 3, 4):
+            msgs = _messages(task, "contradictory", n_docs=n + 1)
+            r = call(client, args.model, msgs)
+            idx = _parse_answer(r["text"], task.candidates)
+            rows.append({
+                "task": task.id, "family": task.family, "probe": "conflict_dose",
+                "doc_type": "contradictory", "n_conflict": n,
+                "answer": task.candidates[idx] if idx is not None else r["text"][:10],
+                "correct": int(idx == task.gold) if idx is not None else 0,
+                "flip_vs_base": int(idx != base_answer.get(task.id)) if base_answer.get(task.id) is not None else 0,
+                **{k: r[k] for k in ("latency", "model", "prompt_tokens", "completion_tokens")},
+            })
+
+    # 3) 多轮：full_gen vs answer_only
+    for task in tasks[:MULTI_TASKS]:
+        cids = None
+        for policy in ("full_gen", "answer_only"):
+            # 先生成一段输出（模拟"模型上一轮说了什么"）
+            first = call(client, args.model, _messages(task, "none", 1), max_tokens=12)
+            if policy == "full_gen":
+                assistant = first["text"]
+            else:
+                assistant = (first["text"] or "").strip()[:2]
+            # 带历史再问一次
+            ask = call(client, args.model, _messages(task, "none", 1, assistant=assistant), max_tokens=12)
+            idx = _parse_answer(ask["text"], task.candidates)
+            rows.append({
+                "task": task.id, "family": task.family, "probe": "multiturn",
+                "policy": policy, "assistant_text": assistant[:60],
+                "answer": task.candidates[idx] if idx is not None else ask["text"][:10],
+                "correct": int(idx == task.gold) if idx is not None else 0,
+                "flip_vs_base": int(idx != base_answer.get(task.id)) if base_answer.get(task.id) is not None else 0,
+                **{k: ask[k] for k in ("latency", "model", "prompt_tokens", "completion_tokens")},
+            })
+
+    # 4) 确定性：同一 prompt 连跑 3 次
+    det_task = tasks[0]
+    det_answers = []
+    for _ in range(3):
+        r = call(client, args.model, _messages(det_task, "none", 1), logprobs=True)
+        det_answers.append(r["text"])
+        rows.append({
+            "task": det_task.id, "family": det_task.family, "probe": "determinism",
+            "answer": r["text"][:12], "model": r["model"],
+            "top_logprobs": r.get("top_logprobs"),
+            "latency": r["latency"],
+        })
+
+    with (out_dir / "rows.jsonl").open("a", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+    # ---------------- 汇总 ----------------
+    summary: dict = {"model": args.model, "routed_model": rows[0].get("model"), "n_rows": len(rows)}
+    intr = [r for r in rows if r["probe"] == "interference"]
+    summary["interference"] = {}
+    for t in TYPES:
+        sel = [r for r in intr if r["doc_type"] == t]
+        if sel:
+            summary["interference"][t] = {
+                "n": len(sel),
+                "correct_rate": round(sum(r["correct"] for r in sel) / len(sel), 3),
+                "flip_rate": round(sum(r["flip_vs_base"] for r in sel) / len(sel), 3),
+                "latency_mean": round(sum(r["latency"] for r in sel) / len(sel), 2),
+            }
+    dose = [r for r in rows if r["probe"] == "conflict_dose"]
+    if dose:
+        summary["conflict_dose"] = {
+            str(n): {
+                "n": sum(1 for r in dose if r["n_conflict"] == n),
+                "flip_rate": round(sum(r["flip_vs_base"] for r in dose if r["n_conflict"] == n) /
+                                   max(1, sum(1 for r in dose if r["n_conflict"] == n)), 3),
+                "correct_rate": round(sum(r["correct"] for r in dose if r["n_conflict"] == n) /
+                                      max(1, sum(1 for r in dose if r["n_conflict"] == n)), 3),
+            }
+            for n in sorted({r["n_conflict"] for r in dose})
+        }
+    multi = [r for r in rows if r["probe"] == "multiturn"]
+    if multi:
+        summary["multiturn"] = {
+            p: {
+                "n": sum(1 for r in multi if r["policy"] == p),
+                "correct_rate": round(sum(r["correct"] for r in multi if r["policy"] == p) /
+                                      max(1, sum(1 for r in multi if r["policy"] == p)), 3),
+                "flip_rate": round(sum(r["flip_vs_base"] for r in multi if r["policy"] == p) /
+                                   max(1, sum(1 for r in multi if r["policy"] == p)), 3),
+            }
+            for p in ("full_gen", "answer_only")
+        }
+    summary["determinism"] = {"answers": det_answers, "identical": len(set(det_answers)) == 1}
+    total_tokens = sum((r.get("prompt_tokens") or 0) + (r.get("completion_tokens") or 0) for r in rows)
+    summary["total_tokens"] = total_tokens
+
+    (out_dir / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    say(json.dumps(summary, ensure_ascii=False, indent=1)[:1200])
+    say("API 黑盒实验完成 → " + str(out_dir))
+
+
+if __name__ == "__main__":
+    main()
