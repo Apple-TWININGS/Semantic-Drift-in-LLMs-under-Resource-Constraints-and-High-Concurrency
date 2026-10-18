@@ -526,6 +526,36 @@ def main() -> None:
                 f"round3 仍错 {fmt(s.get('still_wrong_round3', 0), 2)}（n={s.get('n_wrong_round1')}）"
             )
 
+    e16 = jload("e16_history_policy", "summary.json")
+    if e16.get("by_policy"):
+        parts.append("\n## E16 多轮历史保留策略\n")
+        parts.append(
+            table(
+                ["策略", "n", "首 token 正确率", "JSD", "margin"],
+                [
+                    [p, str(v["n"]), fmt(v["acc"], 2), fmt(v["jsd_mean"], 4), fmt(v["margin_mean"], 2)]
+                    for p, v in e16["by_policy"].items()
+                ],
+            )
+        )
+
+    e17 = jload("e17_realquant", "summary.json")
+    if e17.get("by_cond"):
+        parts.append("\n## E17 真实 INT8 kernel vs fake-quant\n")
+        parts.append(
+            table(
+                ["条件", "n", "DS 均值", "候选内 DS", "翻转率", "准确率", "单次前向(s)"],
+                [
+                    [c, str(v["n"]), fmt(v["jsd_mean"], 5), fmt(v["jsd_cand_mean"], 5),
+                     fmt(v["flip_rate"], 2), fmt(v["correct_rate"], 2), fmt(v["seconds_mean"], 3)]
+                    for c, v in e17["by_cond"].items()
+                ],
+            )
+        )
+        verdict = e17.get("verdict") or {}
+        if verdict:
+            parts.append(f"\n> 同量级判定：{'是' if verdict.get('same_order') else '否'}。{verdict.get('note','')}")
+
     cm = jload("crossmodel", "summary.json")
     if cm.get("models"):
         parts.append("\n## 跨模型复现\n")

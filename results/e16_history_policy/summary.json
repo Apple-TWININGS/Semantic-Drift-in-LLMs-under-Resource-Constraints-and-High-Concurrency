@@ -1,0 +1,35 @@
+{
+  "n_rows": 40,
+  "by_policy": {
+    "none": {
+      "n": 8,
+      "acc": 0.875,
+      "jsd_mean": 0.0,
+      "margin_mean": 4.201
+    },
+    "full_gen": {
+      "n": 8,
+      "acc": 0.875,
+      "jsd_mean": 0.0453,
+      "margin_mean": 4.841
+    },
+    "answer_only": {
+      "n": 8,
+      "acc": 0.875,
+      "jsd_mean": 0.0442,
+      "margin_mean": 3.782
+    },
+    "structured": {
+      "n": 8,
+      "acc": 0.75,
+      "jsd_mean": 0.0507,
+      "margin_mean": 3.415
+    },
+    "wrong_answer": {
+      "n": 8,
+      "acc": 0.25,
+      "jsd_mean": 0.3039,
+      "margin_mean": -1.211
+    }
+  }
+}

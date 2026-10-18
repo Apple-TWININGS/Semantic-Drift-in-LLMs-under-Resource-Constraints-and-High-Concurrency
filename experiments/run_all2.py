@@ -26,6 +26,8 @@ import e12_pareto
 import e13_flip_prediction
 import e14_threshold_ci
 import e15_multiturn
+import e16_history_policy
+import e17_realquant
 import report2
 
 STAGES = {
@@ -38,6 +40,8 @@ STAGES = {
     "e13": ("E13 翻转预测（留出任务）", e13_flip_prediction.main),
     "e14": ("E14 矛盾剂量临界点（纯分析）", e14_threshold_ci.main),
     "e15": ("E15 多轮自我污染", e15_multiturn.main),
+    "e16": ("E16 历史保留策略", e16_history_policy.main),
+    "e17": ("E17 真实 INT8 vs fake-quant", e17_realquant.main),
     "fig": ("v2 出图", report2.main),
 }
 

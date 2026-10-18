@@ -100,6 +100,10 @@ class QuantRecipe:
     weight_targets: tuple[str, ...] = ("q_proj", "k_proj", "v_proj", "o_proj")
     act_man_bits: int | None = None
     act_targets: tuple[str, ...] = ("q_proj", "k_proj")
+    # 真实 INT8 动态量化对激活做的是 per-tensor int8（不是尾数截断）；
+    # 填 act_int_bits 才能和 torch.ao.quantization.quantize_dynamic 对齐
+    act_int_bits: int | None = None
+    act_int_targets: tuple[str, ...] = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
     kv: KvQuant | None = None
     # 兼容 v1 的写法：kv_bits 等价于 per_token 全层全头
     kv_bits: int | None = None
@@ -117,6 +121,7 @@ class QuantRecipe:
         return (
             self.weight_bits is None
             and self.act_man_bits is None
+            and self.act_int_bits is None
             and self.kv_quant is None
         )
 
@@ -138,14 +143,19 @@ RECIPES: dict[str, QuantRecipe] = {
     "bf16": QuantRecipe("bf16", act_man_bits=7),
     "fp8_e4m3": QuantRecipe("fp8_e4m3", act_man_bits=3),
     "fp8_e5m2": QuantRecipe("fp8_e5m2", act_man_bits=2),
+    # 与 torch.ao.quantization.quantize_dynamic(int8) 对齐的 fake 版本：权重 per-channel int8 + 激活 per-tensor int8
+    "fake_int8_dynamic": QuantRecipe(
+        "fake_int8_dynamic",
+        weight_bits=8,
+        weight_targets=("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "lm_head"),
+        act_int_bits=8,
+    ),
     "kv_int8": QuantRecipe("kv_int8", kv_bits=8),
     "kv_int4": QuantRecipe("kv_int4", kv_bits=4),
     "w_int8": QuantRecipe("w_int8", weight_bits=8),
     "w_int4": QuantRecipe("w_int4", weight_bits=4),
     "qk_int4": QuantRecipe("qk_int4", weight_bits=4, weight_targets=("q_proj", "k_proj")),
     "vo_int4": QuantRecipe("vo_int4", weight_bits=4, weight_targets=("v_proj", "o_proj")),
-    "kv_int8": QuantRecipe("kv_int8", kv_bits=8),
-    "kv_int4": QuantRecipe("kv_int4", kv_bits=4),
     "fp8_kv_int8": QuantRecipe("fp8_kv_int8", act_man_bits=3, kv_bits=8),
     "w4a4": QuantRecipe("w4a4", weight_bits=4, act_man_bits=3),
     # v2 机制配方
@@ -241,6 +251,19 @@ def apply_quant(model: torch.nn.Module, recipe: QuantRecipe) -> Iterator[dict[st
             stats["weight_rel_err"] = sum(errs) / max(1, len(errs))
             stats["w_qk_rel_err"] = sum(qk_errs) / len(qk_errs) if qk_errs else 0.0
             stats["w_vo_rel_err"] = sum(vo_errs) / len(vo_errs) if vo_errs else 0.0
+
+        if recipe.act_int_bits is not None:
+            bits = int(recipe.act_int_bits)
+
+            def int_hook(mod, args, output):
+                if not isinstance(output, torch.Tensor):
+                    return None
+                qq = quantize_int(output, bits, dim=None)
+                act_errs.append(relative_error(output, qq))
+                return qq
+
+            for _, mod in _named_linears(model, recipe.act_int_targets):
+                handles.append(mod.register_forward_hook(int_hook))
 
         if recipe.act_man_bits is not None:
             man_bits = int(recipe.act_man_bits)

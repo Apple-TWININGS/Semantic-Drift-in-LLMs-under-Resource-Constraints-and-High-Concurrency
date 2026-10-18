@@ -74,6 +74,16 @@ def build_prompt(tokenizer, task: GenTask, interference: InterferenceRecipe | No
     return render_with_spans(tokenizer, task, interference)
 
 
+def reference_user_text(task) -> tuple[str | None, str]:
+    """reference 条件的 (system, user) —— 多轮实验里"第一轮"必须带同样的证据上下文。"""
+    if getattr(task, "evidence", None):
+        system, user, _ = build_interference(
+            task, InterferenceRecipe("ref", "none", n_docs=1)
+        )
+        return system, user
+    return task.system, task.user
+
+
 def make_taskref(
     bundle,
     task: GenTask,

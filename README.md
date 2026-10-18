@@ -132,28 +132,127 @@ useful (AUC 0.858 vs dose-only 0.841), so the honest statement is: *margin is co
 informative, not a general predictor*. The user-facing answer to "when does a task fail?" is
 therefore "score the perturbation, not the task's confidence".
 
-### 8. Multi-turn self-contamination is a separate failure channel (E15)
+### 8. Multi-turn self-contamination: low-frequency but irreversible (E15)
 
-Feed the model's own 12-token continuation back as assistant history and ask again:
+With the evidence kept in every round (the first version dropped it and produced a fake
+"0.83→0.17 collapse" — corrected here), feeding back the model's own 12-token continuation gives:
 
-| round | first-token acc | JSD vs clean | margin |
-|---|---|---|---|
-| 0 (clean) | 0.83 | 0.00 | +4.53 |
-| 1 | **0.17** | 0.63 | −1.22 |
-| 2–3 | 0.17 | ~0.62 | −1.4 |
+| round | first-token acc | JSD vs clean |
+|---|---|---|
+| 0 | 0.83 | 0.00 |
+| 1 | **0.67** | 0.047 |
+| 2–3 | 0.67 | 0.047 |
 
-One round collapses the answer and it never recovers (5/5 wrong at round 1 stay wrong). The
-control — appending the **gold answer** instead of the generated text — keeps accuracy at **1.00**
-(JSD 0.24). So the failure is "the history is model-generated junk", not "there is history".
-Single-turn evaluation therefore systematically underestimates multi-turn degradation.
+One task in six flips and **never recovers** (2/2 wrong answers stay wrong). The control
+(assistant slot = gold answer) keeps 0.83. So self-contamination is not catastrophic — it is a
+low-rate, irreversible answer drift, which is harder to notice than a crash.
 
-### 9. Critical dose comes with an interval (E14)
+### 9. History policy: correct answers are safe, wrong answers override evidence (E16)
 
-For the conflict-sensitive family (retrieval), the flip threshold is **n\*=3.81 contradicting
-documents, 95% CI [3.48, 4.13]** (task-level bootstrap). Comparison and multi-hop families never
-flip under contradiction, so their threshold is *not identifiable* — reported as such rather than
-extrapolated.
+| policy | acc | JSD |
+|---|---|---|
+| no history (re-ask) | 0.88 | 0.000 |
+| full 12-token generation | 0.88 | 0.045 |
+| answer only | 0.88 | 0.044 |
+| structured `答案：<X>` | 0.75 | 0.051 |
+| **wrong answer (poison)** | **0.25** | 0.304 |
 
+Keeping a *correct* answer in history is safe regardless of format; keeping a *wrong* one
+overrides the retrieved evidence and flips the margin negative. Engineering rule: only feed back
+validated structured answers, never raw generations or unverified answers.
+
+### 10. Validity check: real INT8 kernels vs fake-quant (E17)
+
+`torch.ao.quantization.quantize_dynamic` (169 real INT8 linears) vs our fake all-linear int8:
+
+| condition | DS | cand JSD | flip | acc | forward |
+|---|---|---|---|---|---|
+| fake int8 | 0.632 | 0.218 | 0.625 | 0.25 | 0.78 s |
+| real int8 | 0.674 | 0.235 | 0.375 | 0.50 | 0.50 s |
+
+DS agrees within 1.07×, but fake-quant **overstates flips and understates accuracy**. So
+distribution-drift conclusions transfer to real INT8 deployment; flip-rate conclusions do not,
+and performance claims require real kernels.
+
+### Caveat we take seriously: cross-model replication is only partial
+
+Three models were run end-to-end. The K-vs-V channel effect replicates on
+DeepSeek-R1-Distill-Qwen-1.5B (K/V = 0.106/0.080) and on the reduced 9-task subset of Qwen2.5-0.5B (0.404/0.307), but not on
+SmolLM2-135M (0.144/0.196). R1-Distill reaches 56% reference accuracy after a prompt fix
+("answer only, do not think"), so its numbers are indicative at best. The channel claim
+holds for **two of three models** — suggestive, not a general law —
+which is exactly the kind of counterexample the v2 program was designed to surface.
+
+---
+
+## Quickstart
+
+```bash
+pip install -e .            # or: pip install -r requirements.txt
+pytest -q                   # unit tests, no model download
+
+python scripts/calibrate_tasks.py      # task calibration (reference correctness, token sanity)
+python experiments/run_all.py          # v1: 6 experiments + fit + figures
+python experiments/run_all2.py         # v2: mechanism / threshold / interaction / deployment
+python scripts/summarize_results.py    # auto-generate results/SUMMARY.md
+```
+
+Models must be available locally (`configs/models.yaml`); the default suite needs
+`Qwen/Qwen2.5-0.5B-Instruct`. Set `DRIFTLAB_QUICK=1` for a smoke run.
+
+## Structure
+
+```
+src/driftlab/
+  models.py        loading + determinism (CPU / fp32 / eager)
+  probe.py         attention probe: (L×L) matrices reduced to entropy/span-mass/last-row
+  metrics.py       JSD, candidate JSD, margin, gold prob, attention JSD
+  stats.py         logistic regression (IRLS), grouped CV, AUC/Brier, BH-FDR, bootstrap CI
+  taskgen.py       templated task families (zh + en), instance-level hold-out
+  injection/       quant (granularity/layers/heads/coherence) · context · interference · pressure · conflict
+  harness.py       one forward pass → one JSONL row
+  fit.py           OLS ridge + bootstrap (v1 model)
+experiments/
+  e1..e6           v1 block (numerics / context / repetition / conflict / entropy / fit)
+  e7_kv_mechanism  K-vs-V, granularity, layers, error structure
+  e8_threshold     dense dose scan, position control, four logistic models
+  e9_interaction   2-factor grid + model comparison
+  e10_interference neutral / similar / contradictory × evidence rank
+  e11_deployment   batch invariance, KV cache, 16-token generation
+  e12_pareto       cost vs accuracy vs drift frontier
+  e13_flip_prediction  pooled flip model: margin vs trauma intensity, leave-out-task CV
+  crossmodel       Qwen-0.5B / R1-Distill-1.5B / SmolLM2-135M
+docs/              hypothesis list · formulas (two-layer) · literature · protocol · findings · paper · plan
+literature/        79 verified arXiv entries + three survey drafts
+results/           rows.jsonl (source of truth) · summary.json · figures · SUMMARY.md
+```
+
+## Method in one page
+
+- **Drift**: `D = JSD(P_ref, P_cond)`; reported both full-vocab and candidate-restricted.
+- **Decision**: `margin = logit(gold) − max_{j≠gold} logit(j)`, flip, accuracy.
+- **Mechanism**: per-layer attention entropy, span mass, `attn_jsd`, KV error norm/coherence.
+- **Interventions**: fake-quant (weights / QK activations / KV cache with granularity+layers+heads),
+  context interference (neutral / similar / contradictory × evidence rank), repetition, conflict.
+- **Statistics**: grouped 5-fold CV, bootstrap CIs at the task level, BH-FDR, effect sizes.
+
+## Literature
+
+[`docs/03-literature.md`](docs/03-literature.md) — 79 de-duplicated entries, each verified against
+`arxiv.org/abs/<id>`; falsified IDs are quarantined in `UNVERIFIED` sections and excluded from the
+index. Closest prior work: IntactKV (`2403.01241`), Massive Activations (`2402.17762`),
+Lost in the Middle (`2307.03172`), The Power of Noise (`2401.14887`),
+repetition-penalty gauge (`2607.09791`).
+
+## Limitations
+
+Single language pair, CPU-only (so no tensor-core/FP8 kernel effects), fake-quant instead of real
+low-precision kernels, 3–5 instances per family, 16-token generations.
+Every number holds only for this setting — see [`docs/04-protocol.md`](docs/04-protocol.md) §7/§9.6.
+
+## License
+
+MIT
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

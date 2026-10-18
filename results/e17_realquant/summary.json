@@ -1,0 +1,29 @@
+{
+  "n_rows": 16,
+  "by_cond": {
+    "fake_int8_dynamic": {
+      "n": 8,
+      "jsd_mean": 0.63188,
+      "jsd_cand_mean": 0.2175,
+      "flip_rate": 0.625,
+      "correct_rate": 0.25,
+      "correct_rate_ref": 0.875,
+      "seconds_mean": 0.7781,
+      "ref_seconds_mean": 0.6112
+    },
+    "real_int8_dynamic": {
+      "n": 8,
+      "jsd_mean": 0.67379,
+      "jsd_cand_mean": 0.23485,
+      "flip_rate": 0.375,
+      "correct_rate": 0.5,
+      "correct_rate_ref": 0.875,
+      "seconds_mean": 0.4978,
+      "ref_seconds_mean": 0.6112
+    }
+  },
+  "verdict": {
+    "same_order": true,
+    "note": "若 fake 与 real 的 DS 同量级（<5×），fake-quant 的结论对真实 INT8 部署具有指示性；否则必须分开表述。"
+  }
+}
