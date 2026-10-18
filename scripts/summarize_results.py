@@ -468,6 +468,28 @@ def main() -> None:
         if front:
             parts.append("\n**Pareto 前沿**：" + "、".join(p["config"] for p in front))
 
+    e13 = jload("flip_prediction", "summary.json")
+    if e13.get("models"):
+        parts.append("\n## E13 翻转预测：margin vs 创伤强度（留出任务 5 折）\n")
+        parts.append(
+            table(
+                ["模型", "特征", "留出 AUC", "Brier"],
+                [
+                    [
+                        m,
+                        ", ".join(v["features"]),
+                        f"{fmt(v['cv']['auc_mean'], 3)} ± {fmt(v['cv']['auc_std'], 3)}",
+                        fmt(v["cv"]["brier_mean"], 3),
+                    ]
+                    for m, v in e13["models"].items()
+                ],
+            )
+        )
+        parts.append(
+            "\n> 关键读数：只有 margin 的模型留出 AUC 远低于创伤强度模型 —— "
+            "reference margin **不是**可靠的翻转预测变量。"
+        )
+
     cm = jload("crossmodel", "summary.json")
     if cm.get("models"):
         parts.append("\n## 跨模型复现\n")

@@ -59,17 +59,17 @@ Same 4-bit budget, three different targets — the drift separates by **what the
 
 | target | DS (candidate JSD) | interpretation |
 |---|---|---|
-| only K (`k_int4`) | ~0.63 | errors enter the **attention score** path |
-| only V (`v_int4`) | ~0.31 | errors enter the **value** path |
-| K+V (`kv_int4`) | ~0.67 | both |
+| only K (`k_int4`) | **0.654** | errors enter the **attention score** path |
+| only V (`v_int4`) | 0.274 | errors enter the **value** path |
+| K+V (`kv_int4`) | 0.680 | both |
 
-`k_int4 ≈ kv_int4 > v_int4`: the score path dominates. Granularity (per-token vs per-channel vs
+`k_int4 ≈ kv_int4 > v_int4`: the score path dominates by **2.4×** (n=26 tasks). Granularity (per-token vs per-channel vs
 per-tensor) changes the error's cross-position structure but screens off much less than the
-K-vs-V split — and `err_norm` / `coherence` alone do **not** predict DS (R²≈0.00),
+K-vs-V split — and `err_norm` / `coherence` alone barely predict DS (R²=0.029, n=260),
 which is reported as a negative result rather than a success.
 
 **Layer localization** is the second mechanism result: quantizing only layers 0–7 gives
-DS=0.522, layers 8–15 gives 0.400, layers 16–23 gives only 0.272 — with nearly identical error
+DS=0.586, layers 8–15 gives 0.378, layers 16–23 gives only 0.270 — with nearly identical error
 magnitudes (0.186 / 0.160 / 0.166). Early layers carry the attention structure that later layers
 inherit, consistent with the pivot-token account (IntactKV).
 
@@ -80,9 +80,9 @@ only **12 flips (5.1%)**, all concentrated in the two-hop family, with **no mono
 Once the reference condition actually contains the evidence, neutral distractor text dilutes
 attention mass (7.4×) without changing the decision.
 
-What does flip answers is **contradictory evidence**: 26% flip vs 7% (neutral) vs 0% (none),
-with a 3.2× larger margin loss — while the model pays *more* attention to the evidence
-(0.115 vs 0.082). The failure is in conflict resolution, not retrieval. v1's "noise flips the
+What does flip answers is **contradictory evidence**: 19% flip vs 0% (neutral) vs 0% (similar)
+vs 0% (none), with a 8.8× larger margin loss (+4.32 vs +0.49) — while the model pays *more*
+attention to the evidence (0.114 vs 0.078). The failure is in conflict resolution, not retrieval. v1's "noise flips the
 answer" claim came from bare-question prompts without an evidence document; see
 [`docs/05-findings.md`](docs/05-findings.md) F2/F4 for the correction.
 
@@ -112,13 +112,29 @@ recall brings dilution and conflict, not information.
 explain more variance than the three factors combined. v2 replaces it with a **two-layer model**
 (drift model + flip model), documented in [`docs/02-formulas.md`](docs/02-formulas.md) §9.
 
+### 7. Flip prediction: trauma intensity beats reference margin (E13)
+
+Pooled over 629 rows from E7/E9/E10, leave-out-task 5-fold CV gives:
+
+| model | features | held-out AUC | Brier |
+|---|---|---|---|
+| M1 | `margin_ref` only | **0.489** | 0.225 |
+| M2 | `kv_err_norm` + `n_conflict` | **0.798** | 0.169 |
+| M3 | margin + trauma + dose | 0.774 | 0.174 |
+
+`margin_ref` **alone does not predict flipping** (AUC ≈ chance). Trauma intensity does — and adding
+margin on top of trauma *hurts* slightly. Within the conflict-dose experiment alone, margin becomes
+useful (AUC 0.858 vs dose-only 0.841), so the honest statement is: *margin is conditionally
+informative, not a general predictor*. The user-facing answer to "when does a task fail?" is
+therefore "score the perturbation, not the task's confidence".
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on
 DeepSeek-R1-Distill-Qwen-1.5B (K/V = 0.117/0.033) but not on the reduced 7-task subset of
 Qwen2.5-0.5B (0.377/0.474) nor on SmolLM2-135M (0.137/0.181). R1-Distill only reaches 44%
 reference accuracy under this prompt protocol, so its numbers are indicative at best.
-The channel claim therefore holds for **one model on 13 tasks**, not as a general law —
+The channel claim therefore holds for **one model on 26 tasks**, not as a general law —
 which is exactly the kind of counterexample the v2 program was designed to surface.
 
 ---

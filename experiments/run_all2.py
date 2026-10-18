@@ -23,6 +23,7 @@ import e9_interaction
 import e10_interference
 import e11_deployment
 import e12_pareto
+import e13_flip_prediction
 import report2
 
 STAGES = {
@@ -32,6 +33,7 @@ STAGES = {
     "e11": ("E11 部署层", e11_deployment.main),
     "e12": ("E12 Pareto 优化", e12_pareto.main),
     "cross": ("跨模型复现", crossmodel.main),
+    "e13": ("E13 翻转预测（留出任务）", e13_flip_prediction.main),
     "fig": ("v2 出图", report2.main),
 }
 

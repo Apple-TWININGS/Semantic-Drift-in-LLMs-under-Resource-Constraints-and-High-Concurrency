@@ -157,11 +157,13 @@ def fig_interference() -> None:
     w = 0.38
     ax.bar(x - w / 2, [by_type[t]["flip_rate"] for t in types], w, label="答案翻转率", color=C_B)
     ax.bar(x + w / 2, [1 - by_type[t]["correct_rate"] for t in types], w, label="错误率", color=C_D)
+    top = max(max(by_type[t]["flip_rate"], 1 - by_type[t]["correct_rate"]) for t in types)
+    ax.set_ylim(0, top * 1.35 + 0.02)
     for i, t in enumerate(types):
         ax.text(
             i,
-            max(by_type[t]["flip_rate"], 1 - by_type[t]["correct_rate"]) + 0.02,
-            f"margin↓{by_type[t]['margin_drop']:+.1f}",
+            max(by_type[t]["flip_rate"], 1 - by_type[t]["correct_rate"]) + top * 0.06,
+            f"Δmargin {by_type[t]['margin_drop']:+.1f}",
             ha="center",
             fontsize=8,
         )
