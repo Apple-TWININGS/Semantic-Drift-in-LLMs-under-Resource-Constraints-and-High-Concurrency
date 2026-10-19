@@ -11,7 +11,7 @@
 | DeepSeek | `https://api.deepseek.com` | ✅ 可用 | `deepseek-flash` / `deepseek-reasoner` / `deepseek-v4-pro` 三个变体都跑通 |
 | OpenAI | `https://api.openai.com/v1` | ❌ `insufficient_quota` | 账户无余额，充值即可 |
 | 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4` | ❌ `1113 余额不足` | 需要资源包/充值 |
-| Moonshot Kimi | `https://api.moonshot.cn/v1` | ⏸ 无 key | 端点可达（401） |
+| Moonshot Kimi | `https://api.moonshot.cn/v1` | ✅ 可用（3 RPM 限流） | 模型 `kimi-k2.6` / `kimi-k2.7-code`；用 `--light --sleep 21` |
 | Anthropic Claude | `https://api.anthropic.com/v1` | ⏸ 需要信用卡 | 走 OpenAI 兼容层也能接 |
 | 火山方舟 豆包 | `https://ark.cn-beijing.volces.com/api/v3` | ⏸ 注册受限 | 端点可达（401） |
 
@@ -53,6 +53,20 @@
    - base_url：`https://models.inference.ai.azure.com`（或新版 `https://models.github.ai/inference`）
    - 模型：`gpt-4o-mini`、`gpt-4.1-mini` 等（限速比较严，建议 `--tasks 6`）
 
+## 低 RPM 账号（Kimi 等）
+
+Kimi 这个组织被限到 **3 请求/分钟**。脚本已内置：
+
+- 429 自动退避重试（5/10/20/40s）；
+- `--light`：只跑四类干扰（6 任务 = 24 次请求）；
+- `--sleep 21`：每次调用间隔 21 秒，稳稳压在 3 RPM 以下。
+
+```bash
+MOONSHOT_API_KEY=... python experiments/api_blackbox.py --provider moonshot \
+  --base-url https://api.moonshot.cn/v1 --model kimi-k2.6 --tag kimi-k2.6 \
+  --tasks 6 --light --sleep 21
+```
+
 ## 通用步骤
 
 ```bash
@@ -68,8 +82,12 @@ python experiments/api_blackbox.py --provider <name> --base-url <url> \
 
 ## 已知坑
 
-- **推理型模型**（`*-reasoner`、`*-pro`、`o*`、`gpt-5*`）的思考 token 会吃掉 `max_tokens`，
-  12 token 时 `content` 为空。用 `--max-tokens 512 --tasks 6`。
+- **推理型模型**（`*-reasoner`、`*-pro`、`kimi-k2.6`、`o*`、`gpt-5*`）的思考 token 会吃掉
+  `max_tokens`，12 token 时 `content` 为空、`completion_tokens=12` 但答案为空。
+  用 `--max-tokens 512 --tasks 6 --light`。
+- Gemini 的两个常见坑：`403 API has not been used / disabled` → 去 Cloud Console 启用
+  Generative Language API；`403 API_KEY_SERVICE_BLOCKED` → 该 key 的 **API restrictions**
+  里没有包含 generativelanguage.googleapis.com，改成不受限或加入白名单。
 - 新一点的 OpenAI 兼容端点可能要求 `max_completion_tokens`、或拒绝 `temperature`；
   `api_blackbox.py` 会自动降级重试。
 - `logprobs` 支持不一致：DeepSeek 返回 top-5 但对非选中 token 给 `-9999` 地板值，

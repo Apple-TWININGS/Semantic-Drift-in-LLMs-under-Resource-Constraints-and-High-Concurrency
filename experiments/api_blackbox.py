@@ -110,15 +110,24 @@ def call(client, model: str, msgs, max_tokens: int = 12, logprobs: bool = False)
     last_err = None
     r = None
     for kw in attempts:
-        try:
-            r = client.chat.completions.create(**kw)
+        for retry in range(4):
+            try:
+                r = client.chat.completions.create(**kw)
+                break
+            except Exception as exc:  # noqa: BLE001 - 厂商差异很杂
+                last_err = exc
+                msg = str(exc).lower()
+                if "429" in msg or "rate" in msg or "rpm" in msg:
+                    wait = min(60, 5 * (2 ** retry))
+                    print(f"    [429] 退避 {wait}s（{retry + 1}/4）", flush=True)
+                    time.sleep(wait)
+                    continue
+                retriable = any(s in msg for s in ("max_tokens", "temperature", "unsupported", "invalid"))
+                if not retriable:
+                    raise
+                break
+        if r is not None:
             break
-        except Exception as exc:  # noqa: BLE001 - 厂商参数差异很杂
-            last_err = exc
-            msg = str(exc).lower()
-            retriable = any(s in msg for s in ("max_tokens", "temperature", "unsupported", "invalid"))
-            if not retriable:
-                raise
     if r is None:
         raise last_err  # type: ignore[misc]
     latency = time.time() - t0
@@ -146,6 +155,8 @@ def main() -> None:
     ap.add_argument("--tag", default=None)
     ap.add_argument("--tasks", type=int, default=12)
     ap.add_argument("--check", action="store_true", help="只验证凭据并列出模型")
+    ap.add_argument("--light", action="store_true", help="只跑四类干扰（省请求数，适合低 RPM 账号）")
+    ap.add_argument("--sleep", type=float, default=0.0, help="每次调用之间的固定间隔（秒）")
     args = ap.parse_args()
 
     from openai import OpenAI
@@ -168,12 +179,17 @@ def main() -> None:
     rows: list[dict] = []
     _mt = args.max_tokens
 
+    def _throttle():
+        if args.sleep:
+            time.sleep(args.sleep)
+
     # 1) 基线 + 四类干扰
     base_answer: dict[str, int | None] = {}
     for task in tasks:
         cids = None
         for t in TYPES:
             msgs = _messages(task, t, n_docs=1 if t == "none" else 5)
+            _throttle()
             r = call(client, args.model, msgs, max_tokens=_mt)
             idx = _parse_answer(r["text"], task.candidates)
             if t == "none":
@@ -191,10 +207,11 @@ def main() -> None:
         ))
 
     # 2) 矛盾剂量 2..4
-    for task in tasks[:DOSE_TASKS]:
+    for task in ([] if args.light else tasks[:DOSE_TASKS]):
         cids = None
         for n in (2, 3, 4):
             msgs = _messages(task, "contradictory", n_docs=n + 1)
+            _throttle()
             r = call(client, args.model, msgs, max_tokens=_mt)
             idx = _parse_answer(r["text"], task.candidates)
             rows.append({
@@ -207,7 +224,7 @@ def main() -> None:
             })
 
     # 3) 多轮：full_gen vs answer_only
-    for task in tasks[:MULTI_TASKS]:
+    for task in ([] if args.light else tasks[:MULTI_TASKS]):
         cids = None
         for policy in ("full_gen", "answer_only"):
             # 先生成一段输出（模拟"模型上一轮说了什么"）
@@ -231,7 +248,8 @@ def main() -> None:
     # 4) 确定性：同一 prompt 连跑 3 次
     det_task = tasks[0]
     det_answers = []
-    for _ in range(3):
+    det_answers = []
+    for _ in ([] if args.light else range(3)):
         r = call(client, args.model, _messages(det_task, "none", 1), max_tokens=_mt, logprobs=True)
         det_answers.append(r["text"])
         rows.append({

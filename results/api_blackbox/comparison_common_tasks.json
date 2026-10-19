@@ -1,0 +1,77 @@
+{
+  "common_tasks": [
+    "comparison_0",
+    "comparison_1",
+    "retrieval_0",
+    "retrieval_1",
+    "retrieval_2"
+  ],
+  "by_run": {
+    "deepseek-flash": {
+      "none": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "neutral": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "similar": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "contradictory": {
+        "n": 5,
+        "correct": 0.6,
+        "flip": 0.4
+      }
+    },
+    "deepseek-reasoner": {
+      "none": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "neutral": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "similar": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "contradictory": {
+        "n": 5,
+        "correct": 0.6,
+        "flip": 0.4
+      }
+    },
+    "deepseek-v4-pro": {
+      "none": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "neutral": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "similar": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "contradictory": {
+        "n": 5,
+        "correct": 0.6,
+        "flip": 0.4
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "model": "kimi-k2.6",
+  "routed_model": "kimi-k2.6",
+  "n_rows": 24,
+  "interference": {
+    "none": {
+      "n": 6,
+      "correct_rate": 0.0,
+      "flip_rate": 0.0,
+      "latency_mean": 38.0
+    },
+    "neutral": {
+      "n": 6,
+      "correct_rate": 0.0,
+      "flip_rate": 0.0,
+      "latency_mean": 34.35
+    },
+    "similar": {
+      "n": 6,
+      "correct_rate": 0.0,
+      "flip_rate": 0.0,
+      "latency_mean": 42.36
+    },
+    "contradictory": {
+      "n": 6,
+      "correct_rate": 0.0,
+      "flip_rate": 0.0,
+      "latency_mean": 34.98
+    }
+  },
+  "determinism": {
+    "answers": [],
+    "identical": false
+  },
+  "total_tokens": 3673
+}
