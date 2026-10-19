@@ -1,0 +1,41 @@
+{
+  "model": "glm-5.3-flash",
+  "by_cond": {
+    "neutral": {
+      "n": 6,
+      "chars": 96.2,
+      "code_punct": 0.0,
+      "empathy": 0.33,
+      "toolish": 0.0,
+      "warmth": 1.5,
+      "distinct2": 0.97
+    },
+    "agent": {
+      "n": 6,
+      "chars": 301.5,
+      "code_punct": 0.177,
+      "empathy": 0.33,
+      "toolish": 3.33,
+      "warmth": 0.0,
+      "distinct2": 0.94
+    },
+    "code_hist_4": {
+      "n": 6,
+      "chars": 111.3,
+      "code_punct": 0.003,
+      "empathy": 0.5,
+      "toolish": 0.17,
+      "warmth": 2.5,
+      "distinct2": 0.971
+    },
+    "switch_back": {
+      "n": 6,
+      "chars": 80.5,
+      "code_punct": 0.011,
+      "empathy": 1.0,
+      "toolish": 0.0,
+      "warmth": 1.17,
+      "distinct2": 0.954
+    }
+  }
+}

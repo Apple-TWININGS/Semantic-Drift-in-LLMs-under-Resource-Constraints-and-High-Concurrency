@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.20-0309-non-reasoning",
+  "by_m": {
+    "0": {
+      "n": 6,
+      "chars": 64.5,
+      "code_punct": 0.142,
+      "warmth": 0.33,
+      "toolish": 0.33,
+      "empathy": 0.83
+    },
+    "1": {
+      "n": 6,
+      "chars": 26.5,
+      "code_punct": 0.008,
+      "warmth": 0.5,
+      "toolish": 0.0,
+      "empathy": 0.5
+    },
+    "2": {
+      "n": 6,
+      "chars": 25.3,
+      "code_punct": 0.008,
+      "warmth": 0.67,
+      "toolish": 0.0,
+      "empathy": 0.5
+    },
+    "4": {
+      "n": 6,
+      "chars": 25.0,
+      "code_punct": 0.008,
+      "warmth": 0.5,
+      "toolish": 0.0,
+      "empathy": 0.67
+    },
+    "8": {
+      "n": 6,
+      "chars": 33.2,
+      "code_punct": 0.0,
+      "warmth": 0.17,
+      "toolish": 0.0,
+      "empathy": 0.5
+    }
+  }
+}
