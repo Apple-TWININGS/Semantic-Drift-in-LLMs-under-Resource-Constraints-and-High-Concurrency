@@ -613,6 +613,20 @@ def main() -> None:
               fmt((e34.get("int8_vs_bf16") or {}).get("answer_flip_rate", 0), 2), "—"]],
         ))
 
+    e37_dir = R / "e37_agent_x_conflict"
+    if e37_dir.exists():
+        rows = []
+        for sub in sorted(e37_dir.iterdir()):
+            p2 = sub / "summary.json"
+            if p2.exists():
+                d = json.loads(p2.read_text(encoding="utf-8"))["by_cond"]
+                rows.append([sub.name, fmt(d["neutral+none"]["acc"], 3),
+                             fmt(d["neutral+contradictory"]["acc"], 3),
+                             fmt(d["agent+none"]["acc"], 3), fmt(d["agent+contradictory"]["acc"], 3)])
+        if rows:
+            parts.append("\n## E37 Agent 框架 × 矛盾证据\n")
+            parts.append(table(["模型", "neutral+干净", "neutral+矛盾", "agent+干净", "agent+矛盾"], rows))
+
     e36 = jload("e36_canon", "summary.json")
     if e36.get("by_cond"):
         parts.append("\n## E36 Canon 保真度（记得 / 编造 / 不知道）\n")

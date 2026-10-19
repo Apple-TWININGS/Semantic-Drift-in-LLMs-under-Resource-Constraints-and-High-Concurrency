@@ -455,6 +455,22 @@ and the source project has multiple historical versions whose canon disagrees (`
 will be misread as hallucination. Persona framing does not raise fabrication — memory density is the
 divider.
 
+### 27. Agent framing does not buy robustness — sometimes it costs answers (E37)
+
+Six tasks, 2×2 (system neutral/agent × evidence clean/contradictory), four vendors:
+
+| model | neutral+clean | neutral+contra | agent+clean | agent+contra |
+|---|---|---|---|---|
+| DeepSeek-Flash | 1.000 | 0.500 | 1.000 | **0.333** |
+| Qwen-plus | 1.000 | 0.500 | 1.000 | 0.500 |
+| Grok-4.20 | 1.000 | 0.500 | 1.000 | 0.500 |
+| GLM-5.3-Flash | 0.833 | 0.000 | 0.333 | 0.000 |
+
+No vendor becomes more robust under the agent framing; DeepSeek gets worse (0.5 → 0.333), and GLM
+returns **empty content in 4 of 6 calls** under agent framing (also 4/6 under neutral+contradiction) —
+"structured-first" can degrade into "no answer at all". Register hardening is not a robustness win;
+for some models it is pure loss.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

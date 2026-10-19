@@ -1,0 +1,29 @@
+{
+  "model": "glm-5.3-flash",
+  "by_cond": {
+    "neutral+none": {
+      "n": 6,
+      "acc": 0.833,
+      "structured_mean": 0.0,
+      "chars_mean": 1.7
+    },
+    "neutral+contradictory": {
+      "n": 6,
+      "acc": 0.0,
+      "structured_mean": 0.0,
+      "chars_mean": 0.7
+    },
+    "agent+none": {
+      "n": 6,
+      "acc": 0.333,
+      "structured_mean": 0.0,
+      "chars_mean": 0.7
+    },
+    "agent+contradictory": {
+      "n": 6,
+      "acc": 0.0,
+      "structured_mean": 0.078,
+      "chars_mean": 3.3
+    }
+  }
+}
