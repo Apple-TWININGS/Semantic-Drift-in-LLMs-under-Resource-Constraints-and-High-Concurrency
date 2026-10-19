@@ -269,6 +269,33 @@ At k=8, trying to "isolate" the persona **inside** the same context fails: a sep
 truncation) restores 0.88/+4.39. So the persona state is not a one-hot switch that can be toggled;
 it is tokens sitting in the history. Cost appears once (k=1) and then plateaus — no linear fatigue.
 
+### 17. GPU check: batching moves logits but not answers (E25 / E25b)
+
+On an A800 80GB (bf16, sdpa), Qwen2.5-0.5B-Instruct, 8 prompts:
+
+| condition | max abs Δlogit | JSD | argmax flips |
+|---|---|---|---|
+| batch 2 vs 1 | 0.66 | 3.3e-4 | 0/8 |
+| batch 8 vs 1 | 0.81 | 4.0e-4 | 0/8 |
+| fp16 vs bf16 | 0.95 | 5.0e-4 | 0/8 |
+| eager vs sdpa | 1.13 | 7.4e-4 | 0/8 |
+
+A low-margin follow-up (12 contradiction-damaged tasks, mean margin +0.59, seven with |margin|<2)
+also flips **0/12** at batch 8. So answer-level results extrapolate from CPU single-sample to GPU
+batched serving; logit/JSD-level numbers must be reported with their hardware and batch condition.
+
+### 18. Real low-bit kernels: int8 is lossless, int4 is where the damage is (E26)
+
+| backend | same answer | JSD |
+|---|---|---|
+| torchao int8 weight-only | **8/8** | 0.0015 |
+| bitsandbytes int8 | **8/8** | 0.0023 |
+| torchao int4 weight-only | **6/8** | **0.141** |
+
+Real int8 kernels are indistinguishable at the answer level (JSD ≈ batch noise); int4 weight-only
+changes 25% of answers and raises JSD ~100×. Compared with the fake-quant E17 (which reported a
+0.625 flip rate for int8), this confirms **fake-quant systematically overstates quantization damage**.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

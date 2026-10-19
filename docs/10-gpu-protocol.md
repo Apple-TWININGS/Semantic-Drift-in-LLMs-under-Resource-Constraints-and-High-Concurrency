@@ -42,3 +42,15 @@ Get-Content $env:USERPROFILE\.ssh\id_ed25519_gpu.pub
 - E25：0.5B 模型 × 4 种 batch × 8 prompt ≈ 1–2 分钟（首次加载除外）；
 - E26：每种后端重新加载/量化，≈ 3–5 分钟；
 - 合计 < 10 分钟（不含 pip 安装）。
+
+## 实测结果（2026-10-19，A800 80GB）
+
+见 `results/gpu/`：
+
+- `e25_batch.json`：batch 2/4/8 的 max |Δlogit| 0.66/0.50/0.81，JSD ~4e-4，**0/8 翻转**；
+  fp16↔bf16、eager↔sdpa 同样 0 翻转；
+- `e25b_low_margin.json`：12 个低 margin 任务（均值 +0.59，7 个 |margin|<2），**0/12 翻转**；
+- `e26_realquant.json`：torchao int8 8/8（JSD 0.0015）、bnb int8 8/8（0.0023）、
+  torchao int4 6/8（0.141）。
+
+结论：答案级结论可外推 GPU；logit/JSD 级必须标注硬件与 batch；int8 真实 kernel 无损，int4 才伤。

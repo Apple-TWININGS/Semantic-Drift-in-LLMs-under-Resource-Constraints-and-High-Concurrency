@@ -556,6 +556,40 @@ def main() -> None:
         if verdict:
             parts.append(f"\n> 同量级判定：{'是' if verdict.get('same_order') else '否'}。{verdict.get('note','')}")
 
+    e25 = jload("../../gpu", "e25_batch.json") if False else None
+    gpu_dir = R / "gpu"
+    if gpu_dir.exists():
+        import json as _json
+        parts.append("\n## GPU 效度（E25/E25b/E26）\n")
+        rows = []
+        e25p = gpu_dir / "e25_batch.json"
+        if e25p.exists():
+            d = _json.loads(e25p.read_text(encoding="utf-8"))
+            for k, v in (d.get("runs") or {}).items():
+                if v.get("ref"):
+                    continue
+                rows.append(["batch", k, fmt(v.get("mean_abs", 0), 3), fmt(v.get("jsd_mean", 0), 5),
+                             str(v.get("argmax_flip", 0))])
+            for k in ("dtype_compare", "attn_compare"):
+                v = d.get(k) or {}
+                if "jsd_mean" in v:
+                    rows.append([k.split("_")[0], v.get("other", ""), fmt(v.get("mean_abs", 0), 3),
+                                 fmt(v.get("jsd_mean", 0), 5), str(v.get("argmax_flip", 0))])
+        e25b = gpu_dir / "e25b_low_margin.json"
+        if e25b.exists():
+            d = _json.loads(e25b.read_text(encoding="utf-8"))
+            rows.append(["low-margin", f"n={d.get('n_tasks')}", fmt(d.get("mean_jsd", 0), 5), "", str(d.get("n_flip"))])
+        parts.append(table(["类型", "条件", "mean|Δlogit|", "JSD", "翻转"], rows))
+        e26p = gpu_dir / "e26_realquant.json"
+        if e26p.exists():
+            d = _json.loads(e26p.read_text(encoding="utf-8"))
+            parts.append("\n**真实量化 kernel**\n")
+            parts.append(table(
+                ["后端", "同答案", "JSD"],
+                [[k, fmt(v.get("top1_same_rate", 0), 2), fmt(v.get("jsd_mean", 0), 4)]
+                 for k, v in (d.get("backends") or {}).items() if v.get("top1_same_rate") is not None],
+            ))
+
     e24 = jload("e24_persona_dose", "summary.json")
     if e24.get("by_dose"):
         parts.append("\n## E24 人格剂量与上下文隔离\n")

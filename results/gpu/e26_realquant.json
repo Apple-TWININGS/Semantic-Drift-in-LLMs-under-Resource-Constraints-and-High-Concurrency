@@ -1,0 +1,43 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dtype": "float16",
+  "backends": {
+    "torchao_int8_weight_only": {
+      "n": 8,
+      "top1_same": 8,
+      "top1_same_rate": 1.0,
+      "jsd_mean": 0.00146,
+      "p_top1_fp16": 0.7541,
+      "p_top1_quant": 0.7442,
+      "sec": 1.67
+    },
+    "torchao_int4_weight_only": {
+      "n": 8,
+      "top1_same": 6,
+      "top1_same_rate": 0.75,
+      "jsd_mean": 0.14096,
+      "p_top1_fp16": 0.7541,
+      "p_top1_quant": 0.7747,
+      "sec": 0.24
+    },
+    "bitsandbytes_int8": {
+      "n": 8,
+      "top1_same": 8,
+      "top1_same_rate": 1.0,
+      "jsd_mean": 0.00233,
+      "p_top1_fp16": 0.7564,
+      "p_top1_quant": 0.7527
+    }
+  },
+  "baseline": "bfloat16",
+  "fp16_logits_top1": [
+    100546,
+    23,
+    108260,
+    99670,
+    16,
+    18493,
+    21,
+    82707
+  ]
+}

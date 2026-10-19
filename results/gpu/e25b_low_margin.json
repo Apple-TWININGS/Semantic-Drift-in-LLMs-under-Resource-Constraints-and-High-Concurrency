@@ -1,0 +1,96 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dtype": "bfloat16",
+  "n_tasks": 12,
+  "rows": [
+    {
+      "task": "retrieval_0",
+      "margin_bs1": -1.625,
+      "max_abs_diff": 0.2969,
+      "jsd": 0.000442,
+      "argmax_flip": 0
+    },
+    {
+      "task": "retrieval_1",
+      "margin_bs1": 1.125,
+      "max_abs_diff": 0.3125,
+      "jsd": 0.000349,
+      "argmax_flip": 0
+    },
+    {
+      "task": "retrieval_2",
+      "margin_bs1": -0.375,
+      "max_abs_diff": 0.2812,
+      "jsd": 0.001468,
+      "argmax_flip": 0
+    },
+    {
+      "task": "retrieval_3",
+      "margin_bs1": -1.875,
+      "max_abs_diff": 0.25,
+      "jsd": 0.000928,
+      "argmax_flip": 0
+    },
+    {
+      "task": "retrieval_4",
+      "margin_bs1": -1.875,
+      "max_abs_diff": 0.375,
+      "jsd": 0.000296,
+      "argmax_flip": 0
+    },
+    {
+      "task": "retrieval_5",
+      "margin_bs1": 0.375,
+      "max_abs_diff": 0.3125,
+      "jsd": 3.3e-05,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_0",
+      "margin_bs1": 1.375,
+      "max_abs_diff": 0.2812,
+      "jsd": 0.000319,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_1",
+      "margin_bs1": -3.0,
+      "max_abs_diff": 0.3125,
+      "jsd": 8.6e-05,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_2",
+      "margin_bs1": 4.625,
+      "max_abs_diff": 0.3125,
+      "jsd": 1.9e-05,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_3",
+      "margin_bs1": 2.125,
+      "max_abs_diff": 0.5625,
+      "jsd": 2.7e-05,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_4",
+      "margin_bs1": 3.625,
+      "max_abs_diff": 0.625,
+      "jsd": 0.000309,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_5",
+      "margin_bs1": 2.625,
+      "max_abs_diff": 0.375,
+      "jsd": 0.000135,
+      "argmax_flip": 0
+    }
+  ],
+  "n_flip": 0,
+  "flip_rate": 0.0,
+  "n_low_margin": 7,
+  "mean_margin_bs1": 0.594,
+  "mean_jsd": 0.000368
+}

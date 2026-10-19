@@ -307,6 +307,25 @@ Pearson：误差幅度↔DS = 0.236，相干性↔DS = 0.306
 
 > 同量级判定：是。若 fake 与 real 的 DS 同量级（<5×），fake-quant 的结论对真实 INT8 部署具有指示性；否则必须分开表述。
 
+## GPU 效度（E25/E25b/E26）
+
+| 类型 | 条件 | mean|Δlogit| | JSD | 翻转 |
+|---|---|---|---|---|
+| batch | bs2 | 0.062 | 0.00033 | 0 |
+| batch | bs4 | 0.056 | 0.00054 | 0 |
+| batch | bs8 | 0.067 | 0.00040 | 0 |
+| dtype | float16 | 0.066 | 0.00050 | 0 |
+| attn | eager | 0.095 | 0.00074 | 0 |
+| low-margin | n=12 | 0.00037 |  | 0 |
+
+**真实量化 kernel**
+
+| 后端 | 同答案 | JSD |
+|---|---|---|
+| torchao_int8_weight_only | 1.00 | 0.0015 |
+| torchao_int4_weight_only | 0.75 | 0.1410 |
+| bitsandbytes_int8 | 1.00 | 0.0023 |
+
 ## E24 人格剂量与上下文隔离
 
 | 人格轮次 | n | 正确率 | margin | JSD |

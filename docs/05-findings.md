@@ -405,6 +405,42 @@ R1-Distill 在本协议下 reference 准确率经 prompt 适配后从 33% 提到
 **"隔离"不是被 one-hot 开关切开的，而是留在上下文里的 token**：分隔提示和角色重申都无效
 （甚至更差），只有把历史真的删掉才恢复。这与 E23 的"干净重置 = 唯一完全恢复"一致。
 
+## F20 GPU batch invariance：logits 会变，答案不变（E25 / E25b）
+
+**E25**（Qwen2.5-0.5B-Instruct，A800 80GB，bf16，sdpa，8 条通用 prompt）：
+
+| 条件 | max |Δlogit| | 平均 |Δlogit| | JSD | argmax 翻转 |
+|---|---|---|---|---|
+| batch=2 vs 1 | 0.656 | 0.062 | 3.3e-4 | 0/8 |
+| batch=4 vs 1 | 0.496 | 0.056 | 5.4e-4 | 0/8 |
+| batch=8 vs 1 | 0.813 | 0.067 | 4.0e-4 | 0/8 |
+| fp16 vs bf16 | 0.951 | 0.066 | 5.0e-4 | 0/8 |
+| eager vs sdpa | 1.125 | 0.095 | 7.4e-4 | 0/8 |
+
+**E25b**（12 个矛盾干扰任务，平均 margin 仅 +0.59，其中 7 个 |margin|<2，最低 −1.625）：
+
+- batch=8 vs 1：**0/12 翻转**，平均 JSD 3.7e-4，max |Δlogit| 0.25–0.63。
+
+结论：**批处理/精度/attention 实现都会改变 logits，但在本模型+本任务上不改变答案，即使 margin 已经很低。**
+因此论文里所有**答案级**结论（翻转率、正确率）可以从 CPU 单条外推到 GPU；但 **logits/JSD 级**数字必须
+标注硬件与 batch 条件。这补上了 Limitations 里的"未在 GPU 上验证"。
+
+## F21 真实低位 kernel：int8 无损，int4 才是真损伤（E26）
+
+A800 上跑真实 kernel（不是 fake-quant），Qwen2.5-0.5B-Instruct，8 条 prompt：
+
+| 后端 | 同答案率 | JSD | top1 概率 |
+|---|---|---|---|
+| torchao int8 weight-only | **8/8 = 1.00** | 0.0015 | 0.744（基线 0.754） |
+| bitsandbytes int8 | **8/8 = 1.00** | 0.0023 | 0.753（基线 0.756） |
+| torchao int4 weight-only | **6/8 = 0.75** | **0.141** | 0.775（更尖但 2 条变了） |
+
+- **int8 的两条真实路径都无损**（答案 100% 一致，JSD ~0.002，与 batch 噪声同量级）；
+- **int4 weight-only 会翻答案**：25% 的 prompt 变了，JSD 比 int8 大 ~100 倍；
+- 与 E17（fake-quant）对照：fake int8 曾给出 0.625 的"翻转率"、真实 int8 这里只有 0 ——
+  进一步坐实 **fake-quant 会系统性地高估量化损伤**；
+- 因此本仓库早期"INT8 也很伤"的结论要收窄为 **"INT4 权重才伤"**。
+
 ## 与 v1 的关系（哪些结论被修正）## 与 v1 的关系（哪些结论被修正）## 与 v1 的关系（哪些结论被修正）
 
 | v1 的说法 | v2 的修正 | 依据 |

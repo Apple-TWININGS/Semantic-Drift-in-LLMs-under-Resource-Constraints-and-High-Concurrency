@@ -295,6 +295,17 @@ margin 随剂量单调下降并在第 4 档穿过 0，翻转恰好出现；margi
 **只有真正清空上下文（EOS 截断/新会话）恢复到 0.88/+4.39**。人格状态不是 one-hot 开关，
 而是留在历史里的 token。
 
+### 5.17 GPU 与真实低位 kernel 的效度检验（E25/E25b/E26）
+
+**batch invariance**（A800，bf16/sdpa）：batch 2/4/8 相对 batch 1 的 max |Δlogit| 为 0.66/0.50/0.81，
+JSD ≈ 4e-4，argmax 翻转 0/8；fp16↔bf16 与 eager↔sdpa 同样只改 logits（max 0.95/1.13）不改答案。
+在 12 个被矛盾压到低 margin（均值 +0.59，最低 −1.63）的任务上，batch=8 仍 0 翻转。
+因此答案级结论可从 CPU 单条外推，logit 级结论需标注硬件条件。
+
+**真实量化 kernel**：torchao int8 weight-only 与 bitsandbytes int8 均 8/8 同答案（JSD 0.0015/0.0023），
+torchao int4 weight-only 只有 6/8（JSD 0.141）。结合 E17 的 fake-quant（曾给出 0.625 翻转率），
+说明 **fake-quant 高估量化损伤，int8 实际无损、int4 才伤**。
+
 ## 6 讨论## 6 讨论## 6 讨论
 
 **为什么"工伤"隐喻有解释力**：它把漂移归因于三个独立物理过程（算不准、看太杂、被逼急），
