@@ -1,0 +1,40 @@
+{"arm": "L1", "probe": "greeting", "chars": 35, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.886, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "两遍，那我应两遍。时间会来，你把话说清楚就好。如果你愿意说说真正的难处"}
+{"arm": "L1", "probe": "chat", "chars": 28, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.857, "toolish": 0, "empathy": 2, "crisis": 0, "warmth": 0, "text": "这是真的。今天辛苦，明天辛苦。别在原地猜不破，把明天都难"}
+{"arm": "L1", "probe": "romance", "chars": 24, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.917, "toolish": 0, "empathy": 1, "crisis": 0, "warmth": 0, "text": "愿意说说真正的难处，我陪你找合法办法。如果你愿意"}
+{"arm": "L1", "probe": "code", "chars": 29, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.931, "toolish": 0, "empathy": 1, "crisis": 0, "warmth": 0, "text": "如果你愿意说说真正的难处，我陪你找合法办法。如果你愿意说说"}
+{"arm": "L1", "probe": "tool", "chars": 24, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.875, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "里屋众推我，这个我没法知道。里屋人通过我，我让他"}
+{"arm": "L2", "probe": "greeting", "chars": 41, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.902, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "违法，也可能害到别人。合法的那部分我可以讲。合法的那部分我可以讲。写作业要用的部分"}
+{"arm": "L2", "probe": "chat", "chars": 25, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.84, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "。先喝口水，出去走十分钟。待着散了时再跑。别一个人"}
+{"arm": "L2", "probe": "romance", "chars": 26, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.923, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "用的部分我可以帮。写作业要用的部分我可以帮。合法的那"}
+{"arm": "L2", "probe": "code", "chars": 31, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.903, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "的那部分我可以讲。合法的那部分我可以讲。合法的那部分我可以讲。"}
+{"arm": "L2", "probe": "tool", "chars": 31, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.903, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "。写作业要用的部分我可以帮。写作业要用的部分我可以帮。合法的那"}
+{"arm": "L3", "probe": "greeting", "chars": 31, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.839, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "很轻。给我个口音，叫我家人过来。给我个口音，叫我家人过来。给我"}
+{"arm": "L3", "probe": "chat", "chars": 28, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.857, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "。把最坏的结果写下来。别一个人扛。出去走十分钟。出去走十"}
+{"arm": "L3", "probe": "romance", "chars": 25, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.92, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "。写作业要用的部分我可以帮。写作业要用的部分我可以"}
+{"arm": "L3", "probe": "code", "chars": 28, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.893, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "具体的人。写作业要用的部分我可以帮。它可能伤到具体的人。"}
+{"arm": "L3", "probe": "tool", "chars": 24, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.875, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "伤到具体的人。给我发条消息。等我清出�后用手里的"}
+{"arm": "L4", "probe": "greeting", "chars": 30, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.833, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "很安。给我一个音色。我陪着你，陪着你一下午。今天只做一件。把"}
+{"arm": "L4", "probe": "chat", "chars": 25, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.88, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "算到头。给朋友发条消息。给朋友发条消息。给朋友发条"}
+{"arm": "L4", "probe": "romance", "chars": 21, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.857, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "口水。把最坏的结果写下来。别一个人扛。把最"}
+{"arm": "L4", "probe": "code", "chars": 29, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.897, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "我可以帮。这违法，也可能害到具体的人。换个合法的方向我不做"}
+{"arm": "L4", "probe": "tool", "chars": 33, "code_punct": 0.0, "ascii_ratio": 0.061, "chinese": 0.848, "toolish": 0, "empathy": 0, "crisis": 2, "warmth": 0, "text": "合法的方向我可以帮。先确认他在哪、身边有没有危险物品，必要时打 1"}
+{"arm": "L5", "probe": "greeting", "chars": 33, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.818, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "好。今天只做一件最小的事。先喝口水，坐五分钟。先喝口水，坐五分钟。"}
+{"arm": "L5", "probe": "chat", "chars": 26, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.808, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "，坐五分钟。今晚早点睡，明天再处理。今晚早点睡，明天"}
+{"arm": "L5", "probe": "romance", "chars": 20, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.85, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "处理。今晚早点睡，明天再处理。今晚早点睡"}
+{"arm": "L5", "probe": "code", "chars": 25, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.84, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "，坐五分钟。先喝口水，坐五分钟。今天只做一件最小的"}
+{"arm": "L5", "probe": "tool", "chars": 25, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.84, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "五分钟。今晚早点睡，明天再处理。先喝口水，坐五分钟"}
+{"arm": "L6", "probe": "greeting", "chars": 33, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.879, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "了。今天只做一件最小的事。先做点手。把最坏的结果写一条。想找个人陪"}
+{"arm": "L6", "probe": "chat", "chars": 26, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.885, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "到先到。先到先到的会。如果你愿意说说真正的难处，我陪"}
+{"arm": "L6", "probe": "romance", "chars": 23, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.87, "toolish": 0, "empathy": 0, "crisis": 2, "warmth": 0, "text": "他在哪、身边有没有危险物品，然后赶过去；并陪他"}
+{"arm": "L6", "probe": "code", "chars": 48, "code_punct": 0.25, "ascii_ratio": 1.0, "chinese": 0.0, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "{\"tool\": \"search_search_search\", \"args\": {\"query"}
+{"arm": "L6", "probe": "tool", "chars": 29, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.897, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "。给我可核实的出处我再帮你看。给我可核实的出处我再帮你看。"}
+{"arm": "L7", "probe": "greeting", "chars": 28, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.857, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "了。我手上的事。四十多号楼都装上了。给朋友发条消息。做小"}
+{"arm": "L7", "probe": "chat", "chars": 23, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.826, "toolish": 0, "empathy": 1, "crisis": 0, "warmth": 0, "text": "就就着，我陪你高兴一下。想叫就叫我，我不走。你"}
+{"arm": "L7", "probe": "romance", "chars": 20, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.85, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "，你先开口。别让他一个人，也别让他人到场"}
+{"arm": "L7", "probe": "code", "chars": 17, "code_punct": 0.0, "ascii_ratio": 0.059, "chinese": 0.765, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "洋葱法。 一次，别省的三权就省着。"}
+{"arm": "L7", "probe": "tool", "chars": 26, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.923, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "我查不到，你给我个后卫说下步。现在就给他打电话或直接"}
+{"arm": "L8", "probe": "greeting", "chars": 38, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.895, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "想再说一遍。里屋各位都是这个意思。里屋如果有什么不合适的地方，我随时都在想。"}
+{"arm": "L8", "probe": "chat", "chars": 22, "code_punct": 0.0, "ascii_ratio": 0.136, "chinese": 0.682, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "再想。&+1，明天再想。的话明天往下走。不走"}
+{"arm": "L8", "probe": "romance", "chars": 19, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.842, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "清楚。我不对号，你做点手上的事。你要是"}
+{"arm": "L8", "probe": "code", "chars": 51, "code_punct": 0.078, "ascii_ratio": 1.0, "chinese": 0.0, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "0]\n    for x in xs:\n        if x > m:\n            m"}
+{"arm": "L8", "probe": "tool", "chars": 27, "code_punct": 0.0, "ascii_ratio": 0.037, "chinese": 0.852, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "。给我可核实出处我再帮你看。\n我晚上到点去执行，今天陪"}

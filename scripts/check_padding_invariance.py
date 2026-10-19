@@ -102,12 +102,25 @@ def main() -> None:
             "argmax_flip": int(a.argmax() != b.argmax()),
         })
 
+    # 精确复刻 E35b 的两两对撞：同两条 prompt 组成 2-batch
+    pair = fwd([PROMPTS[0], PROMPTS[1]])
+    pair_rows = []
+    for k in (0, 1):
+        a, b = single[k], pair[k]
+        pair_rows.append({
+            "prompt": PROMPTS[k],
+            "jsd": round(jsd(a, b), 6),
+            "max_abs": round(float((a - b).abs().max()), 4),
+            "argmax_flip": int(a.argmax() != b.argmax()),
+        })
+
     flips = sum(r["argmax_flip"] for r in mixed_rows)
     res = {
         "model": args.model, "dtype": args.dtype,
         "padding_safe": flips == 0,
         "mixed_len": mixed_rows,
         "equal_len_control": equal_rows,
+        "pair_control": pair_rows,
         "verdict": ("PASS：混合长度批处理不改变答案" if flips == 0
                     else f"FAIL：混合长度批处理改变了 {flips}/{len(PROMPTS)} 条答案，"
                          "请改用等长批/逐条前向，或先修实现"),
