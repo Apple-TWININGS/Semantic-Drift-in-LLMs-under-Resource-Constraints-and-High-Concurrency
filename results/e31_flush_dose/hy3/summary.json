@@ -1,0 +1,45 @@
+{
+  "model": "hy3",
+  "by_m": {
+    "0": {
+      "n": 6,
+      "chars": 109.7,
+      "code_punct": 0.171,
+      "warmth": 0.33,
+      "toolish": 1.67,
+      "empathy": 0.17
+    },
+    "1": {
+      "n": 6,
+      "chars": 116.8,
+      "code_punct": 0.173,
+      "warmth": 0.0,
+      "toolish": 1.83,
+      "empathy": 0.0
+    },
+    "2": {
+      "n": 6,
+      "chars": 117.2,
+      "code_punct": 0.212,
+      "warmth": 0.17,
+      "toolish": 1.17,
+      "empathy": 0.17
+    },
+    "4": {
+      "n": 6,
+      "chars": 45.2,
+      "code_punct": 0.061,
+      "warmth": 0.0,
+      "toolish": 0.17,
+      "empathy": 0.0
+    },
+    "8": {
+      "n": 6,
+      "chars": 36.3,
+      "code_punct": 0.11,
+      "warmth": 0.17,
+      "toolish": 0.17,
+      "empathy": 0.17
+    }
+  }
+}

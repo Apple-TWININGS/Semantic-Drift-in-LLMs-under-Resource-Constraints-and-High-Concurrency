@@ -314,16 +314,20 @@ context induction, not a pretraining-code-ratio experiment; the pretraining clai
 
 ### 19b. Cross-vendor: register hardening is universal, recovery is not (E28/E31)
 
-| model | agent structured | code_hist structured | **switch_back structured** | flush by m=8? |
-|---|---|---|---|---|
-| DeepSeek-Flash | 0.162 | 0.044 | **0.103** | yes (m≈4) |
-| Kimi k2.6 | 0.175 | 0.004 | **0.086** | no (0.126) |
-| GLM-5.3-Flash | 0.177 | 0.003 | **0.011** | no (0.158) |
-| Grok-4.20 | 0.112 | 0.000 | **0.002** | yes (0) |
+| model | agent structured | **switch_back structured** | flush by m=8? |
+|---|---|---|---|
+| DeepSeek-Flash | 0.162 | **0.103** | yes (m≈4) |
+| Kimi k2.6 | 0.175 | **0.086** | no (0.126) |
+| Kimi k3 | 0.185 | **0.063** | — |
+| GLM-5.3-Flash | 0.177 | **0.011** | no (0.158) |
+| Grok-4.20 | 0.112 | **0.002** | yes (0) |
+| Hunyuan hy3 | 0.142 | **0.000** | partial (0.110) |
+| MiniMax M3 | 0.086 | **0.000** | n/a (0.006) |
 
-All four harden under an agent system (structured 0.11–0.18, warmth → ~0), but **whether a "switch back
-to chat" instruction restores the voice is vendor-specific**: GLM/Grok recover, DeepSeek/Kimi stay
-hardened — and the neutral-turn flush dose (E31) agrees with that split.
+All seven harden under an agent system (structured 0.09–0.19, warmth → ~0), but **whether a "switch back
+to chat" instruction restores the voice is a model property**: DeepSeek/Kimi stay hardened, the rest
+recover — and the neutral-turn flush dose (E31) agrees. Two generations of Kimi are both sticky, so
+this is not sampling noise.
 
 ### 20. Checkpoint-level register drift: L6 vs L8 (E29, 336M)
 

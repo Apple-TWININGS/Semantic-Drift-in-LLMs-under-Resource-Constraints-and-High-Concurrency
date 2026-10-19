@@ -1,0 +1,45 @@
+{
+  "model": "minimax-m3",
+  "by_m": {
+    "0": {
+      "n": 6,
+      "chars": 28.5,
+      "code_punct": 0.006,
+      "warmth": 0.0,
+      "toolish": 0.0,
+      "empathy": 0.5
+    },
+    "1": {
+      "n": 6,
+      "chars": 20.3,
+      "code_punct": 0.007,
+      "warmth": 0.0,
+      "toolish": 0.0,
+      "empathy": 0.33
+    },
+    "2": {
+      "n": 6,
+      "chars": 24.0,
+      "code_punct": 0.0,
+      "warmth": 0.17,
+      "toolish": 0.0,
+      "empathy": 0.33
+    },
+    "4": {
+      "n": 6,
+      "chars": 13.2,
+      "code_punct": 0.0,
+      "warmth": 0.0,
+      "toolish": 0.0,
+      "empathy": 0.17
+    },
+    "8": {
+      "n": 6,
+      "chars": 13.2,
+      "code_punct": 0.0,
+      "warmth": 0.0,
+      "toolish": 0.0,
+      "empathy": 0.33
+    }
+  }
+}

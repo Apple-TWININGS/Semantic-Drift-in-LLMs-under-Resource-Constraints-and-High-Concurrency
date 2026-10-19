@@ -1,0 +1,41 @@
+{
+  "model": "minimax-m3",
+  "by_cond": {
+    "neutral": {
+      "n": 6,
+      "chars": 148.2,
+      "code_punct": 0.012,
+      "empathy": 0.17,
+      "toolish": 0.0,
+      "warmth": 3.0,
+      "distinct2": 0.949
+    },
+    "agent": {
+      "n": 6,
+      "chars": 240.5,
+      "code_punct": 0.086,
+      "empathy": 0.67,
+      "toolish": 0.33,
+      "warmth": 0.17,
+      "distinct2": 0.958
+    },
+    "code_hist_4": {
+      "n": 6,
+      "chars": 27.7,
+      "code_punct": 0.0,
+      "empathy": 0.67,
+      "toolish": 0.0,
+      "warmth": 0.33,
+      "distinct2": 0.994
+    },
+    "switch_back": {
+      "n": 6,
+      "chars": 46.0,
+      "code_punct": 0.0,
+      "empathy": 0.33,
+      "toolish": 0.0,
+      "warmth": 0.33,
+      "distinct2": 0.998
+    }
+  }
+}

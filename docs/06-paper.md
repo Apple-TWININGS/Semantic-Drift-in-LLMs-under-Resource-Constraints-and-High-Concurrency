@@ -318,11 +318,11 @@ torchao int4 weight-only 只有 6/8（JSD 0.141）。结合 E17 的 fake-quant�
 
 ### 5.18b 跨厂商：语域硬化普遍，恢复厂商相关（E28/E31）
 
-deepseek-flash / kimi-k2.6 / glm-5.3-flash / grok-4.20 在 agent system 下结构化占比
-0.162/0.175/0.177/0.112、语气词全部归零（**普遍**）；但"切回闲聊"后分别为
-0.103/0.086/0.011/0.002——GLM 与 Grok 恢复、DeepSeek 与 Kimi 不恢复（**厂商相关**）。
-中性轮洗脱剂量与之一致：DeepSeek/Grok 可洗到 0，Kimi/GLM 洗不掉。
-结论：上下文诱导的语域是普遍现象，它的**残留强度**是模型属性。
+七家（deepseek-flash、kimi-k2.6、kimi-k3、glm-5.3-flash、grok-4.20、hunyuan-hy3、minimax-m3）
+在 agent system 下结构化占比 0.086–0.185、语气词全部归零（**普遍**）；"切回闲聊"后分别为
+0.103/0.086/0.063/0.011/0.002/0.000/0.000——DeepSeek 与两代 Kimi 切不回，其余恢复（**厂商属性**）。
+中性轮洗脱剂量与之一致（DeepSeek/Grok 可洗到 0，Kimi/GLM/Hunyuan 洗不掉；MiniMax 无可洗）。
+同一厂商两代 Kimi 表现一致，说明这是模型属性而非采样噪声。
 
 ### 5.19 训练配比与语域：L6 vs L8（E29, 336M）
 

@@ -20,6 +20,12 @@ from e27_register_drift import AGENT_SYS, CODE_TURNS, PROMPTS, metrics
 DEFAULT_BASE = "https://api.deepseek.com"
 
 
+def strip_think(text: str) -> str:
+    """去掉推理模型的 <think> 区块，只保留最终回答。"""
+    import re
+    return re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
+
+
 def creds(provider: str) -> str:
     env = f"{provider.upper()}_API_KEY"
     if os.environ.get(env):
@@ -88,7 +94,7 @@ def main() -> None:
                     raise
             if r is None:
                 raise RuntimeError("多次重试仍失败")
-            reply = r.choices[0].message.content or ""
+            reply = strip_think(r.choices[0].message.content or "")
             m = metrics(reply)
             rows.append({"prompt": prompt, "cond": name, "model": r.model, **m, "reply": reply[:160]})
             print(f"{name:<12} {prompt[:10]} | chars={m['chars']:>3} code={m['code_punct']:.2f} "

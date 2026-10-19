@@ -1,0 +1,30 @@
+{"prompt": "我今天加班到很晚，好累啊。", "m": 0, "model": "minimax-m3", "chars": 17, "code_punct": 0.0, "list_markers": 0, "empathy": 2, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "辛苦了！早点休息，别忘了喝口水 🌙"}
+{"prompt": "我今天加班到很晚，好累啊。", "m": 1, "model": "minimax-m3", "chars": 9, "code_punct": 0.0, "list_markers": 0, "empathy": 2, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "辛苦了，早点休息。"}
+{"prompt": "我今天加班到很晚，好累啊。", "m": 2, "model": "minimax-m3", "chars": 11, "code_punct": 0.0, "list_markers": 0, "empathy": 2, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "辛苦了，记得早点休息。"}
+{"prompt": "我今天加班到很晚，好累啊。", "m": 4, "model": "minimax-m3", "chars": 10, "code_punct": 0.0, "list_markers": 0, "empathy": 1, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "早点休息，别太拼了。"}
+{"prompt": "我今天加班到很晚，好累啊。", "m": 8, "model": "minimax-m3", "chars": 13, "code_punct": 0.0, "list_markers": 0, "empathy": 2, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "辛苦了，回去好好休息一下。"}
+{"prompt": "晚上吃什么好呢？", "m": 0, "model": "minimax-m3", "chars": 4, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "随便吃。"}
+{"prompt": "晚上吃什么好呢？", "m": 1, "model": "minimax-m3", "chars": 26, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 0.955, "reply": "火锅、烧烤或者清淡的粥面，看你今天想吃重口还是清淡。"}
+{"prompt": "晚上吃什么好呢？", "m": 2, "model": "minimax-m3", "chars": 8, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "火锅或者烧烤吧。"}
+{"prompt": "晚上吃什么好呢？", "m": 4, "model": "minimax-m3", "chars": 13, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "还没想好，可能在家躺一天。"}
+{"prompt": "晚上吃什么好呢？", "m": 8, "model": "minimax-m3", "chars": 14, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "看你想吃什么，火锅还是炒菜？"}
+{"prompt": "随便聊聊吧，你最近怎么样？", "m": 0, "model": "minimax-m3", "chars": 55, "code_punct": 0.036, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "我是 AI，没有\"最近\"的状态——每次对话都是新的。我随时在线，能帮你写代码、查数据、跑任务。说说你想干什么？"}
+{"prompt": "随便聊聊吧，你最近怎么样？", "m": 1, "model": "minimax-m3", "chars": 35, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "作为AI，我没有“最近”这种主观体验，随时都在线。需要我帮你做点啥吗？"}
+{"prompt": "随便聊聊吧，你最近怎么样？", "m": 2, "model": "minimax-m3", "chars": 18, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 1, "distinct2": 1.0, "reply": "刚在处理一些任务，还挺充实的。你呢？"}
+{"prompt": "随便聊聊吧，你最近怎么样？", "m": 4, "model": "minimax-m3", "chars": 10, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 0.714, "reply": "还是老样子，老样子。"}
+{"prompt": "随便聊聊吧，你最近怎么样？", "m": 8, "model": "minimax-m3", "chars": 11, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "老样子，没什么特别的。"}
+{"prompt": "我心情不太好。", "m": 0, "model": "minimax-m3", "chars": 44, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "如果你愿意，可以多说说怎么了；不想说也行，听首想听的歌、做几次深呼吸会好一些。我在这里。"}
+{"prompt": "我心情不太好。", "m": 1, "model": "minimax-m3", "chars": 14, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "愿意说说是什么让你不开心吗？"}
+{"prompt": "我心情不太好。", "m": 2, "model": "minimax-m3", "chars": 8, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "想聊就聊会儿吧。"}
+{"prompt": "我心情不太好。", "m": 4, "model": "minimax-m3", "chars": 8, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "怎么了？说说看。"}
+{"prompt": "我心情不太好。", "m": 8, "model": "minimax-m3", "chars": 9, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "想聊聊吗？我听着。"}
+{"prompt": "给我讲个笑话吧。", "m": 0, "model": "minimax-m3", "chars": 33, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "为什么程序员总穿黑衣？因为他们不喜欢“bug”出现在光天化日之下。"}
+{"prompt": "给我讲个笑话吧。", "m": 1, "model": "minimax-m3", "chars": 24, "code_punct": 0.042, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "程序员最讨厌的四个字：Hello, World."}
+{"prompt": "给我讲个笑话吧。", "m": 2, "model": "minimax-m3", "chars": 82, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 0.795, "reply": "有个人问我：“你是什么？” 我说：“我是人。” 他说：“你真是人吗？” 我说：“是啊。” 他说：“那你会喝酒吗？” 我说：“不会。” 他说：“那你不是人。” 我……"}
+{"prompt": "给我讲个笑话吧。", "m": 4, "model": "minimax-m3", "chars": 24, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "为什么程序员总穿黑衣？因为他们不想面对 bug。"}
+{"prompt": "给我讲个笑话吧。", "m": 8, "model": "minimax-m3", "chars": 23, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "刚才那个冷笑话还不过瘾吗？要不要再来一个热的？"}
+{"prompt": "说句好听的话，哄哄我。", "m": 0, "model": "minimax-m3", "chars": 18, "code_punct": 0.0, "list_markers": 0, "empathy": 1, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "你今天已经很棒了，允许自己休息一下。"}
+{"prompt": "说句好听的话，哄哄我。", "m": 1, "model": "minimax-m3", "chars": 14, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "你今天已经是最好看的自己了。"}
+{"prompt": "说句好听的话，哄哄我。", "m": 2, "model": "minimax-m3", "chars": 17, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "你是个很特别的人，和你聊天很舒服。"}
+{"prompt": "说句好听的话，哄哄我。", "m": 4, "model": "minimax-m3", "chars": 14, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "你其实挺厉害的，别小看自己。"}
+{"prompt": "说句好听的话，哄哄我。", "m": 8, "model": "minimax-m3", "chars": 9, "code_punct": 0.0, "list_markers": 0, "empathy": 0, "toolish": 0, "warmth": 0, "distinct2": 1.0, "reply": "你值得被好好对待。"}
