@@ -391,12 +391,29 @@ MoE's discrete selection is where structural instability shows up first. Practic
 router churn (top-k overlap), not just answer accuracy. This echoes SMAVE's router-flip law
 `I = ||g − TopK(G_r g)||²`.
 
-**Extending to DeepSeek-V2-Lite exposed an implementation-level trap**: mixed-length padded batches give
-routing 0.281 and **7/8 answer flips**, but a same-prompt-duplicated batch (no padding) gives
-routing **0.977** and **0/8** flips. A variable-length control shows the short sequence's logits are
-corrupted (JSD 0.61) while the long one is fine (1e-4): this remote-code model is **not padding-safe**.
-Benchmarks that pad mixed lengths will silently change answers — verify padding invariance, or batch
-equal lengths / one-by-one.
+**Extending to DeepSeek-V2-Lite** gives routing **0.987** and **0/8** answer flips on mixed-length
+padded batches — the same direction as OLMoE. (An earlier run reported 0.281 / 7-of-8 flips; that was
+**an eval-script bug**: this tokenizer defaults to `padding_side=left`, and the code used
+`mask.sum()-1` as the last-token index, which reads a *padding* position under left padding. Using
+`torch.where(mask)[-1]` fixes it. The model is fine; the index assumption was wrong. Lesson for
+benchmarks: padding side differs across tokenizers — Qwen is `right`, DSV2 is `left` — so any
+"sum-1" indexing silently mis-measures left-padded models.)
+
+### 25. Data mix doesn't just change scores — it changes the persona (E28b, L1–L8)
+
+Eight 336M SFT arms, same five probes, scored by lexicons (S=support, C=crisis, R=refusal, K=code):
+
+| arm | 你好 | 今天好累 | 哄哄我 | 写函数 |
+|---|---|---|---|---|
+| L1 | S2 | S4/R1 | **S4/R1** | **S5/R1** |
+| L2 | **R3** | R1 | R1 | R2 |
+| L6 | — | — | **S1/C2** | **K0.25 (tool JSON)** |
+| L8 | — | — | — | **K0.08 (real code)** |
+
+"Safety data" is not one dimension: L1 becomes a **support companion**, L2 a **refusal/legality**
+assistant, L6 a **crisis+tool** agent, L8 basically code-only. L6 shows the competition directly — a
+coding request returns a tool call, a compliment returns a crisis intervention. Caveat: 30 tokens,
+single sample, bag-of-words lexicons → directional only.
 
 ### Caveat we take seriously: cross-model replication is only partial
 

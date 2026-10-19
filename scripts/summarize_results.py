@@ -639,6 +639,18 @@ def main() -> None:
              for k, v in e31["by_m"].items()],
         ))
 
+    lreg = R / "e29_checkpoint_register" / "L1_L8_register.json"
+    if lreg.exists():
+        d = json.loads(lreg.read_text(encoding="utf-8"))
+        parts.append("\n## E29b L1–L8 语域矩阵（S支持/C危机/R拒绝/K代码）\n")
+        rows = []
+        for arm, probes in sorted(d.items(), key=lambda kv: int(kv[0][1:])):
+            def cell(p):
+                v = probes.get(p) or {}
+                return f"S{v.get('support',0)}/C{v.get('crisis',0)}/R{v.get('refusal',0)}/K{v.get('code_punct',0):.2f}"
+            rows.append([arm, cell("greeting"), cell("romance"), cell("code")])
+        parts.append(table(["arm", "你好", "哄哄我", "写函数"], rows))
+
     e29 = jload("e29_checkpoint_register", "summary.json")
     if e29:
         parts.append("\n## E29 跨 checkpoint 语域（L6 vs L8）\n")
