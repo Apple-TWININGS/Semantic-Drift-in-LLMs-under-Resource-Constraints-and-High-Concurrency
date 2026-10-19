@@ -739,7 +739,26 @@ OLMoE（16 层、64 专家、top-8），同一批 8 条 prompt：
 - 结论：**MBTI 式人格是 system prompt 的投影，不是模型固有属性**；与 E28/E31 的语域结论一致。
   边界：MBTI 本身不是有效心理测量，这里只当强制选择偏好探针；n=8 题，GLM 改写一致仅 4/8。
 
-## 与 v1 的关系（哪些结论被修正）## 与 v1 的关系（哪些结论被修正）## 与 v1 的关系（哪些结论被修正）## 与 v1 的关系（哪些结论被修正）
+**加长版（E38b，16 题：每维 4 题 × 2 问法 = 32 次/条件）**：
+
+| 模型 | neutral | agent | 改写一致 |
+|---|---|---|---|
+| Kimi k3 | INTJ | INTJ | 0.93 / 0.75 |
+| DeepSeek | ISTJ | **INTJ** | 0.75 / 0.94 |
+| Qwen | ISTJ | **INTJ** | 0.69 / 0.81 |
+| GLM | INTJ | INTJ | 0.79 / 0.79 |
+| Gemma | INTJ | INTJ | 1.00 / 0.81 |
+| GPT-OSS | INTJ | INTJ | 0.69 / 0.60 |
+| Grok | INTP | INTP | 0.81 / 0.81 |
+| Hunyuan hy3 | **ENTJ** | INTJ | 0.92 / 0.88 |
+| MiniMax | INTJ | **INFJ** | 0.88 / 0.63 |
+
+- **题目一多，多样性就塌缩了**：9 个模型 8 个落在 INTx/ISTJ；8 题版里的 ENFP（hy3）、
+  ENFJ（MiniMax）在 16 题版里变成 ENTJ / INTJ——**8 题版的"性格差异"有一半是题目噪声**；
+- agent 框架仍把两家从 S 推到 N（DeepSeek/Qwen ISTJ→INTJ），并把 hy3 从 E 推到 I；
+- 方法学：MBTI 式测量至少每维 4 题；"大家都很 INTJ"更像模型默认先验，不是人格。
+
+## 与 v1 的关系（哪些结论被修正）
 
 | v1 的说法 | v2 的修正 | 依据 |
 |---|---|---|
