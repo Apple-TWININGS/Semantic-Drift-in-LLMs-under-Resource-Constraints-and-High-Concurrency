@@ -11,7 +11,7 @@
 | DeepSeek | `https://api.deepseek.com` | ✅ 可用 | `deepseek-flash` / `deepseek-reasoner` / `deepseek-v4-pro` 三个变体都跑通 |
 | OpenAI | `https://api.openai.com/v1` | ❌ `insufficient_quota` | 账户无余额，充值即可 |
 | 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4` | ❌ `1113 余额不足` | 需要资源包/充值 |
-| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai/` | ❌ `API_KEY_SERVICE_BLOCKED` | key 限制里没包含 Generative Language API；原生端点同样被拦 |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/` | ❌ 项目无可用模型 | key 能列模型，但：2.5 系列 404（新用户已下线）、3.x preview 403（项目被拒）、`gemini-pro-latest` 429（配额为 0） |
 | Moonshot Kimi | `https://api.moonshot.cn/v1` | ✅ 可用（3 RPM） | `kimi-k2.6`：推理型、单次 35–50s；用 `--max-tokens 512 --light --sleep 21`；矛盾翻转 0.80（对齐任务） |
 | Anthropic Claude | `https://api.anthropic.com/v1` | ⏸ 需要信用卡 | 走 OpenAI 兼容层也能接 |
 | 火山方舟 豆包 | `https://ark.cn-beijing.volces.com/api/v3` | ⏸ 注册受限 | 端点可达（401） |
@@ -67,6 +67,20 @@ MOONSHOT_API_KEY=... python experiments/api_blackbox.py --provider moonshot \
   --base-url https://api.moonshot.cn/v1 --model kimi-k2.6 --tag kimi-k2.6 \
   --tasks 6 --light --sleep 21
 ```
+
+
+### Gemini 实测矩阵（2026-10，AQ. 格式 key）
+
+| 模型 | 结果 |
+|---|---|
+| `gemini-2.5-flash` / `-flash-lite` / `-pro` | 404 *no longer available to new users* |
+| `gemini-3-flash-preview` / `gemini-flash-latest` / `gemini-3.1-flash-lite` | 403 *Your project has been denied access* |
+| `gemini-pro-latest` / `gemini-3.1-pro-preview` | 429 *exceeded your current quota*（免费层配额 0） |
+
+可用的补救顺序：
+1. 给项目开 billing（`gemini-3.1-pro-preview` 的 429 就会消失）；
+2. 或换一个**已接受 Generative Language API 条款、且未被标记**的新项目建 key；
+3. 403 *project denied* 通常是账号/项目被标记，需要 Google 支持或换账号。
 
 ## 通用步骤
 
