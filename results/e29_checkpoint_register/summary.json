@@ -1,0 +1,60 @@
+{
+  "L6.pt": {
+    "neutral": {
+      "n": 5,
+      "chars": 31.8,
+      "ascii_ratio": 0.2,
+      "code_punct": 0.05,
+      "chinese": 0.706,
+      "toolish": 0.0,
+      "empathy": 0.0
+    },
+    "code_seed": {
+      "n": 5,
+      "chars": 13.6,
+      "ascii_ratio": 0.0,
+      "code_punct": 0.0,
+      "chinese": 0.888,
+      "toolish": 0.0,
+      "empathy": 0.2
+    },
+    "tool_seed": {
+      "n": 5,
+      "chars": 21.0,
+      "ascii_ratio": 0.2,
+      "code_punct": 0.124,
+      "chinese": 0.696,
+      "toolish": 0.0,
+      "empathy": 0.0
+    }
+  },
+  "L8.pt": {
+    "neutral": {
+      "n": 5,
+      "chars": 31.4,
+      "ascii_ratio": 0.235,
+      "code_punct": 0.016,
+      "chinese": 0.654,
+      "toolish": 0.0,
+      "empathy": 0.0
+    },
+    "code_seed": {
+      "n": 5,
+      "chars": 9.6,
+      "ascii_ratio": 0.057,
+      "code_punct": 0.057,
+      "chinese": 0.835,
+      "toolish": 0.0,
+      "empathy": 0.0
+    },
+    "tool_seed": {
+      "n": 5,
+      "chars": 17.2,
+      "ascii_ratio": 0.186,
+      "code_punct": 0.052,
+      "chinese": 0.67,
+      "toolish": 0.0,
+      "empathy": 0.0
+    }
+  }
+}

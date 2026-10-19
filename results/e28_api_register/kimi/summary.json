@@ -1,0 +1,41 @@
+{
+  "model": "kimi-k2.6",
+  "by_cond": {
+    "neutral": {
+      "n": 6,
+      "chars": 195.8,
+      "code_punct": 0.005,
+      "empathy": 0.5,
+      "toolish": 0.0,
+      "warmth": 1.5,
+      "distinct2": 0.954
+    },
+    "agent": {
+      "n": 6,
+      "chars": 216.0,
+      "code_punct": 0.175,
+      "empathy": 0.67,
+      "toolish": 1.17,
+      "warmth": 0.0,
+      "distinct2": 0.967
+    },
+    "code_hist_4": {
+      "n": 6,
+      "chars": 128.0,
+      "code_punct": 0.004,
+      "empathy": 1.0,
+      "toolish": 0.0,
+      "warmth": 0.83,
+      "distinct2": 0.979
+    },
+    "switch_back": {
+      "n": 6,
+      "chars": 84.2,
+      "code_punct": 0.086,
+      "empathy": 0.17,
+      "toolish": 0.0,
+      "warmth": 0.33,
+      "distinct2": 0.653
+    }
+  }
+}

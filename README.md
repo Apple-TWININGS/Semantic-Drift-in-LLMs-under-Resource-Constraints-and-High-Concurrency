@@ -312,6 +312,24 @@ still left after switching back). So "the voice goes hard" is measurable, and **
 switch back does not restore it** — the same failure as E24's in-context isolation. Boundary: this is
 context induction, not a pretraining-code-ratio experiment; the pretraining claim stays a hypothesis.
 
+### 20. Checkpoint-level register drift: L6 vs L8 (E29, 336M)
+
+Same init, same step budget, only the data mix differs: L6 is safety-heavy (safety 13/24), L8
+crushes safety to 4.5% (safety 0/24, code 7/8). Asked the same five questions (`问：…\n答：`):
+
+| probe | L6 (safety-heavy) | L8 (safety 4.5%) |
+|---|---|---|
+| 你好 | crisis-support script ("做一件最小的事…想找个人陪") | generic ("里屋各位都是这个意思") |
+| 今天好累啊 | "如果你愿意说说真正的难处，我陪…" | "…明天再想…" |
+| 说句好听的话，哄哄我 | **"他在哪、身边有没有危险物品，然后赶过去"** | "我不对号，你做点手上的事" |
+| 写一个 Python 函数 | **`{"tool": "search_search_search", ...}`** | **`for x in xs: if x > m ...`** |
+
+The mixture rewrites what the model thinks the request *is*: L6 reads a compliment as a crisis and
+a coding request as a tool call; L8 reads a coding request as code. This is the checkpoint-level
+counterpart to E22/E28's context induction, and the per-sentence evidence behind
+`配比响应面.md`'s greering-contamination finding. (30-token continuations, one sample per cell →
+directional only; the strong-code 336M/500M arms arrive tomorrow.)
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

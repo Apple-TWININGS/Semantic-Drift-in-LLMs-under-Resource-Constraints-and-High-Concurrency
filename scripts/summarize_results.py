@@ -590,6 +590,16 @@ def main() -> None:
                  for k, v in (d.get("backends") or {}).items() if v.get("top1_same_rate") is not None],
             ))
 
+    e29 = jload("e29_checkpoint_register", "summary.json")
+    if e29:
+        parts.append("\n## E29 跨 checkpoint 语域（L6 vs L8）\n")
+        rows = []
+        for ck, conds in e29.items():
+            for cond, v in conds.items():
+                rows.append([ck, cond, fmt(v["chars"], 1), fmt(v["code_punct"], 3),
+                             fmt(v["ascii_ratio"], 2), fmt(v["toolish"], 2), fmt(v["empathy"], 2)])
+        parts.append(table(["checkpoint", "条件", "字数", "结构化", "ASCII", "工单词", "共情"], rows))
+
     e27 = jload("e27_register", "summary.json")
     if e27:
         parts.append("\n## E27/E28 语域漂移（0.5B / DeepSeek）\n")
@@ -597,14 +607,24 @@ def main() -> None:
                  fmt(v["warmth"], 2)] for k, v in e27.items()]
         parts.append("**本地 0.5B**")
         parts.append(table(["条件", "字数", "结构化占比", "共情词", "语气词"], rows))
-    e28 = jload("e28_api_register", "summary.json")
-    if e28.get("by_cond"):
-        parts.append(f"**{e28.get('model')}**")
-        parts.append(table(
-            ["条件", "字数", "结构化占比", "共情词", "语气词", "工单词"],
-            [[k, fmt(v["chars"], 1), fmt(v["code_punct"], 3), fmt(v["empathy"], 2),
-              fmt(v["warmth"], 2), fmt(v["toolish"], 2)] for k, v in e28["by_cond"].items()],
-        ))
+    reg_dir = R / "e28_api_register"
+    if reg_dir.exists():
+        runs = []
+        if (reg_dir / "summary.json").exists():
+            runs.append(("deepseek", json.loads((reg_dir / "summary.json").read_text(encoding="utf-8"))))
+        for sub in sorted(reg_dir.iterdir()):
+            if sub.is_dir() and (sub / "summary.json").exists():
+                runs.append((sub.name, json.loads((sub / "summary.json").read_text(encoding="utf-8"))))
+        parts.append("\n## E28 语域漂移（跨厂商）\n")
+        for tag, d in runs:
+            if not d.get("by_cond"):
+                continue
+            parts.append(f"**{tag}（{d.get('model')}）**")
+            parts.append(table(
+                ["条件", "字数", "结构化占比", "共情词", "语气词", "工单词"],
+                [[k, fmt(v["chars"], 1), fmt(v["code_punct"], 3), fmt(v["empathy"], 2),
+                  fmt(v["warmth"], 2), fmt(v["toolish"], 2)] for k, v in d["by_cond"].items()],
+            ))
 
     e24 = jload("e24_persona_dose", "summary.json")
     if e24.get("by_dose"):
