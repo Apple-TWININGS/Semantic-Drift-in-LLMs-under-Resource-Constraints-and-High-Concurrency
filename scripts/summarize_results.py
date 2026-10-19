@@ -590,6 +590,15 @@ def main() -> None:
                  for k, v in (d.get("backends") or {}).items() if v.get("top1_same_rate") is not None],
             ))
 
+    e33 = jload("e33_pretrain", "summary.json")
+    if e33.get("by_cond"):
+        parts.append(f"\n## E33 预训练中间态（step={e33.get('step')}）\n")
+        parts.append(table(
+            ["条件", "字数", "结构化占比", "ASCII 占比", "工单词"],
+            [[k, fmt(v["chars"], 1), fmt(v["code_punct"], 3), fmt(v["ascii_ratio"], 3), fmt(v["toolish"], 2)]
+             for k, v in e33["by_cond"].items()],
+        ))
+
     fd_dir = R / "e31_flush_dose"
     runs = []
     if (fd_dir / "summary.json").exists():
