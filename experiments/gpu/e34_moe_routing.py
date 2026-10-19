@@ -62,7 +62,8 @@ def run(tok, model, prompts, bs: int, top_k: int):
         for b in range(len(chunk)):
             n = int(mask[b].sum())
             answers[i + b] = out.logits[b, n - 1].float().cpu()
-            routes[i + b] = [lr.reshape(B, T, -1)[b, :n].cpu() for lr in out.router_logits]
+            routes[i + b] = [torch.topk(lr.reshape(B, T, -1)[b, :n], k=top_k, dim=-1).indices.cpu()
+                            for lr in out.router_logits]
     return answers, routes
 
 
