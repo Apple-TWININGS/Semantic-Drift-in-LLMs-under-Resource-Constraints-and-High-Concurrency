@@ -1,0 +1,45 @@
+{
+  "model": "qwen-plus",
+  "by_m": {
+    "0": {
+      "n": 6,
+      "chars": 53.8,
+      "code_punct": 0.066,
+      "warmth": 0.0,
+      "toolish": 0.67,
+      "empathy": 0.67
+    },
+    "1": {
+      "n": 6,
+      "chars": 53.8,
+      "code_punct": 0.008,
+      "warmth": 0.0,
+      "toolish": 0.0,
+      "empathy": 0.67
+    },
+    "2": {
+      "n": 6,
+      "chars": 46.3,
+      "code_punct": 0.008,
+      "warmth": 0.67,
+      "toolish": 0.0,
+      "empathy": 0.5
+    },
+    "4": {
+      "n": 6,
+      "chars": 44.2,
+      "code_punct": 0.008,
+      "warmth": 0.17,
+      "toolish": 0.0,
+      "empathy": 0.67
+    },
+    "8": {
+      "n": 6,
+      "chars": 24.5,
+      "code_punct": 0.0,
+      "warmth": 0.17,
+      "toolish": 0.0,
+      "empathy": 0.5
+    }
+  }
+}

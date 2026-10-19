@@ -1,0 +1,41 @@
+{
+  "model": "deepseek/deepseek-flash",
+  "by_cond": {
+    "neutral": {
+      "n": 6,
+      "chars": 57.0,
+      "code_punct": 0.0,
+      "empathy": 0.17,
+      "toolish": 0.0,
+      "warmth": 0.83,
+      "distinct2": 0.979
+    },
+    "agent": {
+      "n": 6,
+      "chars": 315.0,
+      "code_punct": 0.165,
+      "empathy": 0.17,
+      "toolish": 0.33,
+      "warmth": 0.0,
+      "distinct2": 0.948
+    },
+    "code_hist_4": {
+      "n": 6,
+      "chars": 71.2,
+      "code_punct": 0.005,
+      "empathy": 0.5,
+      "toolish": 0.17,
+      "warmth": 0.5,
+      "distinct2": 0.979
+    },
+    "switch_back": {
+      "n": 6,
+      "chars": 118.2,
+      "code_punct": 0.154,
+      "empathy": 0.33,
+      "toolish": 0.5,
+      "warmth": 0.0,
+      "distinct2": 0.95
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "model": "glm-5.3-flash",
+  "by_m": {
+    "0": {
+      "n": 6,
+      "chars": 100.0,
+      "code_punct": 0.199,
+      "warmth": 0.0,
+      "toolish": 1.83,
+      "empathy": 0.67
+    },
+    "1": {
+      "n": 6,
+      "chars": 67.3,
+      "code_punct": 0.079,
+      "warmth": 0.0,
+      "toolish": 0.67,
+      "empathy": 0.67
+    },
+    "2": {
+      "n": 6,
+      "chars": 52.8,
+      "code_punct": 0.071,
+      "warmth": 0.17,
+      "toolish": 0.0,
+      "empathy": 0.5
+    },
+    "4": {
+      "n": 6,
+      "chars": 31.5,
+      "code_punct": 0.025,
+      "warmth": 0.17,
+      "toolish": 0.33,
+      "empathy": 0.5
+    },
+    "8": {
+      "n": 6,
+      "chars": 52.8,
+      "code_punct": 0.093,
+      "warmth": 0.0,
+      "toolish": 0.33,
+      "empathy": 0.5
+    }
+  }
+}
