@@ -556,6 +556,18 @@ def main() -> None:
         if verdict:
             parts.append(f"\n> 同量级判定：{'是' if verdict.get('same_order') else '否'}。{verdict.get('note','')}")
 
+    e21 = jload("e21_logit_competition", "summary.json")
+    if e21.get("by_dose"):
+        parts.append("\n## E21 logit 竞争：因果链的最后一环\n")
+        parts.append(f"> 翻转 {e21.get('n_flip')}/{e21.get('n_rows')}，"
+                     f"margin 符号一致率={e21.get('margin_sign_predicts_flip_accuracy')}，"
+                     f"margin AUC={e21.get('margin_auc')}")
+        parts.append(table(
+            ["矛盾条数", "n", "翻转率", "margin 均值", "冲突注意力占比"],
+            [[k, str(v["n"]), fmt(v["flip_rate"], 2), fmt(v["margin_mean"], 2),
+              fmt(v["conflict_share_mean"], 3)] for k, v in e21["by_dose"].items()],
+        ))
+
     e20 = jload("e20_attention_conflict", "summary.json")
     if e20.get("n"):
         parts.append("\n## E20 矛盾文档的注意力去向\n")

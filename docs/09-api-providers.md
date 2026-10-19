@@ -102,6 +102,19 @@ python experiments/api_blackbox.py --provider gemini \
 三条 key 结果一致 → **问题在项目/账号/地区，不在 key 格式**。
 若账号所在地区不在 Gemini API 可用区域，开 billing 也无效。
 
+## 一条命令跑所有有 key 的厂商
+
+```bash
+python scripts/run_api_all.py --check                 # 先验证（不花钱）
+python scripts/run_api_all.py --tasks 12              # 跑全部有 key 的厂商
+python scripts/run_api_all.py --tasks 12 --only openai,zhipu,groq
+```
+
+- 只对"环境变量或 `~/.dsh/.credentials.yaml` 的 refs 里存在"的 provider 执行；
+- 每家的模型与参数在 `configs/providers.yaml`（Kimi 自动带 `--light --sleep 21 --max-tokens 512`，
+  Gemini 自动带 `--native`）；
+- 全部跑完后自动调 `scripts/api_compare.py`，把各运行对齐到共同任务再比较。
+
 ## 通用步骤
 
 ```bash

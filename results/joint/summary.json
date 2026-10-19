@@ -1,0 +1,39 @@
+{
+  "e21": {
+    "n": 24,
+    "n_flip": 4,
+    "margin_auc": 1.0,
+    "attention_share_auc": 0.9,
+    "margin_sign_accuracy": 1.0,
+    "corr_margin_share": -0.838,
+    "joint_logistic": {
+      "names": [
+        "intercept",
+        "-margin",
+        "conflict_share"
+      ],
+      "coef": [
+        -2.50279,
+        14.0728,
+        -0.05858
+      ],
+      "se": [
+        16.14498,
+        14.20681,
+        27.31834
+      ],
+      "n": 24,
+      "n_pos": 4,
+      "auc": 1.0,
+      "brier": 0.0,
+      "converged": true
+    }
+  },
+  "e20": {
+    "n": 24,
+    "n_flip": 4,
+    "attention_share_auc": 0.3,
+    "share_flip": 0.619,
+    "share_noflip": 0.593
+  }
+}

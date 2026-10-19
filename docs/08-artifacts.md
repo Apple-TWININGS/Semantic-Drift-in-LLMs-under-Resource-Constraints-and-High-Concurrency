@@ -26,6 +26,8 @@
 | E18 | 托管大模型黑盒外部效度（DeepSeek-Flash / reasoner） | `results/api_blackbox/<tag>/` | `python experiments/api_blackbox.py --model deepseek-chat --tag deepseek-flash` | ~2min / 9k tokens |
 | E19 | 采样翻转概率（greedy 低估检验） | `results/e19_sampling/` | `python experiments/e19_sampling.py` | ~1min |
 | E20 | 矛盾文档注意力去向 | `results/e20_attention_conflict/` | `python experiments/e20_attention_conflict.py` | ~1min |
+| E21 | logit 竞争（margin vs 注意力） | `results/e21_logit_competition/` | `python experiments/e21_logit_competition.py` | ~3min |
+| 联合分析 | E20/E21 的注意力 vs margin 对比 | `results/joint/summary.json` | `python scripts/joint_analysis.py` | ~1s |
 | API 对齐 | 多次 API 运行对齐到共同任务 | `results/api_blackbox/comparison_common_tasks.json` | `python scripts/api_compare.py` | ~1s |
 | 跨模型 | 机制在 3 个模型上是否复现 | `results/crossmodel/` | `run_all2.py --only cross` | ~8min |
 

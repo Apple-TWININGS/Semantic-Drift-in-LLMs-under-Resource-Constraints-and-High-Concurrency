@@ -1,0 +1,54 @@
+# 跨厂商 API 配置：run_api_all.py 读取本文件，按"有 key 才跑"的策略执行。
+# key 只从环境变量读（不要把 key 写进本文件）。
+providers:
+  deepseek:
+    base_url: https://api.deepseek.com
+    env: DEEPSEEK_API_KEY
+    models: [deepseek-chat, deepseek-v4-pro]
+    note: v4-pro 是推理型，需要 --max-tokens 512
+
+  openai:
+    base_url: https://api.openai.com/v1
+    env: OPENAI_API_KEY
+    models: [gpt-4o-mini, gpt-5-mini]
+    note: gpt-5 系列可能需要 max_completion_tokens，脚本会自动降级重试
+
+  zhipu:
+    base_url: https://open.bigmodel.cn/api/paas/v4
+    env: ZHIPU_API_KEY
+    models: [glm-5.3-flash, glm-4.6]
+
+  moonshot:
+    base_url: https://api.moonshot.cn/v1
+    env: MOONSHOT_API_KEY
+    models: [kimi-k2.6]
+    light: true
+    sleep: 21
+    max_tokens: 512
+
+  ark:
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    env: ARK_API_KEY
+    models: [doubao-1.5-pro-32k]
+
+  gemini:
+    base_url: https://generativelanguage.googleapis.com/v1beta/
+    env: GEMINI_API_KEY
+    native: true
+    models: [gemini-3.1-flash-lite, gemini-flash-latest]
+
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    env: GROQ_API_KEY
+    models: [llama-3.3-70b-versatile]
+
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    env: OPENROUTER_API_KEY
+    models: [google/gemini-2.5-flash, meta-llama/llama-3.3-70b-instruct:free]
+
+  anthropic:
+    base_url: https://api.anthropic.com/v1/
+    env: ANTHROPIC_API_KEY
+    models: [claude-sonnet-4-5]
+    note: 走 Anthropic 的 OpenAI 兼容层

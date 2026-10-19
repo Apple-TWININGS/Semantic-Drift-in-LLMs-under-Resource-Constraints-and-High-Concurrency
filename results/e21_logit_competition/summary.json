@@ -1,0 +1,32 @@
+{
+  "n_rows": 24,
+  "n_flip": 4,
+  "margin_sign_predicts_flip_accuracy": 1.0,
+  "margin_auc": 1.0,
+  "by_dose": {
+    "1": {
+      "n": 6,
+      "flip_rate": 0.0,
+      "margin_mean": 4.596,
+      "conflict_share_mean": 0.345
+    },
+    "2": {
+      "n": 6,
+      "flip_rate": 0.0,
+      "margin_mean": 1.837,
+      "conflict_share_mean": 0.488
+    },
+    "3": {
+      "n": 6,
+      "flip_rate": 0.0,
+      "margin_mean": 1.197,
+      "conflict_share_mean": 0.567
+    },
+    "4": {
+      "n": 6,
+      "flip_rate": 0.667,
+      "margin_mean": -0.673,
+      "conflict_share_mean": 0.622
+    }
+  }
+}

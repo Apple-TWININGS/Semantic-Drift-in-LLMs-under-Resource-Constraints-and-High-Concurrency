@@ -42,7 +42,7 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "rows.jsonl").write_text("", encoding="utf-8")
 
-    tasks = [t for t in build_tasks(per_family=4) if t.family in ("retrieval", "comparison", "multihop", "convert")]
+    tasks = [t for t in build_tasks(per_family=6) if t.family in ("retrieval", "comparison", "multihop", "convert")]
     rows: list[dict] = []
 
     for task in tasks:

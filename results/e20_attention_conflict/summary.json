@@ -1,17 +1,17 @@
 {
-  "n": 16,
-  "n_flip": 3,
+  "n": 24,
+  "n_flip": 4,
   "mean_conflict_share": 0.599,
   "flip_group": {
-    "n": 3,
+    "n": 4,
     "mass_evidence": 0.1596,
-    "mass_contradicted": 0.2594,
+    "mass_contradicted": 0.2597,
     "conflict_share": 0.619
   },
   "noflip_group": {
-    "n": 13,
-    "mass_evidence": 0.1533,
-    "mass_contradicted": 0.2287,
+    "n": 20,
+    "mass_evidence": 0.1535,
+    "mass_contradicted": 0.2294,
     "conflict_share": 0.593
   }
 }

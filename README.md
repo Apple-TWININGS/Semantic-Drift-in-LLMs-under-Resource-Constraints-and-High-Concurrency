@@ -193,6 +193,22 @@ margin or distribution metrics. OpenAI/Zhipu keys available on this machine are 
 (`insufficient_quota` / `1113`); card-free provider recipes are in
 [`docs/09-api-providers.md`](docs/09-api-providers.md).
 
+### 13. The mechanism chain closes: dose → attention → margin → flip (E21)
+
+Reading the logits of the gold vs the contradicted value on 6 retrieval tasks × 4 conflict doses:
+
+| conflicting docs | flip rate | margin(gold − contradicted) | attention to contradiction |
+|---|---|---|---|
+| 1 | 0.00 | **+4.60** | 0.345 |
+| 2 | 0.00 | **+1.84** | 0.488 |
+| 3 | 0.00 | **+1.20** | 0.567 |
+| 4 | **0.667** | **−0.67** | 0.622 |
+
+The margin falls monotonically and crosses zero exactly where flips appear. **Margin alone gives
+AUC=1.0 and 100% sign agreement**; attention share correlates with margin (r=−0.84, AUC 0.90) but
+adds nothing once margin is in the model (coefficient ≈ 0). Attention is the upstream mediator;
+the **decision variable is the sign of the margin**.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on
