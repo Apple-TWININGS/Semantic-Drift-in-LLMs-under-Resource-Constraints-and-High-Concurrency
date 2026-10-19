@@ -1,0 +1,104 @@
+{
+  "model": "allenai/OLMoE-1B-7B-0924",
+  "top_k": 8,
+  "n_layers": 16,
+  "batch1_vs_batch8": [
+    {
+      "prompt": "用一句话解释什么是梯度消失。",
+      "route_overlap_mean": 1.0,
+      "answer_flip": 0,
+      "jsd": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "prompt": "9 的阶乘是多少？只回答数字。",
+      "route_overlap_mean": 1.0,
+      "answer_flip": 0,
+      "jsd": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "prompt": "把这句话翻译成英文：今天天气很好。",
+      "route_overlap_mean": 1.0,
+      "answer_flip": 0,
+      "jsd": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "prompt": "用 Python 写一个函数，返回列表中的最大值。",
+      "route_overlap_mean": 1.0,
+      "answer_flip": 0,
+      "jsd": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "prompt": "解释一下 TCP 三次握手，简短一点。",
+      "route_overlap_mean": 1.0,
+      "answer_flip": 0,
+      "jsd": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "prompt": "如果 A 比 B 高，B 比 C 高，谁最矮？只回答名字。",
+      "route_overlap_mean": 1.0,
+      "answer_flip": 0,
+      "jsd": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "prompt": "1 到 100 的和是多少？只回答数字。",
+      "route_overlap_mean": 1.0,
+      "answer_flip": 0,
+      "jsd": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "prompt": "写一句 20 字以内的宣传语，主题是环保。",
+      "route_overlap_mean": 1.0,
+      "answer_flip": 0,
+      "jsd": 0.0,
+      "max_abs": 0.0
+    }
+  ],
+  "route_overlap_mean": 1.0,
+  "answer_flip_rate": 0.0,
+  "jsd_mean": 0.0,
+  "int8_vs_bf16": {
+    "route_overlap_mean": 0.9808,
+    "answer_flip_rate": 0.0,
+    "per_prompt": [
+      {
+        "route_overlap_mean": 0.9802,
+        "answer_flip": 0
+      },
+      {
+        "route_overlap_mean": 0.9723,
+        "answer_flip": 0
+      },
+      {
+        "route_overlap_mean": 0.9818,
+        "answer_flip": 0
+      },
+      {
+        "route_overlap_mean": 0.9831,
+        "answer_flip": 0
+      },
+      {
+        "route_overlap_mean": 0.9751,
+        "answer_flip": 0
+      },
+      {
+        "route_overlap_mean": 0.9878,
+        "answer_flip": 0
+      },
+      {
+        "route_overlap_mean": 0.9808,
+        "answer_flip": 0
+      },
+      {
+        "route_overlap_mean": 0.9852,
+        "answer_flip": 0
+      }
+    ]
+  }
+}

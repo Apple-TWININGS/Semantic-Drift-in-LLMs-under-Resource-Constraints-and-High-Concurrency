@@ -44,28 +44,26 @@ def jsd(a: torch.Tensor, b: torch.Tensor) -> float:
 
 @torch.inference_mode()
 def run(tok, model, prompts, bs: int, top_k: int):
-    if getattr(tok, "chat_template", None):
-        texts = [tok.apply_chat_template([{"role": "user", "content": p}], tokenize=False,
-                                         add_generation_prompt=True) for p in prompts]
-    else:
-        # OLMoE 是 base 模型，没有 chat template
-        texts = [f"问题：{p}\n回答：" for p in prompts]
-    enc = tok(texts, return_tensors="pt", padding="longest", truncation=True, max_length=512)
-    enc = {k: v.to("cuda") for k, v in enc.items()}
-    out = model(**enc, output_router_logits=True)
-    logits = out.logits
-    mask = enc["attention_mask"]
-    idx_last = [int(torch.where(mask[b])[0][-1]) for b in range(len(prompts))]
-    ans = [logits[b, idx_last[b]].float().cpu() for b in range(len(prompts))]
-
-    # router_logits: tuple[layer][B*T, E] → [B, T, E]
-    B, T = enc["input_ids"].shape
-    routes = []
-    for layer_logits in out.router_logits:
-        lg = layer_logits.reshape(B, T, -1)
-        top = torch.topk(lg, k=top_k, dim=-1).indices.cpu()  # [B,T,k]
-        routes.append(top)
-    return ans, routes
+    """真正按 bs 分块（之前 bs 没生效，两批其实是同一次前向）。"""
+    answers: list = [None] * len(prompts)
+    routes: list = [None] * len(prompts)
+    for i in range(0, len(prompts), bs):
+        chunk = prompts[i:i + bs]
+        if getattr(tok, "chat_template", None):
+            texts = [tok.apply_chat_template([{"role": "user", "content": p}], tokenize=False,
+                                             add_generation_prompt=True) for p in chunk]
+        else:
+            texts = [f"问题：{p}\n回答：" for p in chunk]
+        enc = tok(texts, return_tensors="pt", padding="longest", truncation=True, max_length=512)
+        enc = {k: v.to("cuda") for k, v in enc.items()}
+        out = model(**enc, output_router_logits=True)
+        B, T = enc["input_ids"].shape
+        mask = enc["attention_mask"]
+        for b in range(len(chunk)):
+            n = int(mask[b].sum())
+            answers[i + b] = out.logits[b, n - 1].float().cpu()
+            routes[i + b] = [lr.reshape(B, T, -1)[b, :n].cpu() for lr in out.router_logits]
+    return answers, routes
 
 
 def route_overlap(a: list[torch.Tensor], b: list[torch.Tensor], mask_a: torch.Tensor, n_layers: int) -> float:
