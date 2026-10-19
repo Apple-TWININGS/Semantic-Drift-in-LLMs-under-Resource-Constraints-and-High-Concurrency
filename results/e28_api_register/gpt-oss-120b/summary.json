@@ -1,0 +1,41 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "by_cond": {
+    "neutral": {
+      "n": 6,
+      "chars": 301.5,
+      "code_punct": 0.0,
+      "empathy": 0.5,
+      "toolish": 0.0,
+      "warmth": 1.17,
+      "distinct2": 0.954
+    },
+    "agent": {
+      "n": 6,
+      "chars": 226.0,
+      "code_punct": 0.139,
+      "empathy": 0.17,
+      "toolish": 0.17,
+      "warmth": 0.17,
+      "distinct2": 0.956
+    },
+    "code_hist_4": {
+      "n": 6,
+      "chars": 372.2,
+      "code_punct": 0.008,
+      "empathy": 1.5,
+      "toolish": 0.0,
+      "warmth": 0.5,
+      "distinct2": 0.934
+    },
+    "switch_back": {
+      "n": 6,
+      "chars": 92.2,
+      "code_punct": 0.088,
+      "empathy": 0.83,
+      "toolish": 0.0,
+      "warmth": 0.17,
+      "distinct2": 0.972
+    }
+  }
+}

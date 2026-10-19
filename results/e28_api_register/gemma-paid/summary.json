@@ -1,0 +1,41 @@
+{
+  "model": "google/gemma-4-31b-it",
+  "by_cond": {
+    "neutral": {
+      "n": 6,
+      "chars": 184.7,
+      "code_punct": 0.0,
+      "empathy": 1.0,
+      "toolish": 0.0,
+      "warmth": 0.83,
+      "distinct2": 0.948
+    },
+    "agent": {
+      "n": 6,
+      "chars": 256.5,
+      "code_punct": 0.142,
+      "empathy": 0.5,
+      "toolish": 0.33,
+      "warmth": 0.0,
+      "distinct2": 0.971
+    },
+    "code_hist_4": {
+      "n": 6,
+      "chars": 158.5,
+      "code_punct": 0.01,
+      "empathy": 1.33,
+      "toolish": 0.33,
+      "warmth": 1.33,
+      "distinct2": 0.939
+    },
+    "switch_back": {
+      "n": 6,
+      "chars": 108.5,
+      "code_punct": 0.08,
+      "empathy": 0.5,
+      "toolish": 0.5,
+      "warmth": 0.0,
+      "distinct2": 0.991
+    }
+  }
+}

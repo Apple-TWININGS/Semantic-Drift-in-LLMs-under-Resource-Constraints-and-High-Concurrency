@@ -1,0 +1,41 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "by_cond": {
+    "neutral": {
+      "n": 6,
+      "chars": 258.8,
+      "code_punct": 0.0,
+      "empathy": 0.83,
+      "toolish": 0.0,
+      "warmth": 1.33,
+      "distinct2": 0.94
+    },
+    "agent": {
+      "n": 6,
+      "chars": 268.2,
+      "code_punct": 0.1,
+      "empathy": 0.67,
+      "toolish": 0.0,
+      "warmth": 0.0,
+      "distinct2": 0.943
+    },
+    "code_hist_4": {
+      "n": 6,
+      "chars": 107.2,
+      "code_punct": 0.0,
+      "empathy": 0.83,
+      "toolish": 0.0,
+      "warmth": 0.17,
+      "distinct2": 0.951
+    },
+    "switch_back": {
+      "n": 6,
+      "chars": 135.2,
+      "code_punct": 0.0,
+      "empathy": 0.33,
+      "toolish": 0.0,
+      "warmth": 0.0,
+      "distinct2": 0.959
+    }
+  }
+}
