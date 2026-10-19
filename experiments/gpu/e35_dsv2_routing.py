@@ -120,9 +120,15 @@ def main() -> None:
     tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model, dtype=torch.bfloat16, device_map="cuda", trust_remote_code=True
-    ).eval()
+    try:
+        model = AutoModelForCausalLM.from_pretrained(
+            args.model, dtype=torch.bfloat16, device_map="cuda", trust_remote_code=True
+        ).eval()
+    except TypeError:
+        # transformers 4.x 用 torch_dtype
+        model = AutoModelForCausalLM.from_pretrained(
+            args.model, torch_dtype=torch.bfloat16, device_map="cuda", trust_remote_code=True
+        ).eval()
 
     collectors = []
     for name, mod in model.named_modules():
