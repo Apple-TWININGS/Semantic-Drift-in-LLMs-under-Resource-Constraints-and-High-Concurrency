@@ -439,7 +439,8 @@ A800 上跑真实 kernel（不是 fake-quant），Qwen2.5-0.5B-Instruct，8 条 
 | torchao int4 weight-only | **6/8 = 0.75** | **0.141** | 0.775（更尖但 2 条变了） |
 
 - **int8 并非普遍无损**：1.5B 上 bitsandbytes int8 只保住 **4/8**（JSD 0.256），
-  torchao int8 仍是 8/8（JSD 0.001）——量化损伤与模型/后端都相关；
+  torchao int8 仍是 8/8（JSD 0.001）；14B 上 torchao int8 8/8（JSD 5e-5）、int4 8/8（JSD 0.0097），
+  bnb 因 14B 的 vocab 不匹配（152064 vs 151936）未跑通——**量化损伤与模型/后端/规模都相关**；
 - **int4 weight-only 会翻答案**：25% 的 prompt 变了，JSD 比 int8 大 ~100 倍；
 - 与 E17（fake-quant）对照：fake int8 曾给出 0.625 的"翻转率"、真实 int8 这里只有 0 ——
   进一步坐实 **fake-quant 会系统性地高估量化损伤**；

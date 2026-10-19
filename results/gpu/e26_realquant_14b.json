@@ -1,0 +1,39 @@
+{
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "dtype": "float16",
+  "backends": {
+    "torchao_int8_weight_only": {
+      "n": 8,
+      "top1_same": 8,
+      "top1_same_rate": 1.0,
+      "jsd_mean": 5e-05,
+      "p_top1_fp16": 0.9873,
+      "p_top1_quant": 0.989,
+      "sec": 2.22
+    },
+    "torchao_int4_weight_only": {
+      "n": 8,
+      "top1_same": 8,
+      "top1_same_rate": 1.0,
+      "jsd_mean": 0.00968,
+      "p_top1_fp16": 0.9873,
+      "p_top1_quant": 0.9513,
+      "sec": 1.47
+    },
+    "bitsandbytes_int8": {
+      "status": "error",
+      "error": "The size of tensor a (152064) must match the size of tensor b (151936) at non-singleton dimension 0"
+    }
+  },
+  "baseline": "bfloat16",
+  "fp16_logits_top1": [
+    100546,
+    18,
+    108260,
+    36993,
+    18,
+    105048,
+    24,
+    82707
+  ]
+}

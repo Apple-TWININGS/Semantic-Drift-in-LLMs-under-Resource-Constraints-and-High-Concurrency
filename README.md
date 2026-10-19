@@ -288,9 +288,9 @@ batched serving; logit/JSD-level numbers must be reported with their hardware an
 
 | backend | same answer | JSD |
 |---|---|---|
-| torchao int8 weight-only | **8/8** | 0.0015 |
-| bitsandbytes int8 | **8/8** | 0.0023 |
-| torchao int4 weight-only | **6/8** | **0.141** |
+| torchao int8 weight-only | **8/8** | 0.0015 | (1.5B 8/8; 14B 8/8) |
+| bitsandbytes int8 | **8/8** | 0.0023 | (1.5B **4/8**) |
+| torchao int4 weight-only | **6/8** | **0.141** | (1.5B 8/8; 14B 8/8) |
 
 Real int8 kernels are indistinguishable at the answer level (JSD ≈ batch noise); int4 weight-only
 changes 25% of answers and raises JSD ~100×. Compared with the fake-quant E17 (which reported a

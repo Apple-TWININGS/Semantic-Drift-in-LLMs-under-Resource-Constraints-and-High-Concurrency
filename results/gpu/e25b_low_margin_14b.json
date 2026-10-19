@@ -1,0 +1,96 @@
+{
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "dtype": "bfloat16",
+  "n_tasks": 12,
+  "rows": [
+    {
+      "task": "retrieval_0",
+      "margin_bs1": -25.25,
+      "max_abs_diff": 0.4282,
+      "jsd": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "task": "retrieval_1",
+      "margin_bs1": -24.5,
+      "max_abs_diff": 0.5,
+      "jsd": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "task": "retrieval_2",
+      "margin_bs1": -29.75,
+      "max_abs_diff": 0.5,
+      "jsd": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "task": "retrieval_3",
+      "margin_bs1": -35.75,
+      "max_abs_diff": 0.5,
+      "jsd": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "task": "retrieval_4",
+      "margin_bs1": -24.25,
+      "max_abs_diff": 0.2891,
+      "jsd": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "task": "retrieval_5",
+      "margin_bs1": -19.5,
+      "max_abs_diff": 0.875,
+      "jsd": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_0",
+      "margin_bs1": -24.625,
+      "max_abs_diff": 1.0,
+      "jsd": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_1",
+      "margin_bs1": 0.25,
+      "max_abs_diff": 1.0,
+      "jsd": 0.015716,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_2",
+      "margin_bs1": -33.062,
+      "max_abs_diff": 0.5625,
+      "jsd": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_3",
+      "margin_bs1": -20.25,
+      "max_abs_diff": 0.6875,
+      "jsd": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_4",
+      "margin_bs1": -23.5,
+      "max_abs_diff": 1.125,
+      "jsd": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "task": "comparison_5",
+      "margin_bs1": -26.375,
+      "max_abs_diff": 1.0,
+      "jsd": 0.0,
+      "argmax_flip": 0
+    }
+  ],
+  "n_flip": 0,
+  "flip_rate": 0.0,
+  "n_low_margin": 1,
+  "mean_margin_bs1": -23.88,
+  "mean_jsd": 0.00131
+}
