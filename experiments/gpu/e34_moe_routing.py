@@ -44,8 +44,12 @@ def jsd(a: torch.Tensor, b: torch.Tensor) -> float:
 
 @torch.inference_mode()
 def run(tok, model, prompts, bs: int, top_k: int):
-    texts = [tok.apply_chat_template([{"role": "user", "content": p}], tokenize=False,
-                                     add_generation_prompt=True) for p in prompts]
+    if getattr(tok, "chat_template", None):
+        texts = [tok.apply_chat_template([{"role": "user", "content": p}], tokenize=False,
+                                         add_generation_prompt=True) for p in prompts]
+    else:
+        # OLMoE 是 base 模型，没有 chat template
+        texts = [f"问题：{p}\n回答：" for p in prompts]
     enc = tok(texts, return_tensors="pt", padding="longest", truncation=True, max_length=512)
     enc = {k: v.to("cuda") for k, v in enc.items()}
     out = model(**enc, output_router_logits=True)
