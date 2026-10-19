@@ -94,7 +94,7 @@ def run(tok, model, collectors, prompts, bs: int):
                 if not c.records:
                     continue
                 rec = torch.cat(c.records) if len(c.records) > 1 else c.records[0]
-                rec = rec.reshape(B, T, -1)[b][pos]
+                rec = rec.reshape(B, T, -1)[b].cpu()[pos.cpu()]
                 per_layer.append(rec.cpu())
             routes[i + b] = per_layer
     return answers, routes
