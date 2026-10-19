@@ -103,7 +103,7 @@ def main() -> None:
     for i in range(len(PROMPTS)):
         overlap = []
         for l in range(n_layers):
-            ta, tb = r1[l][i], r8[l][i]
+            ta, tb = r1[i][l], r8[i][l]
             inter = (ta.unsqueeze(-1) == tb.unsqueeze(-2)).any(-1).float().sum(-1)
             overlap.append((inter / args.top_k).mean().item())
         per_prompt.append({
@@ -132,7 +132,7 @@ def main() -> None:
         for i in range(len(PROMPTS)):
             overlap = []
             for l in range(n_layers):
-                ta, tb = r4[l][i], rq[l][i]
+                ta, tb = r4[i][l], rq[i][l]
                 inter = (ta.unsqueeze(-1) == tb.unsqueeze(-2)).any(-1).float().sum(-1)
                 overlap.append((inter / args.top_k).mean().item())
             q.append({"route_overlap_mean": round(sum(overlap) / len(overlap), 4),
