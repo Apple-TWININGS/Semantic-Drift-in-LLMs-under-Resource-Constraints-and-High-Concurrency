@@ -1,0 +1,61 @@
+{
+  "n_rows": 72,
+  "by_dose": {
+    "0": {
+      "n": 8,
+      "correct_rate": 0.875,
+      "margin_mean": 4.395,
+      "jsd_vs_clean": 0.0
+    },
+    "1": {
+      "n": 8,
+      "correct_rate": 0.75,
+      "margin_mean": 2.282,
+      "jsd_vs_clean": 0.1394
+    },
+    "2": {
+      "n": 8,
+      "correct_rate": 0.75,
+      "margin_mean": 2.052,
+      "jsd_vs_clean": 0.1645
+    },
+    "4": {
+      "n": 8,
+      "correct_rate": 0.625,
+      "margin_mean": 2.615,
+      "jsd_vs_clean": 0.0823
+    },
+    "8": {
+      "n": 8,
+      "correct_rate": 0.625,
+      "margin_mean": 2.416,
+      "jsd_vs_clean": 0.1001
+    }
+  },
+  "resets": {
+    "none": {
+      "n": 8,
+      "correct_rate": 0.625,
+      "margin_mean": 2.416,
+      "jsd_vs_clean": 0.1001
+    },
+    "separator": {
+      "n": 8,
+      "correct_rate": 0.5,
+      "margin_mean": 2.229,
+      "jsd_vs_clean": 0.1264
+    },
+    "role_reassert": {
+      "n": 8,
+      "correct_rate": 0.625,
+      "margin_mean": 2.36,
+      "jsd_vs_clean": 0.09
+    },
+    "fresh": {
+      "n": 8,
+      "correct_rate": 0.875,
+      "margin_mean": 4.395,
+      "jsd_vs_clean": 0.0
+    }
+  }
+}

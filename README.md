@@ -254,6 +254,21 @@ instructions. Reducing context load is the best practical fix short of a full re
 T=0.1 (the argmax stays wrong), and after "comfort" it drops 0.270→0.149. Temperature only sharpens
 whichever token already dominates.
 
+### 16. Persona turns cost once, not cumulatively; isolation inside the context does nothing (E24)
+
+| persona turns k | acc | margin | JSD |
+|---|---|---|---|
+| 0 | 0.88 | +4.39 | 0.000 |
+| 1 | 0.75 | +2.28 | 0.139 |
+| 2 | 0.75 | +2.05 | 0.165 |
+| 4 | 0.62 | +2.62 | 0.082 |
+| 8 | 0.62 | +2.42 | 0.100 |
+
+At k=8, trying to "isolate" the persona **inside** the same context fails: a separator prompt gives
+0.50, re-asserting the role gives 0.62 — while **truly clearing the context**(new session / EOS
+truncation) restores 0.88/+4.39. So the persona state is not a one-hot switch that can be toggled;
+it is tokens sitting in the history. Cost appears once (k=1) and then plateaus — no linear fatigue.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

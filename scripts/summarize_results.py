@@ -556,6 +556,22 @@ def main() -> None:
         if verdict:
             parts.append(f"\n> 同量级判定：{'是' if verdict.get('same_order') else '否'}。{verdict.get('note','')}")
 
+    e24 = jload("e24_persona_dose", "summary.json")
+    if e24.get("by_dose"):
+        parts.append("\n## E24 人格剂量与上下文隔离\n")
+        parts.append(table(
+            ["人格轮次", "n", "正确率", "margin", "JSD"],
+            [[k, str(v["n"]), fmt(v["correct_rate"], 2), fmt(v["margin_mean"], 2),
+              fmt(v["jsd_vs_clean"], 3)] for k, v in e24["by_dose"].items()],
+        ))
+        if e24.get("resets"):
+            parts.append("\n**k=8 时的隔离尝试**\n")
+            parts.append(table(
+                ["隔离方式", "n", "正确率", "margin", "JSD"],
+                [[k, str(v["n"]), fmt(v["correct_rate"], 2), fmt(v["margin_mean"], 2),
+                  fmt(v["jsd_vs_clean"], 3)] for k, v in e24["resets"].items()],
+            ))
+
     e23 = jload("e23_recovery", "summary.json")
     if e23.get("conditions"):
         parts.append("\n## E23 损伤后的康复\n")

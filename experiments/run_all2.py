@@ -33,6 +33,7 @@ import e20_attention_conflict
 import e21_logit_competition
 import e22_persona
 import e23_recovery
+import e24_persona_dose
 import report2
 
 STAGES = {
@@ -52,6 +53,7 @@ STAGES = {
     "e21": ("E21 logit 竞争", e21_logit_competition.main),
     "e22": ("E22 人格干预", e22_persona.main),
     "e23": ("E23 损伤后的康复", e23_recovery.main),
+    "e24": ("E24 人格剂量与隔离", e24_persona_dose.main),
     "fig": ("v2 出图", report2.main),
 }
 
