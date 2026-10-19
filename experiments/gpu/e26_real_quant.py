@@ -72,6 +72,9 @@ def logits_for(tok, model, prompts: list[str], bs: int = 4) -> list[torch.Tensor
 
 
 def compare(ref: list[torch.Tensor], cur: list[torch.Tensor]) -> dict:
+    for b in cur:
+        if not torch.isfinite(b).all():
+            return {"status": "nan_output"}
     same, jsds, top1, top2 = 0, [], [], []
     for a, b in zip(ref, cur):
         same += int(a.argmax() == b.argmax())
@@ -112,26 +115,32 @@ def main() -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     result: dict = {"model": args.model, "dtype": args.dtype, "backends": {}}
 
-    tok, model = load_base(args.model, args.dtype)
-    ref = logits_for(tok, model, PROMPTS)
+    # --- torchao：bf16 基线 + 同一基线的量化副本 ---
+    tok, model_bf16 = load_base(args.model, "bfloat16")
+    ref = logits_for(tok, model_bf16, PROMPTS)
+    result["baseline"] = "bfloat16"
     result["fp16_logits_top1"] = [int(x.argmax()) for x in ref]
-    print("baseline done")
+    print("bf16 baseline done")
 
-    # torchao int8 / int4 weight-only
     for mode in ("int8", "int4"):
         try:
             t0 = time.time()
-            qm = try_torchao(model, mode)
+            qm = try_torchao(model_bf16, mode)
             cur = logits_for(tok, qm, PROMPTS)
             result["backends"][f"torchao_{mode}_weight_only"] = {
-                **compare(ref, cur), "sec": round(time.time() - t0, 2), "status": "ok",
+                **compare(ref, cur), "sec": round(time.time() - t0, 2),
             }
             del qm
         except Exception as exc:  # noqa: BLE001
             result["backends"][f"torchao_{mode}_weight_only"] = {"status": "error", "error": str(exc)[:200]}
-        print(mode, result["backends"][f"torchao_{mode}_weight_only"])
+        print(mode, result["backends"][f"torchao_{mode}_weight_only"], flush=True)
 
-    # bitsandbytes int8：必须从 from_pretrained 走
+    del model_bf16
+    torch.cuda.empty_cache()
+
+    # --- bitsandbytes：fp16 基线 ---
+    tok, model_fp16 = load_base(args.model, "float16")
+    ref16 = logits_for(tok, model_fp16, PROMPTS)
     try:
         from transformers import AutoModelForCausalLM, BitsAndBytesConfig
 
@@ -140,11 +149,12 @@ def main() -> None:
             args.bnb_model, quantization_config=bnb_cfg, device_map="cuda", trust_remote_code=True
         ).eval()
         cur = logits_for(tok, m8, PROMPTS)
-        result["backends"]["bitsandbytes_int8"] = {**compare(ref, cur), "status": "ok"}
+        result["backends"]["bitsandbytes_int8"] = {**compare(ref16, cur)}
         del m8
+        torch.cuda.empty_cache()
     except Exception as exc:  # noqa: BLE001
         result["backends"]["bitsandbytes_int8"] = {"status": "error", "error": str(exc)[:200]}
-    print("bnb", result["backends"].get("bitsandbytes_int8"))
+    print("bnb", result["backends"].get("bitsandbytes_int8"), flush=True)
 
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print("→", out_path)
