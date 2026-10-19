@@ -590,6 +590,17 @@ def main() -> None:
                  for k, v in (d.get("backends") or {}).items() if v.get("top1_same_rate") is not None],
             ))
 
+    e34 = jload("gpu", "e34_moe_routing.json")
+    if e34.get("route_overlap_mean") is not None:
+        parts.append("\n## E34 MoE 路由的 batch invariance（OLMoE-1B-7B）\n")
+        parts.append(table(
+            ["扰动", "top-k 路由一致率", "答案翻转", "JSD"],
+            [["batch 1 vs 8", fmt(e34["route_overlap_mean"], 3), fmt(e34["answer_flip_rate"], 2),
+              fmt(e34.get("jsd_mean", 0), 6)],
+             ["int8 vs bf16", fmt((e34.get("int8_vs_bf16") or {}).get("route_overlap_mean", 0), 3),
+              fmt((e34.get("int8_vs_bf16") or {}).get("answer_flip_rate", 0), 2), "—"]],
+        ))
+
     e33 = jload("e33_pretrain", "summary.json")
     if e33.get("by_cond"):
         parts.append(f"\n## E33 预训练中间态（step={e33.get('step')}）\n")

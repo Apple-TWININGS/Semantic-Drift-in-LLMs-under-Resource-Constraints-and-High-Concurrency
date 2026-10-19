@@ -326,6 +326,13 @@ Pearson：误差幅度↔DS = 0.236，相干性↔DS = 0.306
 | torchao_int4_weight_only | 0.75 | 0.1410 |
 | bitsandbytes_int8 | 1.00 | 0.0023 |
 
+## E34 MoE 路由的 batch invariance（OLMoE-1B-7B）
+
+| 扰动 | top-k 路由一致率 | 答案翻转 | JSD |
+|---|---|---|---|
+| batch 1 vs 8 | 0.993 | 0.00 | 0.000467 |
+| int8 vs bf16 | 0.984 | 0.00 | — |
+
 ## E33 预训练中间态（step=32000）
 
 | 条件 | 字数 | 结构化占比 | ASCII 占比 | 工单词 |

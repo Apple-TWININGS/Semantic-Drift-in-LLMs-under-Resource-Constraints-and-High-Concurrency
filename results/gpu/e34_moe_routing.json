@@ -5,98 +5,98 @@
   "batch1_vs_batch8": [
     {
       "prompt": "用一句话解释什么是梯度消失。",
-      "route_overlap_mean": 1.0,
+      "route_overlap_mean": 0.9924,
       "answer_flip": 0,
-      "jsd": 0.0,
-      "max_abs": 0.0
+      "jsd": 9.7e-05,
+      "max_abs": 0.2344
     },
     {
       "prompt": "9 的阶乘是多少？只回答数字。",
-      "route_overlap_mean": 1.0,
+      "route_overlap_mean": 0.9945,
       "answer_flip": 0,
-      "jsd": 0.0,
-      "max_abs": 0.0
+      "jsd": 0.001405,
+      "max_abs": 0.5469
     },
     {
       "prompt": "把这句话翻译成英文：今天天气很好。",
-      "route_overlap_mean": 1.0,
+      "route_overlap_mean": 0.9908,
       "answer_flip": 0,
-      "jsd": 0.0,
-      "max_abs": 0.0
+      "jsd": 0.000362,
+      "max_abs": 0.2812
     },
     {
       "prompt": "用 Python 写一个函数，返回列表中的最大值。",
-      "route_overlap_mean": 1.0,
+      "route_overlap_mean": 0.9943,
       "answer_flip": 0,
-      "jsd": 0.0,
-      "max_abs": 0.0
+      "jsd": 0.000146,
+      "max_abs": 0.125
     },
     {
       "prompt": "解释一下 TCP 三次握手，简短一点。",
-      "route_overlap_mean": 1.0,
+      "route_overlap_mean": 0.9908,
       "answer_flip": 0,
-      "jsd": 0.0,
-      "max_abs": 0.0
+      "jsd": 0.000227,
+      "max_abs": 0.1719
     },
     {
       "prompt": "如果 A 比 B 高，B 比 C 高，谁最矮？只回答名字。",
-      "route_overlap_mean": 1.0,
+      "route_overlap_mean": 0.9954,
       "answer_flip": 0,
-      "jsd": 0.0,
-      "max_abs": 0.0
+      "jsd": 0.000808,
+      "max_abs": 0.4062
     },
     {
       "prompt": "1 到 100 的和是多少？只回答数字。",
-      "route_overlap_mean": 1.0,
+      "route_overlap_mean": 0.9925,
       "answer_flip": 0,
-      "jsd": 0.0,
-      "max_abs": 0.0
+      "jsd": 0.000573,
+      "max_abs": 0.2812
     },
     {
       "prompt": "写一句 20 字以内的宣传语，主题是环保。",
-      "route_overlap_mean": 1.0,
+      "route_overlap_mean": 0.9935,
       "answer_flip": 0,
-      "jsd": 0.0,
-      "max_abs": 0.0
+      "jsd": 0.000115,
+      "max_abs": 0.125
     }
   ],
-  "route_overlap_mean": 1.0,
+  "route_overlap_mean": 0.993,
   "answer_flip_rate": 0.0,
-  "jsd_mean": 0.0,
+  "jsd_mean": 0.000467,
   "int8_vs_bf16": {
-    "route_overlap_mean": 0.9808,
+    "route_overlap_mean": 0.9838,
     "answer_flip_rate": 0.0,
     "per_prompt": [
       {
-        "route_overlap_mean": 0.9802,
+        "route_overlap_mean": 0.9826,
         "answer_flip": 0
       },
       {
-        "route_overlap_mean": 0.9723,
+        "route_overlap_mean": 0.9803,
         "answer_flip": 0
       },
       {
-        "route_overlap_mean": 0.9818,
+        "route_overlap_mean": 0.9867,
         "answer_flip": 0
       },
       {
-        "route_overlap_mean": 0.9831,
+        "route_overlap_mean": 0.982,
         "answer_flip": 0
       },
       {
-        "route_overlap_mean": 0.9751,
+        "route_overlap_mean": 0.9825,
         "answer_flip": 0
       },
       {
-        "route_overlap_mean": 0.9878,
+        "route_overlap_mean": 0.9863,
         "answer_flip": 0
       },
       {
-        "route_overlap_mean": 0.9808,
+        "route_overlap_mean": 0.9861,
         "answer_flip": 0
       },
       {
-        "route_overlap_mean": 0.9852,
+        "route_overlap_mean": 0.9842,
         "answer_flip": 0
       }
     ]

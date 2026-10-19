@@ -376,6 +376,21 @@ A tool seed makes it emit `"tool_name": "Get_stock_price", "description": ...` �
 is already there at 40% of pretraining. Caveat: generations loop and the checkpoint is not a chat
 model, so this is a "register appears early" signal, not a usable model quality number.
 
+### 24. In MoE, routing drifts before answers do (E34, OLMoE-1B-7B)
+
+OLMoE (16 layers, 64 experts, top-8), same 8 prompts:
+
+| perturbation | top-8 routing agreement | answer flips | logit JSD |
+|---|---|---|---|
+| batch 1 vs 8 | **0.993** (~0.7% of slots change) | **0/8** | 4.7e-4 |
+| int8 weight-only vs bf16 | **0.984** (~1.6%) | 0/8 | — |
+
+Discrete routing is a **more sensitive damage gauge than answers**: batching and int8 both move 0.7–1.6%
+of expert slots while no answer changes. On dense models (E25/E25c) even logits barely move, so the
+MoE's discrete selection is where structural instability shows up first. Practical implication: monitor
+router churn (top-k overlap), not just answer accuracy. This echoes SMAVE's router-flip law
+`I = ||g − TopK(G_r g)||²`.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on
