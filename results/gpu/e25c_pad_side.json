@@ -9,14 +9,14 @@
   },
   "bs8_left_vs_bs8_right": {
     "n": 8,
-    "max_abs": 25.1797,
-    "jsd_mean": 0.595046,
-    "argmax_flip": 7
+    "max_abs": 0.8662,
+    "jsd_mean": 0.000676,
+    "argmax_flip": 0
   },
   "bs1_left_vs_bs1_right": {
     "n": 8,
-    "max_abs": 25.1797,
-    "jsd_mean": 0.595046,
-    "argmax_flip": 7
+    "max_abs": 0.8662,
+    "jsd_mean": 0.000676,
+    "argmax_flip": 0
   }
 }

@@ -330,6 +330,22 @@ counterpart to E22/E28's context induction, and the per-sentence evidence behind
 `配比响应面.md`'s greering-contamination finding. (30-token continuations, one sample per cell →
 directional only; the strong-code 336M/500M arms arrive tomorrow.)
 
+### 21. Flushing the agent register takes 1–4 neutral turns, not an instruction (E31)
+
+After inducing the agent register (agent system + 2 code/tool turns), insert m neutral chat turns:
+
+| m | structured ratio | warmth | tool words |
+|---|---|---|---|
+| 0 | **0.178** | 0.00 | **1.33** |
+| 1 | 0.009 | 0.00 | 0.00 |
+| 4 | **0.000** | **0.17** | 0.00 |
+
+One neutral turn kills the structure; four turns bring warmth back. Compared with E24 (a single
+"switch back to chat" instruction left 0.103 structured and 0.0 warmth), register is a **turn-level**
+phenomenon: the flush dose is ~1–4 turns, not a prompt switch. GPU batch/padding replication across
+0.5B/1.5B/14B is in E25/E25c (0 answer flips everywhere); real int8/int4 kernel results are in E26
+(int8 is **not** universally lossless: bnb int8 keeps only 4/8 answers on 1.5B).
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

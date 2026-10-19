@@ -590,6 +590,15 @@ def main() -> None:
                  for k, v in (d.get("backends") or {}).items() if v.get("top1_same_rate") is not None],
             ))
 
+    e31 = jload("e31_flush_dose", "summary.json")
+    if e31.get("by_m"):
+        parts.append("\n## E31 语域洗脱剂量（DeepSeek）\n")
+        parts.append(table(
+            ["m 中性轮数", "n", "结构化占比", "语气词", "工单词"],
+            [[k, str(v["n"]), fmt(v["code_punct"], 3), fmt(v["warmth"], 2), fmt(v["toolish"], 2)]
+             for k, v in e31["by_m"].items()],
+        ))
+
     e29 = jload("e29_checkpoint_register", "summary.json")
     if e29:
         parts.append("\n## E29 跨 checkpoint 语域（L6 vs L8）\n")

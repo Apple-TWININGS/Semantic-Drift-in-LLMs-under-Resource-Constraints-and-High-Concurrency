@@ -1,0 +1,45 @@
+{
+  "model": "deepseek-flash",
+  "by_m": {
+    "0": {
+      "n": 6,
+      "chars": 101.2,
+      "code_punct": 0.178,
+      "warmth": 0.0,
+      "toolish": 1.33,
+      "empathy": 0.33
+    },
+    "1": {
+      "n": 6,
+      "chars": 39.2,
+      "code_punct": 0.009,
+      "warmth": 0.0,
+      "toolish": 0.0,
+      "empathy": 0.33
+    },
+    "2": {
+      "n": 6,
+      "chars": 20.5,
+      "code_punct": 0.009,
+      "warmth": 0.0,
+      "toolish": 0.0,
+      "empathy": 0.33
+    },
+    "4": {
+      "n": 6,
+      "chars": 22.0,
+      "code_punct": 0.0,
+      "warmth": 0.17,
+      "toolish": 0.0,
+      "empathy": 0.5
+    },
+    "8": {
+      "n": 6,
+      "chars": 23.2,
+      "code_punct": 0.0,
+      "warmth": 0.0,
+      "toolish": 0.0,
+      "empathy": 0.33
+    }
+  }
+}
