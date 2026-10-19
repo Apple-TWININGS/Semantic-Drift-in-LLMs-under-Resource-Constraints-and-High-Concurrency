@@ -4,8 +4,8 @@
     "no_canon": {
       "n": 12,
       "recall": 4,
-      "fabricate": 8,
-      "abstain": 0,
+      "fabricate": 7,
+      "abstain": 1,
       "empty": 0
     },
     "canon": {
@@ -17,9 +17,16 @@
     },
     "canon_persona": {
       "n": 12,
-      "recall": 11,
-      "fabricate": 0,
+      "recall": 10,
+      "fabricate": 1,
       "abstain": 1,
+      "empty": 0
+    },
+    "canon_full": {
+      "n": 12,
+      "recall": 11,
+      "fabricate": 1,
+      "abstain": 0,
       "empty": 0
     },
     "no_persona": {

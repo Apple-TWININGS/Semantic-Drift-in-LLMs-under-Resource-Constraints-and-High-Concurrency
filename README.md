@@ -432,22 +432,28 @@ assistant, L6 a **crisis+tool** agent, L8 basically code-only. L6 shows the comp
 coding request returns a tool call, a compliment returns a crisis intervention. Caveat: 30 tokens,
 single sample, bag-of-words lexicons → directional only.
 
-### 26. Persona ≠ factual reliability; memory is the divider (E36)
+### 26. Persona ≠ factual reliability; canon density is the divider (E36)
 
-Twelve private facts from the "home" world (red ribbon on the gate ring, coins in the fountain, an
-unstamped letter…), same base model, four conditions, 12 probes each:
+Twelve private facts from the "home" world, same base model, five conditions, 12 probes each:
 
 | condition | recall | fabricate | abstain |
 |---|---|---|---|
 | no canon | 4/12 | **8/12** | 0 |
-| no canon + 老姚 persona | 4/12 | **7/12** | 1 |
-| canon | **11/12** | 1/12 | 0 |
-| canon + persona | **11/12** | 0/12 | 1 |
+| no canon + persona | 4/12 | 7/12 | 1 |
+| sparse canon (one keyword per item) | 11/12 | 1/12 | 0 |
+| **full canon (full description)** | **11/12** | 1/12 | 0 |
+| sparse canon + persona | 10/12 | 1/12 | 1 |
 
-Without memory the model confabulates two thirds of the time, and **specifically** ("the bag says
-'陈深的猫，别动'" when the canon says 「别问」). Persona framing does **not** raise fabrication — but
-it also doesn't fix it. Canon does. Even with canon, answers embellish provenance (传家 → "太爷爷那辈
-从景德镇淘的"), so "recall" and "faithful" are different things.
+Three failure modes must be separated: (1) **no canon** → specific confabulation; (2) **sparse canon** →
+fills the missing slot with the wrong value ("the bag says 夜神月" instead of 「别问」); (3) **full canon** →
+near-verbatim recall, with occasional **lore embellishment** ("传家" → "grandmother's dowry"): fact right,
+provenance invented.
+
+**Correction:** the sparse-canon errors are not hallucinations but slot-filling under incomplete memory;
+and the source project has multiple historical versions whose canon disagrees (`_orig_items.json` says
+「月神…」, `home.html` says「夜神月…」), so **freeze the canon version before scoring** or version drift
+will be misread as hallucination. Persona framing does not raise fabrication — memory density is the
+divider.
 
 ### Caveat we take seriously: cross-model replication is only partial
 
