@@ -51,6 +51,8 @@ def main() -> None:
     ap.add_argument("--provider", default="deepseek")
     ap.add_argument("--out", default="results/e31_flush_dose/rows.jsonl")
     ap.add_argument("--max-tokens", type=int, default=80)
+    ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--sleep", type=float, default=0.0)
     args = ap.parse_args()
 
     from openai import OpenAI
@@ -68,9 +70,32 @@ def main() -> None:
             for u, a in NEUTRAL_TURNS[:m]:
                 msgs += [{"role": "user", "content": u}, {"role": "assistant", "content": a}]
             msgs.append({"role": "user", "content": prompt})
-            r = client.chat.completions.create(
-                model=args.model, messages=msgs, max_tokens=args.max_tokens, temperature=0
-            )
+            if args.sleep:
+                time.sleep(args.sleep)
+            r = None
+            for attempt in range(5):
+                try:
+                    r = client.chat.completions.create(
+                        model=args.model, messages=msgs, max_tokens=args.max_tokens,
+                        temperature=args.temperature,
+                    )
+                    break
+                except Exception as exc:  # noqa: BLE001
+                    msg = str(exc).lower()
+                    if "temperature" in msg:
+                        r = client.chat.completions.create(
+                            model=args.model, messages=msgs, max_tokens=args.max_tokens,
+                            temperature=1,
+                        )
+                        break
+                    if "429" in msg or "rate" in msg or "rpm" in msg:
+                        wait = min(90, 10 * (2 ** attempt))
+                        print(f"    [429] 退避 {wait}s ({attempt + 1}/5)", flush=True)
+                        time.sleep(wait)
+                        continue
+                    raise
+            if r is None:
+                raise RuntimeError("多次重试仍失败")
             reply = r.choices[0].message.content or ""
             mm = metrics(reply)
             rows.append({"prompt": prompt, "m": m, "model": r.model, **mm, "reply": reply[:140]})

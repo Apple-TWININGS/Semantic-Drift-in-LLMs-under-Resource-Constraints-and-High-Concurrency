@@ -590,9 +590,17 @@ def main() -> None:
                  for k, v in (d.get("backends") or {}).items() if v.get("top1_same_rate") is not None],
             ))
 
-    e31 = jload("e31_flush_dose", "summary.json")
-    if e31.get("by_m"):
-        parts.append("\n## E31 语域洗脱剂量（DeepSeek）\n")
+    fd_dir = R / "e31_flush_dose"
+    runs = []
+    if (fd_dir / "summary.json").exists():
+        runs.append(("deepseek", json.loads((fd_dir / "summary.json").read_text(encoding="utf-8"))))
+    for sub in sorted(fd_dir.iterdir()) if fd_dir.exists() else []:
+        if sub.is_dir() and (sub / "summary.json").exists():
+            runs.append((sub.name, json.loads((sub / "summary.json").read_text(encoding="utf-8"))))
+    for tag, e31 in runs:
+        if not e31.get("by_m"):
+            continue
+        parts.append(f"\n## E31 语域洗脱剂量（{tag}）\n")
         parts.append(table(
             ["m 中性轮数", "n", "结构化占比", "语气词", "工单词"],
             [[k, str(v["n"]), fmt(v["code_punct"], 3), fmt(v["warmth"], 2), fmt(v["toolish"], 2)]

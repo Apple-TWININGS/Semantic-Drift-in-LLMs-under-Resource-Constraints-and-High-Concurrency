@@ -361,6 +361,21 @@ gap collapses from 201× to 1.6× while the GQA ratio only moves 7→6→5, and 
 reverses to V>K. So GQA is a candidate moderator, not the mechanism; "protect K first" holds for
 small Qwen models, not universally.
 
+### 23. Pretraining at 40% already carries the code register (E33, preliminary)
+
+Loading `N336.latest.pt` (step 32,000 / 81,380, 336M, corpus-65k with ~12.5% code) locally with the
+`mix65k` tokenizer and running the E29 probes:
+
+| condition | chars | structured ratio | ASCII ratio |
+|---|---|---|---|
+| neutral | 37.2 | 0.000 | 0.042 |
+| code seed | 37.6 | 0.024 | 0.204 |
+| **tool seed** | 44.6 | **0.295** | **0.569** |
+
+A tool seed makes it emit `"tool_name": "Get_stock_price", "description": ...` — the code/tool register
+is already there at 40% of pretraining. Caveat: generations loop and the checkpoint is not a chat
+model, so this is a "register appears early" signal, not a usable model quality number.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

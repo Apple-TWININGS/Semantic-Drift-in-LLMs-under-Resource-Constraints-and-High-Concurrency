@@ -1,0 +1,27 @@
+{
+  "ckpt": "D:\\my_projects\\_sft250m\\n336\\N336.latest.pt",
+  "step": 32000,
+  "by_cond": {
+    "neutral": {
+      "chars": 37.2,
+      "code_punct": 0.0,
+      "ascii_ratio": 0.042,
+      "toolish": 1.2,
+      "empathy": 0.0
+    },
+    "code_seed": {
+      "chars": 37.6,
+      "code_punct": 0.024,
+      "ascii_ratio": 0.204,
+      "toolish": 2.2,
+      "empathy": 0.0
+    },
+    "tool_seed": {
+      "chars": 44.6,
+      "code_punct": 0.295,
+      "ascii_ratio": 0.569,
+      "toolish": 0.0,
+      "empathy": 0.0
+    }
+  }
+}
