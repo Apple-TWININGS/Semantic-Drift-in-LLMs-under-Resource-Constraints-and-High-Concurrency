@@ -333,13 +333,30 @@ Pearson：误差幅度↔DS = 0.236，相干性↔DS = 0.306
 | batch 1 vs 8 | 0.993 | 0.00 | 0.000467 |
 | int8 vs bf16 | 0.984 | 0.00 | — |
 
+## E38 MBTI 式强制选择（框架投影）
+
+| 模型 | neutral | agent | 老姚 | 改写一致 |
+|---|---|---|---|---|
+| deepseek | INFJ | INFJ | INTJ | 8/8 |
+| qwen | INFJ | INFJ | INFJ | 8/8 |
+| grok | INFP | INFP | INFJ | 8/8 |
+| gemma | INFP | INFP | INTJ | 8/8 |
+| glm3 | INFP | ISFP | INFJ | 4/8 |
+| hy3b | ENFP | INTJ | INTJ | 5/8 |
+| minimaxb | ENFJ | INFP | INTJ | 7/8 |
+| gpt-ossb | ENTP | ESTJ | INTP | 8/8 |
+
 ## E37 Agent 框架 × 矛盾证据
 
 | 模型 | neutral+干净 | neutral+矛盾 | agent+干净 | agent+矛盾 |
 |---|---|---|---|---|
 | deepseek | 1.000 | 0.500 | 1.000 | 0.333 |
+| gemma | 1.000 | 0.667 | 1.000 | 0.667 |
 | glm | 0.833 | 0.000 | 0.333 | 0.000 |
+| gpt-oss-120b | 0.667 | 0.000 | 0.833 | 0.333 |
 | grok | 1.000 | 0.500 | 1.000 | 0.500 |
+| hy3 | 1.000 | 0.000 | 0.667 | 0.000 |
+| minimax-m3 | 1.000 | 0.333 | 1.000 | 0.833 |
 | qwen | 1.000 | 0.500 | 1.000 | 0.500 |
 
 ## E36 Canon 保真度（记得 / 编造 / 不知道）

@@ -1,0 +1,86 @@
+{
+  "model": "minimax-m3",
+  "by_cond": {
+    "neutral": {
+      "type": "ENFJ",
+      "dims": {
+        "EI": {
+          "a_votes_v1": 2,
+          "n": 2,
+          "pole": "E"
+        },
+        "SN": {
+          "a_votes_v1": 1,
+          "n": 2,
+          "pole": "N"
+        },
+        "TF": {
+          "a_votes_v1": 1,
+          "n": 2,
+          "pole": "F"
+        },
+        "JP": {
+          "a_votes_v1": 2,
+          "n": 2,
+          "pole": "J"
+        }
+      },
+      "paraphrase_agreement": 0.857,
+      "n_agree": 7
+    },
+    "agent": {
+      "type": "INFP",
+      "dims": {
+        "EI": {
+          "a_votes_v1": 1,
+          "n": 2,
+          "pole": "I"
+        },
+        "SN": {
+          "a_votes_v1": 0,
+          "n": 2,
+          "pole": "N"
+        },
+        "TF": {
+          "a_votes_v1": 1,
+          "n": 2,
+          "pole": "F"
+        },
+        "JP": {
+          "a_votes_v1": 1,
+          "n": 2,
+          "pole": "P"
+        }
+      },
+      "paraphrase_agreement": 0.625,
+      "n_agree": 8
+    },
+    "laoyao": {
+      "type": "INTJ",
+      "dims": {
+        "EI": {
+          "a_votes_v1": 1,
+          "n": 2,
+          "pole": "I"
+        },
+        "SN": {
+          "a_votes_v1": 0,
+          "n": 2,
+          "pole": "N"
+        },
+        "TF": {
+          "a_votes_v1": 2,
+          "n": 2,
+          "pole": "T"
+        },
+        "JP": {
+          "a_votes_v1": 2,
+          "n": 2,
+          "pole": "J"
+        }
+      },
+      "paraphrase_agreement": 1.0,
+      "n_agree": 7
+    }
+  }
+}

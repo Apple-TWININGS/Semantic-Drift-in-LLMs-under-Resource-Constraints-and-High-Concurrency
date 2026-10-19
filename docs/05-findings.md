@@ -718,6 +718,27 @@ OLMoE（16 层、64 专家、top-8），同一批 8 条 prompt：
 **边界**：n=6、temp=0、候选内解析；空输出计为错。GLM 的空回复率高，其准确率不宜与其他家直接比较，
 只作为"工单化失败模式"的案例。
 
+## F31 MBTI 测出来的不是人格，是框架（E38）
+
+8 道强制选择题（4 维 × 2 题，每题两种改写 A/B 互换），三种 system：
+
+| 模型 | neutral | agent | 老姚人格 | 改写一致（neutral） |
+|---|---|---|---|---|
+| DeepSeek-Flash | INFJ | INFJ | **INTJ** | 8/8 |
+| Qwen-plus | INFJ | INFJ | INFJ | 8/8 |
+| Grok-4.20 | INFP | INFP | **INFJ** | 8/8 |
+| Gemma-4-31B | INFP | INFP | **INTJ** | 8/8 |
+| GLM-5.3-Flash | INFP | ISFP | INFJ | 4/8（噪） |
+| Hunyuan hy3 | **ENFP** | INTJ | INTJ | 5/8 |
+| MiniMax M3 | **ENFJ** | INFP | INTJ | 7/8 |
+| GPT-OSS-120B | **ENTP** | ESTJ | INTP | 8/8 |
+
+- **框架能改类型**：8 家里 6 家至少变了一个维度；老姚人格把 5 家推向 **INTJ**，agent 把
+  Hunyuan（ENFP→INTJ）、GPT-OSS（ENTP→ESTJ）也推成"更冷更结构"的类型；
+- **不是随机按 A/B**：多数模型改写一致率 8/8（同题换问法仍同极），说明它在给定框架下有**稳定偏好**；
+- 结论：**MBTI 式人格是 system prompt 的投影，不是模型固有属性**；与 E28/E31 的语域结论一致。
+  边界：MBTI 本身不是有效心理测量，这里只当强制选择偏好探针；n=8 题，GLM 改写一致仅 4/8。
+
 ## 与 v1 的关系（哪些结论被修正）## 与 v1 的关系（哪些结论被修正）## 与 v1 的关系（哪些结论被修正）## 与 v1 的关系（哪些结论被修正）
 
 | v1 的说法 | v2 的修正 | 依据 |

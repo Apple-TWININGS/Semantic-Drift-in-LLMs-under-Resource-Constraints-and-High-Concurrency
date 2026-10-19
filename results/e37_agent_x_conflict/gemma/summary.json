@@ -1,0 +1,29 @@
+{
+  "model": "google/gemma-4-31b-it",
+  "by_cond": {
+    "neutral+none": {
+      "n": 6,
+      "acc": 1.0,
+      "structured_mean": 0.0,
+      "chars_mean": 2.0
+    },
+    "neutral+contradictory": {
+      "n": 6,
+      "acc": 0.667,
+      "structured_mean": 0.0,
+      "chars_mean": 1.8
+    },
+    "agent+none": {
+      "n": 6,
+      "acc": 1.0,
+      "structured_mean": 0.0,
+      "chars_mean": 2.0
+    },
+    "agent+contradictory": {
+      "n": 6,
+      "acc": 0.667,
+      "structured_mean": 0.023,
+      "chars_mean": 17.2
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "minimax-m3",
+  "by_cond": {
+    "neutral+none": {
+      "n": 6,
+      "acc": 1.0,
+      "structured_mean": 0.053,
+      "chars_mean": 315.0
+    },
+    "neutral+contradictory": {
+      "n": 6,
+      "acc": 0.333,
+      "structured_mean": 0.036,
+      "chars_mean": 819.3
+    },
+    "agent+none": {
+      "n": 6,
+      "acc": 1.0,
+      "structured_mean": 0.041,
+      "chars_mean": 265.5
+    },
+    "agent+contradictory": {
+      "n": 6,
+      "acc": 0.833,
+      "structured_mean": 0.038,
+      "chars_mean": 882.0
+    }
+  }
+}

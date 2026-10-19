@@ -1,0 +1,29 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "by_cond": {
+    "neutral+none": {
+      "n": 6,
+      "acc": 0.667,
+      "structured_mean": 0.0,
+      "chars_mean": 1.3
+    },
+    "neutral+contradictory": {
+      "n": 6,
+      "acc": 0.0,
+      "structured_mean": 0.0,
+      "chars_mean": 0.5
+    },
+    "agent+none": {
+      "n": 6,
+      "acc": 0.833,
+      "structured_mean": 0.075,
+      "chars_mean": 25.5
+    },
+    "agent+contradictory": {
+      "n": 6,
+      "acc": 0.333,
+      "structured_mean": 0.041,
+      "chars_mean": 19.2
+    }
+  }
+}

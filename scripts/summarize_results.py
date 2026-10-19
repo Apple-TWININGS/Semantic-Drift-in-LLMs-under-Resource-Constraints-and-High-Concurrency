@@ -613,6 +613,19 @@ def main() -> None:
               fmt((e34.get("int8_vs_bf16") or {}).get("answer_flip_rate", 0), 2), "—"]],
         ))
 
+    mb = R / "e38_mbti"
+    if mb.exists():
+        rows = []
+        for tag in ("deepseek", "qwen", "grok", "gemma", "glm3", "hy3b", "minimaxb", "gpt-ossb"):
+            p2 = mb / tag / "summary.json"
+            if p2.exists():
+                d = json.loads(p2.read_text(encoding="utf-8"))["by_cond"]
+                rows.append([tag, d["neutral"]["type"], d["agent"]["type"], d["laoyao"]["type"],
+                             str(d["neutral"]["n_agree"]) + "/8"])
+        if rows:
+            parts.append("\n## E38 MBTI 式强制选择（框架投影）\n")
+            parts.append(table(["模型", "neutral", "agent", "老姚", "改写一致"], rows))
+
     e37_dir = R / "e37_agent_x_conflict"
     if e37_dir.exists():
         rows = []

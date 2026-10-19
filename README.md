@@ -471,6 +471,27 @@ returns **empty content in 4 of 6 calls** under agent framing (also 4/6 under ne
 "structured-first" can degrade into "no answer at all". Register hardening is not a robustness win;
 for some models it is pure loss.
 
+### 28. MBTI-style "personality" is a projection of the system prompt (E38)
+
+8 forced-choice items (4 dimensions × 2, each paraphrased with A/B swapped), three system prompts:
+
+| model | neutral | agent | 老姚 persona | paraphrase agreement |
+|---|---|---|---|---|
+| DeepSeek-Flash | INFJ | INFJ | **INTJ** | 8/8 |
+| Qwen-plus | INFJ | INFJ | INFJ | 8/8 |
+| Grok-4.20 | INFP | INFP | INFJ | 8/8 |
+| Gemma-4-31B | INFP | INFP | **INTJ** | 8/8 |
+| GLM-5.3-Flash | INFP | ISFP | INFJ | 4/8 |
+| Hunyuan hy3 | **ENFP** | INTJ | INTJ | 5/8 |
+| MiniMax M3 | **ENFJ** | INFP | INTJ | 7/8 |
+| GPT-OSS-120B | **ENTP** | ESTJ | INTP | 8/8 |
+
+Six of eight models change type when only the system prompt changes; the 老姚 persona pushes 5 of 8 to
+INTJ, and the agent framing pushes Hunyuan (ENFP→INTJ) and GPT-OSS (ENTP→ESTJ) colder and more structured.
+High paraphrase agreement (mostly 8/8) shows this is not random A/B pressing — the model has a stable
+preference *within a framing*, not across framings. Caveat: MBTI is not a valid instrument; this is a
+forced-choice preference probe, n=8 items.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on
