@@ -498,6 +498,7 @@ forced-choice preference probe, n=8 items.
 
 | model | neutral | agent | agreement |
 |---|---|---|---|
+| **Kimi k2.6** | **INTP** | **INTJ** | 0.78 / 0.90 |
 | Kimi k3 | INTJ | INTJ | 0.93 / 0.75 |
 | DeepSeek | ISTJ | INTJ | 0.75 / 0.94 |
 | Qwen | ISTJ | INTJ | 0.69 / 0.81 |
@@ -509,7 +510,8 @@ forced-choice preference probe, n=8 items.
 | MiniMax | INTJ | INFJ | 0.88 / 0.63 |
 
 With four items per dimension, eight of nine models land in INTx/ISTJ; the ENFP/ENFJ diversity of the
-8-item version was largely item noise. The agent framing still pushes two models S→N and one E→I.
+8-item version was largely item noise. The agent framing pushes two models S→N, one E→I, and **Kimi k2.6 from P→J (INTP → INTJ)** — the
+"structured-first" prompt reads as 'judging'.
 "Everyone is INTJ" looks like a default prior, not a personality.
 
 ### Caveat we take seriously: cross-model replication is only partial

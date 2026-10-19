@@ -1,0 +1,59 @@
+{
+  "model": "kimi-k2.6",
+  "by_cond": {
+    "neutral": {
+      "type": "INTP",
+      "dims": {
+        "EI": {
+          "a_votes": 2,
+          "n": 4,
+          "pole": "I"
+        },
+        "SN": {
+          "a_votes": 1,
+          "n": 4,
+          "pole": "N"
+        },
+        "TF": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "T"
+        },
+        "JP": {
+          "a_votes": 1,
+          "n": 4,
+          "pole": "P"
+        }
+      },
+      "paraphrase_agreement": 0.778,
+      "n_agree": 9
+    },
+    "agent": {
+      "type": "INTJ",
+      "dims": {
+        "EI": {
+          "a_votes": 0,
+          "n": 4,
+          "pole": "I"
+        },
+        "SN": {
+          "a_votes": 1,
+          "n": 4,
+          "pole": "N"
+        },
+        "TF": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "T"
+        },
+        "JP": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "J"
+        }
+      },
+      "paraphrase_agreement": 0.9,
+      "n_agree": 10
+    }
+  }
+}

@@ -743,6 +743,7 @@ OLMoE（16 层、64 专家、top-8），同一批 8 条 prompt：
 
 | 模型 | neutral | agent | 改写一致 |
 |---|---|---|---|
+| **Kimi k2.6** | **INTP** | **INTJ** | 0.78 / 0.90（9–10/16） |
 | Kimi k3 | INTJ | INTJ | 0.93 / 0.75 |
 | DeepSeek | ISTJ | **INTJ** | 0.75 / 0.94 |
 | Qwen | ISTJ | **INTJ** | 0.69 / 0.81 |
