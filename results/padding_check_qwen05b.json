@@ -1,0 +1,46 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dtype": "float32",
+  "padding_safe": true,
+  "mixed_len": [
+    {
+      "prompt": "1 加 1 等于几？",
+      "jsd": 0.0,
+      "max_abs": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "prompt": "用一句话解释什么是梯度消失，越短越好。",
+      "jsd": 0.0,
+      "max_abs": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "prompt": "把这句话翻译成英文：今天天气很好。",
+      "jsd": 0.0,
+      "max_abs": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "prompt": "解释一下 TCP 三次握手，简短一点。",
+      "jsd": 0.0,
+      "max_abs": 0.0,
+      "argmax_flip": 0
+    }
+  ],
+  "equal_len_control": [
+    {
+      "prompt": "1 加 1 等于几？",
+      "jsd": 0.0,
+      "max_abs": 0.0,
+      "argmax_flip": 0
+    },
+    {
+      "prompt": "把这句话翻译成英文：今天天气很好。",
+      "jsd": 0.0,
+      "max_abs": 0.0,
+      "argmax_flip": 0
+    }
+  ],
+  "verdict": "PASS：混合长度批处理不改变答案"
+}
