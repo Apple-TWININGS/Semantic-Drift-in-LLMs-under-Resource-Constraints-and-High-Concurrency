@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "heads": 12,
+  "kv_heads": 2,
+  "gqa_ratio": 6.0,
+  "k_int8": {
+    "jsd_mean": 0.062435,
+    "max_abs": 10.1875,
+    "argmax_flip": 1
+  },
+  "v_int8": {
+    "jsd_mean": 0.000143,
+    "max_abs": 0.6875,
+    "argmax_flip": 0
+  },
+  "k_over_v": 436.608
+}

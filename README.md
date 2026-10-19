@@ -346,6 +346,21 @@ phenomenon: the flush dose is ~1–4 turns, not a prompt switch. GPU batch/paddi
 0.5B/1.5B/14B is in E25/E25c (0 answer flips everywhere); real int8/int4 kernel results are in E26
 (int8 is **not** universally lossless: bnb int8 keeps only 4/8 answers on 1.5B).
 
+### 22. K vs V sensitivity within one family: the gap collapses with scale (E32)
+
+Fake-int8 on `k_proj` / `v_proj` outputs only (A800):
+
+| model | GQA ratio | K JSD | V JSD | K/V | argmax flips (K/V) |
+|---|---|---|---|---|---|
+| Qwen2.5-0.5B | 7.0 | 0.1315 | 0.00065 | **201×** | 3 / 1 |
+| Qwen2.5-1.5B | 6.0 | 0.0624 | 0.00014 | **437×** | 1 / 0 |
+| Qwen2.5-14B | 5.0 | 0.000265 | 0.000169 | **1.57×** | 0 / 0 |
+
+K is more sensitive than V in all three, consistent with the GQA hypothesis in direction — but the
+gap collapses from 201× to 1.6× while the GQA ratio only moves 7→6→5, and SmolLM2-135M (GQA 3)
+reverses to V>K. So GQA is a candidate moderator, not the mechanism; "protect K first" holds for
+small Qwen models, not universally.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on
