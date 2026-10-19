@@ -31,6 +31,7 @@ from driftlab.injection.interference import InterferenceRecipe, build_interferen
 from driftlab.taskgen import build_tasks
 
 TYPES = ("none", "neutral", "similar", "contradictory")
+_NATIVE_KEY: str | None = None
 DOSE_TASKS = 6
 MULTI_TASKS = 6
 
@@ -96,7 +97,51 @@ def _parse_answer(text: str, candidates: tuple[str, ...]) -> int | None:
     return None
 
 
-def call(client, model: str, msgs, max_tokens: int = 12, logprobs: bool = False) -> dict:
+
+def _call_native_gemini(model: str, msgs, max_tokens: int, api_key: str) -> dict:
+    """直接打 generateContent（OpenAI 兼容层对 preview 模型经常 403/404）。"""
+    import urllib.error
+    import urllib.request
+
+    system_parts = [m["content"] for m in msgs if m["role"] == "system"]
+    contents = []
+    for m in msgs:
+        if m["role"] == "system":
+            continue
+        role = "model" if m["role"] == "assistant" else "user"
+        contents.append({"role": role, "parts": [{"text": m["content"]}]})
+    payload = {"contents": contents, "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0}}
+    if system_parts:
+        payload["systemInstruction"] = {"parts": [{"text": "\n".join(system_parts)}]}
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    req = urllib.request.Request(
+        url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": api_key}
+    )
+    t0 = time.time()
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            d = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode()[:300]}") from None
+    latency = time.time() - t0
+    try:
+        text = d["candidates"][0]["content"]["parts"][0].get("text", "")
+    except (KeyError, IndexError):
+        text = ""
+    usage = d.get("usageMetadata") or {}
+    return {
+        "text": text,
+        "latency": round(latency, 3),
+        "model": model,
+        "prompt_tokens": usage.get("promptTokenCount"),
+        "completion_tokens": usage.get("candidatesTokenCount"),
+    }
+
+
+def call(client, model: str, msgs, max_tokens: int = 12, logprobs: bool = False, native_key: str | None = None) -> dict:
+    native_key = native_key or _NATIVE_KEY
+    if native_key:
+        return _call_native_gemini(model, msgs, max_tokens, native_key)
     t0 = time.time()
     base = dict(model=model, messages=msgs, temperature=0)
     attempts = [
@@ -155,14 +200,31 @@ def main() -> None:
     ap.add_argument("--tag", default=None)
     ap.add_argument("--tasks", type=int, default=12)
     ap.add_argument("--check", action="store_true", help="只验证凭据并列出模型")
+    ap.add_argument("--native", action="store_true", help="Gemini 原生 generateContent（绕过 OpenAI 兼容层）")
     ap.add_argument("--light", action="store_true", help="只跑四类干扰（省请求数，适合低 RPM 账号）")
     ap.add_argument("--sleep", type=float, default=0.0, help="每次调用之间的固定间隔（秒）")
     args = ap.parse_args()
 
     from openai import OpenAI
 
-    client = OpenAI(api_key=_creds(args.provider), base_url=args.base_url)
+    api_key = _creds(args.provider)
+    client = OpenAI(api_key=api_key, base_url=args.base_url)
+    global _NATIVE_KEY
+    if args.native:
+        _NATIVE_KEY = api_key
     if args.check:
+        if args.native:
+            import urllib.request as _ur
+            req = _ur.Request(
+                "https://generativelanguage.googleapis.com/v1beta/models",
+                headers={"x-goog-api-key": api_key},
+            )
+            with _ur.urlopen(req, timeout=60) as r:
+                d = json.loads(r.read().decode())
+            ids = [m["name"].split("/")[-1] for m in d.get("models", [])]
+            print(f"OK native {args.provider}: {len(ids)} models")
+            print("sample:", sorted(ids)[:20])
+            return
         ids = [m.id for m in client.models.list().data]
         print(f"OK {args.provider} @ {args.base_url}: {len(ids)} models")
         print("sample:", sorted(ids)[:20])

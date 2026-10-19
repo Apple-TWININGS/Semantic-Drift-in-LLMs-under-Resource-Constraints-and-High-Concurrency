@@ -82,6 +82,26 @@ MOONSHOT_API_KEY=... python experiments/api_blackbox.py --provider moonshot \
 2. 或换一个**已接受 Generative Language API 条款、且未被标记**的新项目建 key；
 3. 403 *project denied* 通常是账号/项目被标记，需要 Google 支持或换账号。
 
+
+### Gemini 原生通道
+
+OpenAI 兼容层对 preview 模型经常 403/404，harness 已支持直连原生 `generateContent`：
+
+```bash
+python experiments/api_blackbox.py --provider gemini \
+  --base-url https://generativelanguage.googleapis.com/v1beta/ \
+  --native --check                     # 先列模型
+python experiments/api_blackbox.py --provider gemini \
+  --base-url https://generativelanguage.googleapis.com/v1beta/ --native \
+  --model gemini-3.1-flash-lite --tag gemini-3.1-flash-lite --tasks 12
+```
+
+实测（2026-10，三个 AQ. / AIza key）：原生能列出 50 个模型，但
+3.x 全部 `403 Your project has been denied access`、2.5 全部
+`404 no longer available to new users`、pro 系列 `429 配额 0`。
+三条 key 结果一致 → **问题在项目/账号/地区，不在 key 格式**。
+若账号所在地区不在 Gemini API 可用区域，开 billing 也无效。
+
 ## 通用步骤
 
 ```bash
