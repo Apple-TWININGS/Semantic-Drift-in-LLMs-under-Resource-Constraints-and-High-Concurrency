@@ -590,6 +590,18 @@ def main() -> None:
                  for k, v in (d.get("backends") or {}).items() if v.get("top1_same_rate") is not None],
             ))
 
+    e35c = jload("gpu", "e35c_dsv2_nopad.json")
+    if e35c.get("route_overlap_mean") is not None:
+        parts.append("\n## E35c DeepSeek-V2-Lite（无 padding 协议）\n")
+        parts.append(f"> 协议：{e35c.get('protocol')}；gates={e35c.get('n_gates')}")
+        parts.append(table(
+            ["扰动", "top-k 路由一致率", "答案翻转", "JSD"],
+            [["batch 1 vs 8（同文复制）", fmt(e35c["route_overlap_mean"], 3),
+              fmt(e35c["answer_flip_rate"], 2), fmt(e35c.get("jsd_mean", 0), 6)]],
+        ))
+        parts.append("\n> 对照：混合长度 padded batch 的 0.281 / 87.5% 翻转是 padding 实现 bug 的伪影"
+                     "（变长对照：短句 JSD 0.61、长句 1e-4）。")
+
     e34 = jload("gpu", "e34_moe_routing.json")
     if e34.get("route_overlap_mean") is not None:
         parts.append("\n## E34 MoE 路由的 batch invariance（OLMoE-1B-7B）\n")

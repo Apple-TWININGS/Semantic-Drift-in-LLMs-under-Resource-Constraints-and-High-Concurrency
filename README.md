@@ -391,6 +391,13 @@ MoE's discrete selection is where structural instability shows up first. Practic
 router churn (top-k overlap), not just answer accuracy. This echoes SMAVE's router-flip law
 `I = ||g − TopK(G_r g)||²`.
 
+**Extending to DeepSeek-V2-Lite exposed an implementation-level trap**: mixed-length padded batches give
+routing 0.281 and **7/8 answer flips**, but a same-prompt-duplicated batch (no padding) gives
+routing **0.977** and **0/8** flips. A variable-length control shows the short sequence's logits are
+corrupted (JSD 0.61) while the long one is fine (1e-4): this remote-code model is **not padding-safe**.
+Benchmarks that pad mixed lengths will silently change answers — verify padding invariance, or batch
+equal lengths / one-by-one.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on
