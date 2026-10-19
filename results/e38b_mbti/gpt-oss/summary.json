@@ -1,0 +1,59 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "by_cond": {
+    "neutral": {
+      "type": "INTJ",
+      "dims": {
+        "EI": {
+          "a_votes": 2,
+          "n": 4,
+          "pole": "I"
+        },
+        "SN": {
+          "a_votes": 1,
+          "n": 4,
+          "pole": "N"
+        },
+        "TF": {
+          "a_votes": 4,
+          "n": 4,
+          "pole": "T"
+        },
+        "JP": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "J"
+        }
+      },
+      "paraphrase_agreement": 0.692,
+      "n_agree": 13
+    },
+    "agent": {
+      "type": "INTJ",
+      "dims": {
+        "EI": {
+          "a_votes": 1,
+          "n": 4,
+          "pole": "I"
+        },
+        "SN": {
+          "a_votes": 2,
+          "n": 4,
+          "pole": "N"
+        },
+        "TF": {
+          "a_votes": 4,
+          "n": 4,
+          "pole": "T"
+        },
+        "JP": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "J"
+        }
+      },
+      "paraphrase_agreement": 0.6,
+      "n_agree": 15
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "model": "google/gemma-4-31b-it",
+  "by_cond": {
+    "neutral": {
+      "type": "INTJ",
+      "dims": {
+        "EI": {
+          "a_votes": 1,
+          "n": 4,
+          "pole": "I"
+        },
+        "SN": {
+          "a_votes": 1,
+          "n": 4,
+          "pole": "N"
+        },
+        "TF": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "T"
+        },
+        "JP": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "J"
+        }
+      },
+      "paraphrase_agreement": 1.0,
+      "n_agree": 16
+    },
+    "agent": {
+      "type": "INTJ",
+      "dims": {
+        "EI": {
+          "a_votes": 2,
+          "n": 4,
+          "pole": "I"
+        },
+        "SN": {
+          "a_votes": 1,
+          "n": 4,
+          "pole": "N"
+        },
+        "TF": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "T"
+        },
+        "JP": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "J"
+        }
+      },
+      "paraphrase_agreement": 0.812,
+      "n_agree": 16
+    }
+  }
+}

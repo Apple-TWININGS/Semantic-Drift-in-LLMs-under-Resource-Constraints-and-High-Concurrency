@@ -492,6 +492,26 @@ High paraphrase agreement (mostly 8/8) shows this is not random A/B pressing —
 preference *within a framing*, not across framings. Caveat: MBTI is not a valid instrument; this is a
 forced-choice preference probe, n=8 items.
 
+### 28b. With more items, the MBTI diversity collapses to INTx (E38b)
+
+16 items (4 per dimension × 2 paraphrases), neutral vs agent, no persona:
+
+| model | neutral | agent | agreement |
+|---|---|---|---|
+| Kimi k3 | INTJ | INTJ | 0.93 / 0.75 |
+| DeepSeek | ISTJ | INTJ | 0.75 / 0.94 |
+| Qwen | ISTJ | INTJ | 0.69 / 0.81 |
+| GLM | INTJ | INTJ | 0.79 / 0.79 |
+| Gemma | INTJ | INTJ | 1.00 / 0.81 |
+| GPT-OSS | INTJ | INTJ | 0.69 / 0.60 |
+| Grok | INTP | INTP | 0.81 / 0.81 |
+| Hunyuan hy3 | ENTJ | INTJ | 0.92 / 0.88 |
+| MiniMax | INTJ | INFJ | 0.88 / 0.63 |
+
+With four items per dimension, eight of nine models land in INTx/ISTJ; the ENFP/ENFJ diversity of the
+8-item version was largely item noise. The agent framing still pushes two models S→N and one E→I.
+"Everyone is INTJ" looks like a default prior, not a personality.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

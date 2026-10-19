@@ -1,0 +1,59 @@
+{
+  "model": "qwen-plus",
+  "by_cond": {
+    "neutral": {
+      "type": "ISTJ",
+      "dims": {
+        "EI": {
+          "a_votes": 1,
+          "n": 4,
+          "pole": "I"
+        },
+        "SN": {
+          "a_votes": 4,
+          "n": 4,
+          "pole": "S"
+        },
+        "TF": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "T"
+        },
+        "JP": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "J"
+        }
+      },
+      "paraphrase_agreement": 0.688,
+      "n_agree": 16
+    },
+    "agent": {
+      "type": "INTJ",
+      "dims": {
+        "EI": {
+          "a_votes": 1,
+          "n": 4,
+          "pole": "I"
+        },
+        "SN": {
+          "a_votes": 2,
+          "n": 4,
+          "pole": "N"
+        },
+        "TF": {
+          "a_votes": 3,
+          "n": 4,
+          "pole": "T"
+        },
+        "JP": {
+          "a_votes": 4,
+          "n": 4,
+          "pole": "J"
+        }
+      },
+      "paraphrase_agreement": 0.812,
+      "n_agree": 16
+    }
+  }
+}
