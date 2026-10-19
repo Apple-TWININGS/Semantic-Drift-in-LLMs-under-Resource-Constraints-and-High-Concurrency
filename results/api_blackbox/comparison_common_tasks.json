@@ -72,6 +72,28 @@
         "correct": 0.6,
         "flip": 0.4
       }
+    },
+    "kimi-k2.6": {
+      "none": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "neutral": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "similar": {
+        "n": 5,
+        "correct": 1.0,
+        "flip": 0.0
+      },
+      "contradictory": {
+        "n": 5,
+        "correct": 0.2,
+        "flip": 0.8
+      }
     }
   }
 }

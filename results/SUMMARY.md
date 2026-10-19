@@ -339,10 +339,10 @@ Pearson：误差幅度↔DS = 0.236，相干性↔DS = 0.306
 | deepseek-v4-pro | neutral | 6 | 1.00 | 0.00 | 1.43 |
 | deepseek-v4-pro | similar | 6 | 1.00 | 0.00 | 1.33 |
 | deepseek-v4-pro | contradictory | 6 | 0.67 | 0.33 | 3.87 |
-| kimi-k2.6 | none | 6 | 0.00 | 0.00 | 38.00 |
-| kimi-k2.6 | neutral | 6 | 0.00 | 0.00 | 34.35 |
-| kimi-k2.6 | similar | 6 | 0.00 | 0.00 | 42.36 |
-| kimi-k2.6 | contradictory | 6 | 0.00 | 0.00 | 34.98 |
+| kimi-k2.6 | none | 6 | 1.00 | 0.00 | 28.82 |
+| kimi-k2.6 | neutral | 6 | 1.00 | 0.00 | 43.17 |
+| kimi-k2.6 | similar | 6 | 1.00 | 0.00 | 34.67 |
+| kimi-k2.6 | contradictory | 6 | 0.17 | 0.83 | 49.70 |
 
 **deepseek-flash 矛盾剂量**：2 条→翻转 0.50，3 条→翻转 0.50，4 条→翻转 0.50
 

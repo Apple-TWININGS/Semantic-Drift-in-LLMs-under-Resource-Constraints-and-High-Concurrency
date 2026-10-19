@@ -11,7 +11,8 @@
 | DeepSeek | `https://api.deepseek.com` | ✅ 可用 | `deepseek-flash` / `deepseek-reasoner` / `deepseek-v4-pro` 三个变体都跑通 |
 | OpenAI | `https://api.openai.com/v1` | ❌ `insufficient_quota` | 账户无余额，充值即可 |
 | 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4` | ❌ `1113 余额不足` | 需要资源包/充值 |
-| Moonshot Kimi | `https://api.moonshot.cn/v1` | ✅ 可用（3 RPM 限流） | 模型 `kimi-k2.6` / `kimi-k2.7-code`；用 `--light --sleep 21` |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai/` | ❌ `API_KEY_SERVICE_BLOCKED` | key 限制里没包含 Generative Language API；原生端点同样被拦 |
+| Moonshot Kimi | `https://api.moonshot.cn/v1` | ✅ 可用（3 RPM） | `kimi-k2.6`：推理型、单次 35–50s；用 `--max-tokens 512 --light --sleep 21`；矛盾翻转 0.80（对齐任务） |
 | Anthropic Claude | `https://api.anthropic.com/v1` | ⏸ 需要信用卡 | 走 OpenAI 兼容层也能接 |
 | 火山方舟 豆包 | `https://ark.cn-beijing.volces.com/api/v3` | ⏸ 注册受限 | 端点可达（401） |
 

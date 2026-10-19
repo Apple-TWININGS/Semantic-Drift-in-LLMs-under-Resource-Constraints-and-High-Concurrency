@@ -184,11 +184,11 @@ Same prompt-level battery, three served configurations (temperature 0, 3 repeats
 | `deepseek-reasoner` | 6 | 1.00 / 0.00 | 0.50 / **0.50** | 0.33 / 0.50 / 0.67 | 1.00 |
 | `deepseek-v4-pro` | 6 | 1.00 / 0.00 | 0.667 / **0.333** | 0.33 / 0.50 / 0.33 | 1.00 |
 
-The qualitative pattern (dilution harmless, contradiction harmful) replicates on all three.
-**But when restricted to the 5 tasks shared by all runs, the three variants are identical**
-(contradiction: 0.60 correct / 0.40 flip for every one of them) — the apparent 0.25/0.50/0.33
-spread came from *different task subsets*, not from model differences. API cross-model comparisons
-must align tasks first. Multi-turn degradation does **not** replicate (all 1.00 vs 0.83→0.67 locally). API access is answer-level only; `top_logprobs` floors non-chosen tokens at -9999, so no
+The qualitative pattern (dilution harmless, contradiction harmful) replicates everywhere.
+**On the 5 tasks shared by all runs**, the three DeepSeek variants are identical (contradiction:
+0.60 correct / 0.40 flip) — the earlier 0.25/0.50/0.33 spread was task sampling, so API cross-model
+comparisons must align tasks first. With tasks aligned, the cross-vendor difference is real:
+**Kimi k2.6 flips 0.80 of the time under contradiction (0.20 correct)**, 2× the DeepSeek rate. Multi-turn degradation does **not** replicate (all 1.00 vs 0.83→0.67 locally). API access is answer-level only; `top_logprobs` floors non-chosen tokens at -9999, so no
 margin or distribution metrics. OpenAI/Zhipu keys available on this machine are billing-blocked
 (`insufficient_quota` / `1113`); card-free provider recipes are in
 [`docs/09-api-providers.md`](docs/09-api-providers.md).
