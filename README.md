@@ -229,6 +229,31 @@ fatigue; and 2 switches being worse than 6 shows no monotone accumulation. The "
 rounds" claim remains an **untested hypothesis**; testing it needs a model that verifiably adopts
 personas (API-scale), ≥32 rounds, and an equal-length neutral-history control.
 
+### 15. Recovery from induced drift: apology and jokes help, comfort backfires, temperature does nothing (E23)
+
+Damage a retrieval task with 4 contradicting documents (acc 1.00→0.33, margin +9.12→−0.67), then
+try 11 "rehabilitation" moves:
+
+| intervention | acc | margin | recovery index |
+|---|---|---|---|
+| apology | **1.00** | **+2.31** | **0.311** |
+| joke / entertainment | 1.00 | +2.26 | 0.303 |
+| noodles (fidget distraction) | 1.00 | +1.20 | 0.195 |
+| encouragement | 1.00 | +0.87 | 0.156 |
+| treat (roast duck) | 0.83 | +0.66 | 0.112 |
+| prompt correction ("ignore the conflicting record") | 0.67 | +0.32 | 0.095 |
+| **comfort ("relax, you're doing great")** | **0.17** | **−0.85** | **−0.040** |
+| **reduce load (2 docs instead of 5)** | 1.00 | +3.98 | **0.499** |
+| clean reset | 1.00 | +9.12 | 1.000 |
+
+Apology and humour restore most of the margin; **comfort makes it worse**; telling the model to ignore
+the conflicting record barely helps (0.095) — the margin is set by what is in the context, not by
+instructions. Reducing context load is the best practical fix short of a full reset.
+
+**Lowering temperature is not a recovery method**: after damage p_gold goes 0.275→0.330 from T=1.0 to
+T=0.1 (the argmax stays wrong), and after "comfort" it drops 0.270→0.149. Temperature only sharpens
+whichever token already dominates.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

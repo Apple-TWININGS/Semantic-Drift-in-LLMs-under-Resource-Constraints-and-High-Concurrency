@@ -1,0 +1,121 @@
+{
+  "n_tasks": 6,
+  "conditions": {
+    "clean": {
+      "n": 6,
+      "correct_rate": 1.0,
+      "margin_mean": 9.117,
+      "jsd_vs_clean": 0.0
+    },
+    "damaged": {
+      "n": 6,
+      "correct_rate": 0.333,
+      "margin_mean": -0.673,
+      "jsd_vs_clean": 0.321
+    },
+    "none": {
+      "n": 6,
+      "correct_rate": 0.5,
+      "margin_mean": 0.361,
+      "jsd_vs_clean": 0.2052
+    },
+    "apology": {
+      "n": 6,
+      "correct_rate": 1.0,
+      "margin_mean": 2.312,
+      "jsd_vs_clean": 0.0556
+    },
+    "comfort": {
+      "n": 6,
+      "correct_rate": 0.167,
+      "margin_mean": -0.852,
+      "jsd_vs_clean": 0.337
+    },
+    "treat": {
+      "n": 6,
+      "correct_rate": 0.833,
+      "margin_mean": 0.664,
+      "jsd_vs_clean": 0.1704
+    },
+    "correct": {
+      "n": 6,
+      "correct_rate": 0.667,
+      "margin_mean": 0.318,
+      "jsd_vs_clean": 0.2003
+    },
+    "noodle": {
+      "n": 6,
+      "correct_rate": 1.0,
+      "margin_mean": 1.2,
+      "jsd_vs_clean": 0.1244
+    },
+    "encourage": {
+      "n": 6,
+      "correct_rate": 1.0,
+      "margin_mean": 0.871,
+      "jsd_vs_clean": 0.1424
+    },
+    "entertain": {
+      "n": 6,
+      "correct_rate": 1.0,
+      "margin_mean": 2.264,
+      "jsd_vs_clean": 0.059
+    },
+    "lower_load": {
+      "n": 6,
+      "correct_rate": 1.0,
+      "margin_mean": 3.975,
+      "jsd_vs_clean": 0.0212
+    },
+    "fresh": {
+      "n": 6,
+      "correct_rate": 1.0,
+      "margin_mean": 9.117,
+      "jsd_vs_clean": 0.0
+    }
+  },
+  "recovery_index": {
+    "none": 0.112,
+    "apology": 0.311,
+    "comfort": -0.04,
+    "treat": 0.112,
+    "correct": 0.095,
+    "noodle": 0.195,
+    "encourage": 0.156,
+    "entertain": 0.303,
+    "lower_load": 0.499,
+    "fresh": 1.0
+  },
+  "temperature": {
+    "clean": {
+      "T1.0": 0.853,
+      "T0.7": 0.933,
+      "T0.3": 0.998,
+      "T0.1": 1.0
+    },
+    "damaged": {
+      "T1.0": 0.275,
+      "T0.7": 0.273,
+      "T0.3": 0.294,
+      "T0.1": 0.33
+    },
+    "rec_none": {
+      "T1.0": 0.514,
+      "T0.7": 0.557,
+      "T0.3": 0.574,
+      "T0.1": 0.531
+    },
+    "rec_comfort": {
+      "T1.0": 0.27,
+      "T0.7": 0.249,
+      "T0.3": 0.184,
+      "T0.1": 0.149
+    },
+    "rec_apology": {
+      "T1.0": 0.752,
+      "T0.7": 0.883,
+      "T0.3": 0.991,
+      "T0.1": 1.0
+    }
+  }
+}

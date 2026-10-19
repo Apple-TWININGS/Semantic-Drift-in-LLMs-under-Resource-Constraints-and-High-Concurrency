@@ -556,6 +556,28 @@ def main() -> None:
         if verdict:
             parts.append(f"\n> 同量级判定：{'是' if verdict.get('same_order') else '否'}。{verdict.get('note','')}")
 
+    e23 = jload("e23_recovery", "summary.json")
+    if e23.get("conditions"):
+        parts.append("\n## E23 损伤后的康复\n")
+        order = ["clean", "damaged", "none", "apology", "comfort", "treat", "correct",
+                 "noodle", "encourage", "entertain", "lower_load", "fresh"]
+        rows = []
+        for k in order:
+            v = e23["conditions"].get(k)
+            if not v:
+                continue
+            rows.append([k, str(v["n"]), fmt(v["correct_rate"], 2), fmt(v["margin_mean"], 2),
+                         fmt(v["jsd_vs_clean"], 3), fmt(e23.get("recovery_index", {}).get(k, 0), 3)
+                         if k not in ("clean", "damaged") else "—"])
+        parts.append(table(["条件", "n", "正确率", "margin", "JSD", "康复指数"], rows))
+        temp = e23.get("temperature") or {}
+        if temp:
+            parts.append("\n**降温度的影响（p_gold）**\n")
+            parts.append(table(
+                ["条件"] + list(next(iter(temp.values())).keys()),
+                [[k] + [fmt(v2, 3) for v2 in v.values()] for k, v in temp.items()],
+            ))
+
     e22 = jload("e22_persona", "summary.json")
     if e22.get("by_persona"):
         parts.append("\n## E22 人格干预的代价\n")
