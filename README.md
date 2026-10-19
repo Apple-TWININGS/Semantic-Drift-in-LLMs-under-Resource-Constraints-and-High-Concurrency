@@ -209,6 +209,26 @@ AUC=1.0 and 100% sign agreement**; attention share correlates with margin (r=−
 adds nothing once margin is in the model (coefficient ≈ 0). Attention is the upstream mediator;
 the **decision variable is the sign of the margin**.
 
+### 14. Persona switches perturb the distribution, but the persona is not adopted (E22)
+
+Three personas (catgirl / troll / sycophant) plus alternating persona history:
+
+| condition | acc | margin | JSD vs neutral |
+|---|---|---|---|
+| neutral | 0.88 | +4.39 | 0.000 |
+| catgirl | 0.75 | +3.30 | 0.152 |
+| troll | 0.88 | +3.56 | 0.125 |
+| sycophant | 0.75 | +3.58 | 0.095 |
+| 2 switches | **0.62** | **+1.43** | **0.266** |
+| 6 switches | 0.75 | +1.64 | 0.238 |
+
+The distribution moves and the margin erodes — but the **manipulation check fails**: the 8-token
+generations are byte-identical across all four personas (no "喵", no profanity, no "亲"), i.e. the
+0.494B model never adopts the persona. So what is measured is *system-prompt noise*, not persona
+fatigue; and 2 switches being worse than 6 shows no monotone accumulation. The "12.4% after 64
+rounds" claim remains an **untested hypothesis**; testing it needs a model that verifiably adopts
+personas (API-scale), ≥32 rounds, and an equal-length neutral-history control.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

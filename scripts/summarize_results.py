@@ -556,6 +556,18 @@ def main() -> None:
         if verdict:
             parts.append(f"\n> 同量级判定：{'是' if verdict.get('same_order') else '否'}。{verdict.get('note','')}")
 
+    e22 = jload("e22_persona", "summary.json")
+    if e22.get("by_persona"):
+        parts.append("\n## E22 人格干预的代价\n")
+        rows = [[k, str(v["n"]), fmt(v["correct_rate"], 2), fmt(v["margin_mean"], 2),
+                 fmt(v["jsd_vs_neutral_mean"], 4)] for k, v in e22["by_persona"].items()]
+        rows += [[f"switch={k}", str(v["n"]), fmt(v["correct_rate"], 2),
+                  fmt(v["margin_mean"], 2), fmt(v["jsd_vs_neutral_mean"], 4)]
+                 for k, v in e22.get("by_fatigue", {}).items()]
+        parts.append(table(["条件", "n", "正确率", "margin", "JSD vs 中性"], rows))
+        parts.append("\n> **操作性检查失败**：四种人格下 8-token 生成完全相同，模型未采纳人格；"
+                     "测到的是系统提示噪声，不是人格疲惫。")
+
     e21 = jload("e21_logit_competition", "summary.json")
     if e21.get("by_dose"):
         parts.append("\n## E21 logit 竞争：因果链的最后一环\n")
