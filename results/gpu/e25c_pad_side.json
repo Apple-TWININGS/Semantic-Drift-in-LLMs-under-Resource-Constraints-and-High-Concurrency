@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dtype": "bfloat16",
+  "bs1_right_vs_bs8_right": {
+    "n": 8,
+    "max_abs": 0.0,
+    "jsd_mean": 0.0,
+    "argmax_flip": 0
+  },
+  "bs8_left_vs_bs8_right": {
+    "n": 8,
+    "max_abs": 25.1797,
+    "jsd_mean": 0.595046,
+    "argmax_flip": 7
+  },
+  "bs1_left_vs_bs1_right": {
+    "n": 8,
+    "max_abs": 25.1797,
+    "jsd_mean": 0.595046,
+    "argmax_flip": 7
+  }
+}

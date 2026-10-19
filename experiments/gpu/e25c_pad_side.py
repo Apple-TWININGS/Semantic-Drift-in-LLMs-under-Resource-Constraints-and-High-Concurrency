@@ -44,9 +44,11 @@ def collect(tok, model, prompts, side: str, bs: int = 8) -> list[torch.Tensor]:
     enc = {k: v.to("cuda") for k, v in enc.items()}
     with torch.inference_mode():
         lg = model(**enc).logits
-    lens = enc["attention_mask"].sum(dim=1) - 1
+    mask = enc["attention_mask"]
     for b in range(len(prompts)):
-        outs.append(lg[b, int(lens[b])].float().cpu())
+        # 最后一个真实 token：左 padding 时在末尾，右 padding 时在 sum-1
+        idx = int(torch.where(mask[b])[0][-1])
+        outs.append(lg[b, idx].float().cpu())
     return outs
 
 
