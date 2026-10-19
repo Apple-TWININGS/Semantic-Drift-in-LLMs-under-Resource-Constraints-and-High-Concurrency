@@ -58,7 +58,8 @@ def main() -> None:
         enc = {k: v.to("cuda") for k, v in enc.items()}
         out = model(**enc)
         mask = enc["attention_mask"]
-        return [out.logits[b, int(mask[b].sum()) - 1].float().cpu() for b in range(len(ps))]
+        idx = [int(torch.where(mask[b])[0][-1]) for b in range(len(ps))]
+        return [out.logits[b, idx[b]].float().cpu() for b in range(len(ps))]
 
     P = "用一句话解释什么是梯度消失。"
     single = forward([P])[0]

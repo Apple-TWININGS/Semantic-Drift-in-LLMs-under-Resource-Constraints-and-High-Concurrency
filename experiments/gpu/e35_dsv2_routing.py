@@ -86,15 +86,15 @@ def run(tok, model, collectors, prompts, bs: int):
         mask = enc["attention_mask"]
         B, T = enc["input_ids"].shape
         for b in range(len(chunk)):
-            n = int(mask[b].sum())
-            answers[i + b] = out.logits[b, n - 1].float().cpu()
-            # 每层 gate 记录是 [B*T, E] 顺序
+            # tokenizer 可能是 left padding：必须按 mask 取位置，不能用 sum()-1
+            pos = torch.where(mask[b])[0]
+            answers[i + b] = out.logits[b, int(pos[-1])].float().cpu()
             per_layer = []
             for c in collectors:
                 if not c.records:
                     continue
                 rec = torch.cat(c.records) if len(c.records) > 1 else c.records[0]
-                rec = rec.reshape(B, T, -1)[b, :n]
+                rec = rec.reshape(B, T, -1)[b][pos]
                 per_layer.append(rec.cpu())
             routes[i + b] = per_layer
     return answers, routes
