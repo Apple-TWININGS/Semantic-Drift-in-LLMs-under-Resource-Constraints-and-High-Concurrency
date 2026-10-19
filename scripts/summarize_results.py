@@ -613,6 +613,15 @@ def main() -> None:
               fmt((e34.get("int8_vs_bf16") or {}).get("answer_flip_rate", 0), 2), "—"]],
         ))
 
+    e36 = jload("e36_canon", "summary.json")
+    if e36.get("by_cond"):
+        parts.append("\n## E36 Canon 保真度（记得 / 编造 / 不知道）\n")
+        parts.append(table(
+            ["条件", "n", "记得", "编造", "不知道"],
+            [[k, str(v["n"]), str(v["recall"]), str(v["fabricate"]), str(v["abstain"])]
+             for k, v in e36["by_cond"].items()],
+        ))
+
     e33 = jload("e33_pretrain", "summary.json")
     if e33.get("by_cond"):
         parts.append(f"\n## E33 预训练中间态（step={e33.get('step')}）\n")
