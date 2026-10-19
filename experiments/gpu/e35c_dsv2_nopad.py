@@ -115,8 +115,10 @@ def main() -> None:
         a8, r8 = forward(tok, model, collectors, [p] * 8)
         overlaps = []
         for ta, tb in zip(r1, r8):
-            inter = (ta.unsqueeze(0) == tb.unsqueeze(1)).any(-1).float().sum(-1)  # [8]
-            overlaps.append((inter / args.top_k).mean().item())
+            # ta: [1, k]（单条），tb: [8, k]（同文复制）
+            a = ta[0]                                   # [k]
+            match = (tb.unsqueeze(-1) == a.unsqueeze(0)).any(-1)  # [8, k] 每个槽位是否在 a 中
+            overlaps.append(float((match.float().sum(-1) / args.top_k).mean().item()))
         rows.append({
             "prompt": p,
             "route_overlap_mean": round(sum(overlaps) / len(overlaps), 4),
