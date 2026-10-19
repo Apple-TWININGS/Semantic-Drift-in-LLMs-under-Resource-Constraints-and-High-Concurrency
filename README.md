@@ -296,6 +296,22 @@ Real int8 kernels are indistinguishable at the answer level (JSD ≈ batch noise
 changes 25% of answers and raises JSD ~100×. Compared with the fake-quant E17 (which reported a
 0.625 flip rate for int8), this confirms **fake-quant systematically overstates quantization damage**.
 
+### 19. Register drift: agent framing rewrites the chat voice, and "switch back" does not undo it (E27/E28)
+
+Six emotional/ambiguous prompts, scored for style. DeepSeek (`deepseek-flash`, temperature 0):
+
+| condition | chars | structured-symbol ratio | empathy words | warmth particles | tool words |
+|---|---|---|---|---|---|
+| neutral chat | 58.2 | 0.000 | 0.67 | 0.50 | 0.0 |
+| strong-agent system | 124.7 | **0.162** | 0.33 | **0.00** | 0.0 |
+| 4 code/tool turns | 57.0 | 0.044 | 0.17 | 0.00 | 0.5 |
+| **switch back to chat** | 89.8 | **0.103** | 0.17 | **0.00** | **0.83** |
+
+The local 0.5B shows the same direction (structured ratio 0 → 0.286 under an agent system, 0.093
+still left after switching back). So "the voice goes hard" is measurable, and **telling the model to
+switch back does not restore it** — the same failure as E24's in-context isolation. Boundary: this is
+context induction, not a pretraining-code-ratio experiment; the pretraining claim stays a hypothesis.
+
 ### Caveat we take seriously: cross-model replication is only partial
 
 Three models were run end-to-end. The K-vs-V channel effect replicates on

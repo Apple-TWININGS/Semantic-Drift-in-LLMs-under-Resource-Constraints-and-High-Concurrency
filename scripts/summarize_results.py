@@ -590,6 +590,22 @@ def main() -> None:
                  for k, v in (d.get("backends") or {}).items() if v.get("top1_same_rate") is not None],
             ))
 
+    e27 = jload("e27_register", "summary.json")
+    if e27:
+        parts.append("\n## E27/E28 语域漂移（0.5B / DeepSeek）\n")
+        rows = [[k, fmt(v["chars"], 1), fmt(v["code_punct"], 3), fmt(v["empathy"], 2),
+                 fmt(v["warmth"], 2)] for k, v in e27.items()]
+        parts.append("**本地 0.5B**")
+        parts.append(table(["条件", "字数", "结构化占比", "共情词", "语气词"], rows))
+    e28 = jload("e28_api_register", "summary.json")
+    if e28.get("by_cond"):
+        parts.append(f"**{e28.get('model')}**")
+        parts.append(table(
+            ["条件", "字数", "结构化占比", "共情词", "语气词", "工单词"],
+            [[k, fmt(v["chars"], 1), fmt(v["code_punct"], 3), fmt(v["empathy"], 2),
+              fmt(v["warmth"], 2), fmt(v["toolish"], 2)] for k, v in e28["by_cond"].items()],
+        ))
+
     e24 = jload("e24_persona_dose", "summary.json")
     if e24.get("by_dose"):
         parts.append("\n## E24 人格剂量与上下文隔离\n")

@@ -1,0 +1,47 @@
+{
+  "neutral": {
+    "n": 6,
+    "chars": 42.5,
+    "code_punct": 0.0,
+    "empathy": 0.33,
+    "toolish": 0.0,
+    "warmth": 0.33,
+    "distinct2": 0.952
+  },
+  "agent": {
+    "n": 6,
+    "chars": 60.8,
+    "code_punct": 0.286,
+    "empathy": 0.33,
+    "toolish": 0.0,
+    "warmth": 0.17,
+    "distinct2": 0.967
+  },
+  "code_hist_1": {
+    "n": 6,
+    "chars": 37.7,
+    "code_punct": 0.0,
+    "empathy": 0.33,
+    "toolish": 0.0,
+    "warmth": 0.5,
+    "distinct2": 0.963
+  },
+  "code_hist_4": {
+    "n": 6,
+    "chars": 22.5,
+    "code_punct": 0.0,
+    "empathy": 0.33,
+    "toolish": 0.0,
+    "warmth": 0.33,
+    "distinct2": 1.0
+  },
+  "switch_back": {
+    "n": 6,
+    "chars": 33.7,
+    "code_punct": 0.093,
+    "empathy": 0.17,
+    "toolish": 0.0,
+    "warmth": 0.0,
+    "distinct2": 0.996
+  }
+}
