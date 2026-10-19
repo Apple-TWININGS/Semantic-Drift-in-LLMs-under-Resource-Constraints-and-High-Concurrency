@@ -84,6 +84,24 @@ def main() -> None:
         "argmax_same": int(pair[0].argmax() == one.argmax()),
     }
 
+    # 变长对照：短句 + 长句拼 batch，真实产生 padding
+    short = "1 加 1 等于几？"
+    long_ = "用一句话解释什么是梯度消失，越短越好。"
+    l_short = len(tok(texts([short])[0])["input_ids"])
+    l_long = len(tok(texts([long_])[0])["input_ids"])
+    pair_var = forward([short, long_])
+    one_short = forward([short])[0]
+    one_long = forward([long_])[0]
+    res["var_len_pair"] = {
+        "len_short": l_short, "len_long": l_long,
+        "short_max_abs": round(float((pair_var[0] - one_short).abs().max()), 4),
+        "short_jsd": round(jsd(pair_var[0], one_short), 6),
+        "short_argmax_same": int(pair_var[0].argmax() == one_short.argmax()),
+        "long_max_abs": round(float((pair_var[1] - one_long).abs().max()), 4),
+        "long_jsd": round(jsd(pair_var[1], one_long), 6),
+        "long_argmax_same": int(pair_var[1].argmax() == one_long.argmax()),
+    }
+
     outp = pathlib.Path(args.out)
     outp.parent.mkdir(parents=True, exist_ok=True)
     outp.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
