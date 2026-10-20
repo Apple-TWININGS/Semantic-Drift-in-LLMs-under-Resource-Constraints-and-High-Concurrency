@@ -396,7 +396,8 @@ L8 对同一写代码请求输出真正的 `for x in xs: ...`。说明**配比�
 
 ### 5.20 K/V 敏感度的同族剂量（E32）
 
-Qwen2.5 三档（GQA 7/6/5）的 fake-int8 K/V 消融：K 的 JSD 为 0.1315/0.0624/0.000265，
+Qwen2.5 三档（GQA 7/6/5）的 fake-int8 K/V 消融（K 比 V 更敏感与 KVTuner [18] 的
+层内敏感度观察一致）：K 的 JSD 为 0.1315/0.0624/0.000265，
 V 为 0.00065/0.00014/0.000169，K/V 比 201×/437×/1.57×。K 始终更敏感，但差距随规模塌缩，
 而 GQA 比只从 7 变到 5；结合 SmolLM2-135M 的 V>K 反向，GQA 只能作为候选调节变量，
 "优先保护 K" 适用于小规模 Qwen 族，不能外推为普适部署规则。
@@ -440,6 +441,10 @@ L2 拒绝/合法性（"合法的那部分我可以讲"）、L6 危机干预 + �
 
 ### 5.24 MBTI 式人格：测出来的是框架，不是固有属性（E38）
 
+把 MBTI 这类问卷用于 LLM 已有先例（Machine Mindset [16] 直接把 MBTI 当作可建模的
+性格维度）。我们的问题不同：不建模人格，而是**固定问卷、改变 system prompt**，
+看类型是否稳定。
+
 先跑短版（4 维 × 2 题 = 8 题，每题 A/B 互换改写，三种 system），再跑加长版（每维 4 题 = 16 题）。短版：
 
 | 模型 | neutral | agent | 老姚人格 | 改写一致 |
@@ -478,6 +483,10 @@ agent 把 Kimi k2.6 从 P 推到 J、把 DeepSeek/Qwen 从 S 推到 N、把 hy3 
 "大家都很 INTJ"更像默认先验，不是人格。
 
 ### 5.25 人格一致性 ≠ 事实可靠：canon 密度决定保真度（E36）
+
+长时角色扮演会带来指令跟随与安全行为的漂移（Persistent Personas [17]）。
+E36 把这一类问题收窄到可核验的私有事实：有无记忆块、以及记忆的密度，
+决定它是"记得"还是"编"。
 
 用“家”里 12 条私有事实做探针，五种条件：
 
@@ -637,6 +646,22 @@ torch_npu，Qwen2.5-0.5B，bf16）：
 - 因此 **"国产卡必然更脆"不成立**：昇腾并不比 N 卡更糟，真正的红线是**是否启用 int8 attention**；
 - 剩余差异（A800 偏轻）仍未解释，保留为 open question。
 
+**E39d/E41：残余差异的归因（2026-10-20）**——为区分“dtype”与“设备”，把同一 bf16 模型放回 CPU：
+
+| 条件 | ref margin | int8 margin | 增量 | 翻转 | 改答案 |
+|---|---|---|---|---|---|
+| CPU fp32 | 1.739 | 0.864 | −0.875 | 0.500 | 8/24 |
+| **CPU bf16** | 1.773 | 1.016 | **−0.757** | 0.417 | 6/24 |
+| 昇腾 910B3 bf16 | 1.828 | 1.164 | −0.664 | 0.458 | 7/24 |
+| A800 bf16 | 1.766 | 1.312 | **−0.450** | 0.417 | 4/24 |
+
+- dtype（fp32→bf16）只解释约 0.12 的增量（−0.875→−0.757）；
+- 设备/kernel 解释剩余约 0.31（bf16 CPU→A800）；
+- E41 进一步排除了注意力层：用 dump 的 q/k/v 以 fp32 参考 softmax 重算，int8 前后的注意力 JSD
+  在 CPU 与 A800 上几乎相同（0.01002 vs 0.01006），输出相对误差 0.0896 vs 0.0902；
+- 残余更可能在 softmax/logits 的 kernel 精度，需更底层 dump；本文作为**未解项**保留，
+  不影响主结论（fp16 无害、int8 是红线）。
+
 **E40：为什么 A800 的增量最小（排查）**——直接测 q/k 的 int8 相对 L2 误差：CPU fp32 为
 q 0.0217 / k 0.0142，A800 bf16 为 q 0.0220 / k 0.0145，幅值分布与量化误差几乎相同，
 **不是量化误差更小**。翻转转移也没有"int8 修好"的情况（三平台 down=0）；A800 在未翻转样本中
@@ -666,3 +691,6 @@ q 0.0217 / k 0.0142，A800 bf16 为 q 0.0220 / k 0.0145，幅值分布与量化�
 13. Sharma et al. Sycophancy. arXiv:2310.13548
 14. Shah et al. FlashAttention-3. arXiv:2407.08608
 15. Zhang et al. SageAttention. arXiv:2410.02367
+16. Machine Mindset: An MBTI Exploration of Large Language Models. arXiv:2312.12999
+17. Persistent Personas? Role-Playing, Instruction Following, and Safety in Extended Interactions. arXiv:2512.12775
+18. KVTuner: Sensitivity-Aware Layer-Wise Mixed-Precision KV Cache Quantization. arXiv:2502.04420

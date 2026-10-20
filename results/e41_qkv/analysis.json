@@ -1,0 +1,20 @@
+[
+  {
+    "file": "cpu.npz",
+    "dtype": "fp32",
+    "n_layers": 24,
+    "attn_jsd_mean": 0.010023,
+    "attn_jsd_p90": 0.029004,
+    "out_rel_err_mean": 0.089624,
+    "out_rel_err_p90": 0.142497
+  },
+  {
+    "file": "a800.npz",
+    "dtype": "bf16",
+    "n_layers": 24,
+    "attn_jsd_mean": 0.010059,
+    "attn_jsd_p90": 0.032406,
+    "out_rel_err_mean": 0.090207,
+    "out_rel_err_p90": 0.148063
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cpu",
+  "dtype": "bf16",
+  "by_mode": {
+    "ref": {
+      "n": 24,
+      "margin_mean": 1.773,
+      "flip_rate": 0.167,
+      "flip_changed_vs_ref": 0
+    },
+    "qk_int8": {
+      "n": 24,
+      "margin_mean": 1.016,
+      "flip_rate": 0.417,
+      "flip_changed_vs_ref": 6
+    }
+  }
+}
