@@ -1,0 +1,25 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dtype": "fp32",
+  "device": "cpu",
+  "n_forwards": 24,
+  "n_layers_x_prompts": 576,
+  "q": {
+    "rel_err_mean": 0.02172,
+    "rel_err_p90": 0.02558,
+    "amax_mean": 24.0873,
+    "std_mean": 2.47
+  },
+  "k": {
+    "rel_err_mean": 0.01416,
+    "rel_err_p90": 0.01706,
+    "amax_mean": 35.2075,
+    "std_mean": 5.5289
+  },
+  "v": {
+    "rel_err_mean": 0.01583,
+    "rel_err_p90": 0.01995,
+    "amax_mean": 4.9389,
+    "std_mean": 0.7489
+  }
+}

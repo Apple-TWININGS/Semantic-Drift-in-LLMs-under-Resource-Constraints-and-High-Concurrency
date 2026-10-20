@@ -1,0 +1,25 @@
+{
+  "model": "/root/autodl-tmp/hf/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "dtype": "bf16",
+  "device": "cuda",
+  "n_forwards": 24,
+  "n_layers_x_prompts": 576,
+  "q": {
+    "rel_err_mean": 0.02198,
+    "rel_err_p90": 0.02588,
+    "amax_mean": 24.1306,
+    "std_mean": 2.4713
+  },
+  "k": {
+    "rel_err_mean": 0.01452,
+    "rel_err_p90": 0.01746,
+    "amax_mean": 35.1862,
+    "std_mean": 5.5301
+  },
+  "v": {
+    "rel_err_mean": 0.01613,
+    "rel_err_p90": 0.02026,
+    "amax_mean": 4.9182,
+    "std_mean": 0.7488
+  }
+}
