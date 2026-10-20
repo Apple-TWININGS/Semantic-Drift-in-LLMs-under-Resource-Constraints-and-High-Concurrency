@@ -482,6 +482,17 @@ agent 把 Kimi k2.6 从 P 推到 J、把 DeepSeek/Qwen 从 S 推到 N、把 hy3 
 完整 canon → 逐字复述但偶发加戏（“传家”扩写成“奶奶的陪嫁”）。人格不增加编造率，
 可靠性分界是**记忆密度**；评测前须冻结 canon 版本。
 
+### 5.26 主图
+
+四张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
+
+| 图 | 文件 | 内容 |
+|---|---|---|
+| 图 1 | `results/figures/fig_main1_e21_margin.png` | E21：dose → margin 过零；右图冲突占比挤压 margin |
+| 图 2 | `results/figures/fig_main2_e34_routing.png` | E34：MoE 路由 batch/int8 一致率，0/8 翻转；JSD 无单调关系 |
+| 图 3 | `results/figures/fig_main3_e28_register.png` | E28：十模型硬化 vs 切回残留（上粘下恢复） |
+| 图 4 | `results/figures/fig_main4_e29_mixture.png` | E29：L1–L8 配比 → 安全人格热图 |
+
 ## 6 讨论
 
 **为什么"工伤"隐喻有解释力**：它把漂移归因于三个独立物理过程（算不准、看太杂、被逼急），
