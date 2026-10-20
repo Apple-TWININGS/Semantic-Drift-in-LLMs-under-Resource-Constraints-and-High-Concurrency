@@ -911,11 +911,15 @@ N336 三阶段、同 probe、三上下文种子：
 
 DeepSeek-Chat，12 个 prompt（答错 11 个）：
 
-| 方法 | 检出率 |
+| 模型/方法 | 检出率 |
 |---|---|
-| 单条删除（答案级） | 4/11（0.36） |
-| 按值成组删除（答案级） | 0/11（0.00） |
+| DeepSeek-Chat 单条删除（答案级） | 4/11（0.36） |
+| DeepSeek-Chat 按值成组（答案级） | 0/11（0.00） |
+| Kimi k2.6（4 prompt） | 4/4 全对，无失败样本 |
 | 本地 0.5B（margin 级） | 0.95 recall（E43） |
+
+**协议陷阱**：Kimi 是推理模型，`max_tokens=64/512` 时 `content` 为空（`finish_reason=length`），
+必须 2048 才拿到答案；不记录 `max_tokens`/`finish_reason` 会把"预算不足"误读成"答错"。
 
 - 多条矛盾时，删一条不足以让答案翻回；margin 能捕捉连续回升信号；
 - 结论：E43 检测器需要 logits/margin；纯答案 API 需采样替代（p_gold 估计 / 自评分）。

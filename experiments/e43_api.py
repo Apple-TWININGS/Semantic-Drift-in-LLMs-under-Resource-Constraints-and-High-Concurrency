@@ -56,12 +56,15 @@ def main() -> None:
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--out", required=True)
     ap.add_argument("--method", default="both", choices=["record", "value", "both"])
+    ap.add_argument("--limit", type=int, default=0, help="只跑前 N 个 prompt（0=全部）")
     args = ap.parse_args()
 
     from openai import OpenAI
 
     client = OpenAI(api_key=creds(args.provider), base_url=args.base_url)
     prompts = json.loads(pathlib.Path(args.prompts).read_text(encoding="utf-8"))
+    if args.limit:
+        prompts = prompts[: args.limit]
 
     def ask(text: str) -> str:
         if args.sleep:
