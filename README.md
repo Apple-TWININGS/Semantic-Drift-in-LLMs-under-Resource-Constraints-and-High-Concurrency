@@ -635,7 +635,7 @@ src/driftlab/      models · probe · metrics · stats · taskgen · injection/ 
 experiments/       e1–e44 (mechanism, interference, validity, register, precision, eviction, detection, bench)
 experiments/gpu/   e25/e25b/e25c/e26/e32/e34/e35* (A800), e39b_ascend (Ascend 910B3), e39c/e41 (GPU dumps)
 scripts/           calibrate_tasks · summarize_results · api_compare · joint_analysis · gpu_ssh · plot helpers
-docs/              01–11: phenomenon · formulas · literature · protocol · findings · paper · plan · artifacts · api · gpu · rebuttal
+docs/              01–12: phenomenon · formulas · literature · protocol · findings · paper · plan · artifacts · api · gpu · rebuttal · deployment checklist
 literature/        82 verified arXiv entries (+3: MBTI, persona persistence, KVTuner)
 results/           rows.jsonl (source of truth) · summary.json · figures/ · SUMMARY.md
 ```
