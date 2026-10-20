@@ -38,7 +38,8 @@ from driftlab.injection.interference import InterferenceRecipe  # noqa: E402
 from driftlab.taskgen import build_tasks  # noqa: E402
 from runner2 import build_prompt, candidate_ids  # noqa: E402
 
-MODES = ("ref", "k_fp16", "v_fp16", "qk_fp16", "qk_int8", "all_fp16")
+MODES = ("ref", "k_fp16", "v_fp16", "qk_fp16", "qk_int8", "all_fp16",
+         "qk_int8_bf16acc", "qk_fp16_bf16acc")
 DOSES = (1, 2, 3, 4)
 _MODE = "ref"
 
@@ -66,6 +67,15 @@ def _patched(module, query, key, value, attention_mask, scaling=None, dropout=0.
         value = _fp16(value)
     if mode == "qk_int8":
         query, key = _int8(query), _int8(key)
+    if mode in ("qk_int8_bf16acc", "qk_fp16_bf16acc"):
+        if mode == "qk_int8_bf16acc":
+            query, key = _int8(query), _int8(key)
+        else:
+            query, key = _fp16(query), _fp16(key)
+        query, key, value = query.bfloat16(), key.bfloat16(), value.bfloat16()
+        out, w = _orig(module, query, key, value, attention_mask,
+                       scaling=scaling, dropout=dropout, **kwargs)
+        return out.float(), w
     return _orig(module, query, key, value, attention_mask,
                  scaling=scaling, dropout=dropout, **kwargs)
 
@@ -75,14 +85,19 @@ mq.eager_attention_forward = _patched
 
 def main() -> None:
     global _MODE
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--modes", default="")
+    args = ap.parse_args()
+    modes = tuple(m.strip() for m in args.modes.split(",") if m.strip()) or MODES
     bundle = get_bundle()
     tok = bundle.tokenizer
-    out_dir = results_path("e39a_precision")
+    out_dir = results_path("e39a_ablation")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     tasks = [t for t in build_tasks(per_family=6) if t.family == "retrieval"]
     rows: list[dict] = []
-    say(f"retrieval 任务 {len(tasks)} 条 × 剂量 {len(DOSES)} × 模式 {len(MODES)}")
+    say(f"retrieval 任务 {len(tasks)} 条 × 剂量 {len(DOSES)} × 模式 {len(modes)}")
 
     for task in tasks:
         cids = candidate_ids(tok, task)
@@ -95,7 +110,7 @@ def main() -> None:
                                        evidence_rank=0, n_conflict=dose)
             text, spans = build_prompt(tok, task, inter)
             base = None
-            for mode in MODES:
+            for mode in modes:
                 _MODE = mode
                 obs, _ = observe(bundle, text, spans=spans, with_probe=False)
                 lg = float(obs.logits[cids[task.gold]])
@@ -122,7 +137,7 @@ def main() -> None:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     summary: dict = {}
-    for mode in MODES:
+    for mode in modes:
         sel = [r for r in rows if r["mode"] == mode]
         ref = [r for r in rows if r["mode"] == "ref"]
         pairs = list(zip(sel, ref))
@@ -139,7 +154,7 @@ def main() -> None:
         by_dose[str(dose)] = {
             m: round(float(np.mean([r["margin"] for r in rows
                                     if r["mode"] == m and r["dose"] == dose])), 3)
-            for m in MODES
+            for m in modes
         }
 
     out = {"model": "Qwen2.5-0.5B-Instruct", "by_mode": summary, "margin_by_dose": by_dose}

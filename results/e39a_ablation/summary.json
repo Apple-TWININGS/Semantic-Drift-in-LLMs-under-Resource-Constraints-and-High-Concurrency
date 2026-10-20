@@ -1,0 +1,51 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct",
+  "by_mode": {
+    "ref": {
+      "n": 24,
+      "margin_mean": 1.739,
+      "flip_rate": 0.167,
+      "flip_changed_vs_ref": 0,
+      "margin_shift_vs_ref": 0.0,
+      "max_abs_dlogit": 0.0
+    },
+    "qk_int8_bf16acc": {
+      "n": 24,
+      "margin_mean": 0.436,
+      "flip_rate": 0.458,
+      "flip_changed_vs_ref": 7,
+      "margin_shift_vs_ref": -1.303,
+      "max_abs_dlogit": 4.64
+    },
+    "qk_fp16_bf16acc": {
+      "n": 24,
+      "margin_mean": 1.67,
+      "flip_rate": 0.208,
+      "flip_changed_vs_ref": 1,
+      "margin_shift_vs_ref": -0.069,
+      "max_abs_dlogit": 0.322
+    }
+  },
+  "margin_by_dose": {
+    "1": {
+      "ref": 4.596,
+      "qk_int8_bf16acc": 4.32,
+      "qk_fp16_bf16acc": 4.506
+    },
+    "2": {
+      "ref": 1.837,
+      "qk_int8_bf16acc": 0.653,
+      "qk_fp16_bf16acc": 1.784
+    },
+    "3": {
+      "ref": 1.197,
+      "qk_int8_bf16acc": -0.378,
+      "qk_fp16_bf16acc": 1.118
+    },
+    "4": {
+      "ref": -0.673,
+      "qk_int8_bf16acc": -2.85,
+      "qk_fp16_bf16acc": -0.725
+    }
+  }
+}

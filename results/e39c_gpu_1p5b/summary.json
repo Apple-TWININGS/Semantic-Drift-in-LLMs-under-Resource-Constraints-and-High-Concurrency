@@ -1,0 +1,29 @@
+{
+  "model": "/root/autodl-tmp/hf/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "by_mode": {
+    "bf16_ref": {
+      "n": 24,
+      "margin_mean": -6.641,
+      "flip_rate": 0.875,
+      "flip_changed_vs_bf16": 0
+    },
+    "bf16_k_fp16": {
+      "n": 24,
+      "margin_mean": -6.641,
+      "flip_rate": 0.875,
+      "flip_changed_vs_bf16": 0
+    },
+    "bf16_qk_int8": {
+      "n": 24,
+      "margin_mean": -4.833,
+      "flip_rate": 0.75,
+      "flip_changed_vs_bf16": 3
+    },
+    "bf16_v_int8": {
+      "n": 24,
+      "margin_mean": -6.565,
+      "flip_rate": 0.875,
+      "flip_changed_vs_bf16": 0
+    }
+  }
+}
