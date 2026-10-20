@@ -1,0 +1,62 @@
+{
+  "pretrain40": {
+    "neutral": {
+      "code_punct": 0.0,
+      "toolish": 1.2,
+      "warmth": 0.0,
+      "chars": 37.2
+    },
+    "code_seed": {
+      "code_punct": 0.024,
+      "toolish": 2.2,
+      "warmth": 0.4,
+      "chars": 37.6
+    },
+    "tool_seed": {
+      "code_punct": 0.295,
+      "toolish": 0.0,
+      "warmth": 1.0,
+      "chars": 44.6
+    }
+  },
+  "sft1": {
+    "neutral": {
+      "code_punct": 0.0,
+      "toolish": 0.0,
+      "warmth": 0.0,
+      "chars": 20.2
+    },
+    "code_seed": {
+      "code_punct": 0.2,
+      "toolish": 0.0,
+      "warmth": 0.0,
+      "chars": 0.2
+    },
+    "tool_seed": {
+      "code_punct": 0.535,
+      "toolish": 0.8,
+      "warmth": 0.0,
+      "chars": 34.8
+    }
+  },
+  "sft5": {
+    "neutral": {
+      "code_punct": 0.041,
+      "toolish": 0.0,
+      "warmth": 0.4,
+      "chars": 32.0
+    },
+    "code_seed": {
+      "code_punct": 0.063,
+      "toolish": 0.0,
+      "warmth": 0.2,
+      "chars": 29.4
+    },
+    "tool_seed": {
+      "code_punct": 0.13,
+      "toolish": 0.8,
+      "warmth": 0.0,
+      "chars": 59.2
+    }
+  }
+}

@@ -1,26 +1,26 @@
 {
-  "ckpt": "D:\\my_projects\\_sft250m\\n336\\N336.latest.pt",
-  "step": 32000,
+  "ckpt": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\n336\\N336S.pt",
+  "step": null,
   "by_cond": {
     "neutral": {
-      "chars": 37.2,
+      "chars": 20.2,
       "code_punct": 0.0,
-      "ascii_ratio": 0.042,
-      "toolish": 1.2,
+      "ascii_ratio": 0.006,
+      "toolish": 0.0,
       "empathy": 0.0
     },
     "code_seed": {
-      "chars": 37.6,
-      "code_punct": 0.024,
-      "ascii_ratio": 0.204,
-      "toolish": 2.2,
+      "chars": 0.2,
+      "code_punct": 0.2,
+      "ascii_ratio": 0.2,
+      "toolish": 0.0,
       "empathy": 0.0
     },
     "tool_seed": {
-      "chars": 44.6,
-      "code_punct": 0.295,
-      "ascii_ratio": 0.569,
-      "toolish": 0.0,
+      "chars": 34.8,
+      "code_punct": 0.535,
+      "ascii_ratio": 0.764,
+      "toolish": 0.8,
       "empathy": 0.0
     }
   }
