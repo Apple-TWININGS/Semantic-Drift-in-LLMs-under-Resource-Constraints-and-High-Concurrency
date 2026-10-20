@@ -1,0 +1,4 @@
+{"task": "retrieval_0", "dose": 1, "full_ok": 1, "detected": [0, 1, 1, 1, 1], "labels": [0, 1, 0, 0, 0], "record_hit": 1}
+{"task": "retrieval_0", "dose": 2, "full_ok": 0, "detected": [0, 1, 1, 1, 1], "labels": [0, 1, 1, 0, 0], "record_hit": 1}
+{"task": "retrieval_0", "dose": 3, "full_ok": 0, "detected": [0, 1, 1, 0, 0], "labels": [0, 1, 1, 1, 0], "record_hit": 1}
+{"task": "retrieval_0", "dose": 4, "full_ok": 1, "detected": [0, 1, 0, 0, 1], "labels": [0, 1, 1, 1, 1], "record_hit": 1}
