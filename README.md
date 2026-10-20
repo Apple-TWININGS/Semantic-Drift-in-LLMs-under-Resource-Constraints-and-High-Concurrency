@@ -48,6 +48,14 @@ rather than a single headline number.
 | 6 | Cheapest deployment config under accuracy + drift constraints | E12 | `results/e12_pareto/` | ✅ |
 | 6b | Does reference `margin` predict flipping? | E13 | `results/flip_prediction/` | ✅ (it does not) |
 | 7 | Does the mechanism replicate on other models? | crossmodel | `results/crossmodel/` | ⚠️ partial (see caveat) |
+| 8 | Mechanism chain: dose → attention → margin → flip | E21 | `results/e21_logit_competition/` | ✅ (margin sign AUC 1.0) |
+| 9 | GPU validity: batching / padding / dtype / real kernels | E25/E25b/E25c/E26 | `results/gpu/` | ✅ |
+| 10 | Register drift under agent framing; recovery by vendor | E27/E28/E31 | `results/e28_api_register/` | ✅ (10 models) |
+| 11 | MoE routing before answers | E34/E35 | `results/gpu/e3[45]*.json` | ✅ |
+| 12 | **int8 attention vs fp16**: CPU / A800 / Ascend 910B3 | E39a–d | `results/e39*` | ✅ (int8 = red line; fp16 harmless) |
+| 13 | KV eviction by attention mass deletes evidence; soft gating | E42/E42b | `results/e42*` | ✅ |
+| 14 | Conflict detection without oracle; answer-level limits | E43/E43-API | `results/e43*` | ✅ (margin 0.95 / API 0.36) |
+| 15 | 336M SFT trajectory and 300-item bench pass rate | E33-SFT/E44 | `results/e33_pretrain/`, `results/e44_bench/` | ✅ (S1 hard → S5 rebalanced; bench 18.3%) |
 | — | v1 baseline (numerics, context, repetition, conflict, entropy) | E1–E6 | `results/e1..e6` | ✅ |
 
 See [`docs/05-findings.md`](docs/05-findings.md) for the full write-up and
@@ -514,93 +522,85 @@ With four items per dimension, eight of nine models land in INTx/ISTJ; the ENFP/
 "structured-first" prompt reads as 'judging'.
 "Everyone is INTJ" looks like a default prior, not a personality.
 
-### Caveat we take seriously: cross-model replication is only partial
+### 29. The red line is int8 attention, not "domestic hardware" (E39a–E39d)
 
-Three models were run end-to-end. The K-vs-V channel effect replicates on
-DeepSeek-R1-Distill-Qwen-1.5B (K/V = 0.106/0.080) and on the reduced 9-task subset of Qwen2.5-0.5B (0.404/0.307), but not on
-SmolLM2-135M (0.144/0.196). R1-Distill reaches 56% reference accuracy after a prompt fix
-("answer only, do not think"), so its numbers are indicative at best. The channel claim
-holds for **two of three models** — suggestive, not a general law —
-which is exactly the kind of counterexample the v2 program was designed to surface.
+Same 24 prompts (6 tasks × 4 doses), Qwen2.5-0.5B, `q·k` perturbed before softmax:
 
----
+| condition | margin shift vs baseline | flip rate | answers changed |
+|---|---|---|---|
+| CPU fp32 | −0.875 | 0.500 | 8/24 |
+| CPU bf16 | −0.757 | 0.417 | 6/24 |
+| Ascend 910B3 (bf16) | −0.664 | 0.458 | 7/24 |
+| A800 (bf16) | −0.450 | 0.417 | 4/24 |
 
-## Quickstart
+- **fp16 truncation of K is a no-op on all three platforms** (0/24 answers changed, margin identical);
+- **int8 `q·k` hurts everywhere**, Ascend ≈ CPU, A800 mildest;
+- dtype explains only ≈28% of the A800 gap, the rest is device/kernel (E39d + E41: attention JSD identical
+  across platforms, so the residue is in softmax/logits, documented as an open question).
 
-```bash
-pip install -e .            # or: pip install -r requirements.txt
-pytest -q                   # unit tests, no model download
+### 30. KV eviction ranked by attention mass deletes the evidence (E42)
 
-python scripts/calibrate_tasks.py      # task calibration (reference correctness, token sanity)
-python experiments/run_all.py          # v1: 6 experiments + fit + figures
-python experiments/run_all2.py         # v2: mechanism / threshold / interaction / deployment
-python scripts/summarize_results.py    # auto-generate results/SUMMARY.md
-```
+Attention masking as an eviction proxy, 24 prompts:
 
-Models must be available locally (`configs/models.yaml`); the default suite needs
-`Qwen/Qwen2.5-0.5B-Instruct`. Set `DRIFTLAB_QUICK=1` for a smoke run.
+| condition | margin | flip rate |
+|---|---|---|
+| full context | +1.74 | 0.167 |
+| evict contradicted block (low-mass, 50%) | **+4.40** | **0.08** |
+| evict contradicted block (random, 50%) | +6.23 | 0.00 |
+| **evict evidence block (low-mass, 50%)** | **−4.85** | **1.00** |
 
-## Structure
+The model attends *more* to contradicted docs than to the evidence (0.622 vs 0.345), so H2O-style
+"keep high-attention tokens" keeps the poison and drops the answer. Soft gating (E42b) with an
+**oracle** conflict source fixes all 4 flips at −2 logits, without deleting tokens.
 
-```
-src/driftlab/
-  models.py        loading + determinism (CPU / fp32 / eager)
-  probe.py         attention probe: (L×L) matrices reduced to entropy/span-mass/last-row
-  metrics.py       JSD, candidate JSD, margin, gold prob, attention JSD
-  stats.py         logistic regression (IRLS), grouped CV, AUC/Brier, BH-FDR, bootstrap CI
-  taskgen.py       templated task families (zh + en), instance-level hold-out
-  injection/       quant (granularity/layers/heads/coherence) · context · interference · pressure · conflict
-  harness.py       one forward pass → one JSONL row
-  fit.py           OLS ridge + bootstrap (v1 model)
-experiments/
-  e1..e6           v1 block (numerics / context / repetition / conflict / entropy / fit)
-  e7_kv_mechanism  K-vs-V, granularity, layers, error structure
-  e8_threshold     dense dose scan, position control, four logistic models
-  e9_interaction   2-factor grid + model comparison
-  e10_interference neutral / similar / contradictory × evidence rank
-  e11_deployment   batch invariance, KV cache, 16-token generation
-  e12_pareto       cost vs accuracy vs drift frontier
-  e13_flip_prediction  pooled flip model: margin vs trauma intensity, leave-out-task CV
-  crossmodel       Qwen-0.5B / R1-Distill-1.5B / SmolLM2-135M
-docs/              hypothesis list · formulas (two-layer) · literature · protocol · findings · paper · plan
-literature/        79 verified arXiv entries + three survey drafts
-results/           rows.jsonl (source of truth) · summary.json · figures · SUMMARY.md
-```
+### 31. Conflict sources are detectable without an oracle — at margin level (E43)
 
-## Method in one page
+Leave-one-record-out: Δ = margin(without record k) − margin(all).
 
-- **Drift**: `D = JSD(P_ref, P_cond)`; reported both full-vocab and candidate-restricted.
-- **Decision**: `margin = logit(gold) − max_{j≠gold} logit(j)`, flip, accuracy.
-- **Mechanism**: per-layer attention entropy, span mass, `attn_jsd`, KV error norm/coherence.
-- **Interventions**: fake-quant (weights / QK activations / KV cache with granularity+layers+heads),
-  context interference (neutral / similar / contradictory × evidence rank), repetition, conflict.
-- **Statistics**: grouped 5-fold CV, bootstrap CIs at the task level, BH-FDR, effect sizes.
+| metric | result |
+|---|---|
+| Top-1 hit | 21/24 |
+| recall@n | 0.951 |
+| AUC | 0.944 |
+| detector + gating end-to-end | flips 4/24 → 1/24 |
 
-## Literature
+On hosted APIs the signal weakens because only answers are available: DeepSeek-Chat record-level
+0.36 (4/11 wrong samples), value-group 0.00; Kimi k2.6 answered all 4 sampled prompts correctly, so
+there was nothing to detect — and as a reasoning model it returns empty `content` unless
+`max_tokens` covers the thinking (2048 needed). **Record `max_tokens`/`finish_reason`, or you will
+misread a budget failure as a wrong answer.**
 
-[`docs/03-literature.md`](docs/03-literature.md) — 79 de-duplicated entries, each verified against
-`arxiv.org/abs/<id>`; falsified IDs are quarantined in `UNVERIFIED` sections and excluded from the
-index. Closest prior work: IntactKV (`2403.01241`), Massive Activations (`2402.17762`),
-Lost in the Middle (`2307.03172`), The Power of Noise (`2401.14887`),
-repetition-penalty gauge (`2607.09791`).
+### 32. SFT rebalances the register; the 336M bench pass rate is 18.3% (E33-SFT/E44)
 
-## Limitations
+| stage | neutral code / len | tool_seed code | neutral warmth |
+|---|---|---|---|
+| pretrain 40% | 0.000 / 37 | 0.295 | 0.0 |
+| SFT1 | 0.000 / 20 | **0.535** | 0.0 |
+| SFT5 | 0.041 / 32 | **0.130** | **0.4** |
 
-Single language pair, CPU-only (so no tensor-core/FP8 kernel effects), fake-quant instead of real
-low-precision kernels, 3–5 instances per family, 16-token generations.
-Every number holds only for this setting — see [`docs/04-protocol.md`](docs/04-protocol.md) §7/§9.6.
+SFT1 pushes the model into code register; SFT5 pulls it back. On a 60-item sample of the 300-item
+bench, SFT5 passes **11/60 (18.3%)**: `fmt` 0.67, `creative` 0.50, `code` 0.20, `knowledge` 0.12,
+`eq`/`safety`/`halluc` **0.00**. Failures are content-driven (56/62 are missing-keyword), not format.
 
-## License
+## Figures
 
-MIT
-### Caveat we take seriously: cross-model replication is only partial
+Six main figures, regenerated from `results/` by `python experiments/plot_main_figures.py`:
 
-Three models were run end-to-end. The K-vs-V channel effect replicates on
-DeepSeek-R1-Distill-Qwen-1.5B (K/V = 0.106/0.080) and on the reduced 9-task subset of Qwen2.5-0.5B (0.404/0.307), but not on
-SmolLM2-135M (0.144/0.196). R1-Distill reaches 56% reference accuracy after a prompt fix
-("answer only, do not think"), so its numbers are indicative at best. The channel claim
-holds for **two of three models** — suggestive, not a general law —
-which is exactly the kind of counterexample the v2 program was designed to surface.
+| # | file | what it shows |
+|---|---|---|
+| 1 | `results/figures/fig_main1_e21_margin.png` | dose → margin crosses zero; flips below zero |
+| 2 | `results/figures/fig_main2_e34_routing.png` | MoE routing drifts, answers do not |
+| 3 | `results/figures/fig_main3_e28_register.png` | ten models: hardened vs recovered |
+| 4 | `results/figures/fig_main4_e29_mixture.png` | data mix → safety persona |
+| 5 | `results/figures/fig_main5_e39_precision.png` | fp16 vs int8 across CPU/Ascend/A800 |
+| 6 | `results/figures/fig_main6_e42_eviction.png` | evict contradiction vs evict evidence |
+
+## Caveat we take seriously: cross-model replication is only partial
+
+The K-vs-V channel effect replicates on DeepSeek-R1-Distill-Qwen-1.5B and on a 9-task subset of
+Qwen2.5-0.5B, but **reverses** on SmolLM2-135M; R1-Distill only reaches 56% reference accuracy after
+a prompt fix. The channel claim therefore holds for **two of three models** — suggestive, not a
+general law, which is exactly the counterexample the v2 program was built to surface.
 
 ---
 
@@ -610,223 +610,59 @@ which is exactly the kind of counterexample the v2 program was designed to surfa
 pip install -e .            # or: pip install -r requirements.txt
 pytest -q                   # unit tests, no model download
 
-python scripts/calibrate_tasks.py      # task calibration (reference correctness, token sanity)
+python scripts/calibrate_tasks.py      # task calibration
 python experiments/run_all.py          # v1: 6 experiments + fit + figures
 python experiments/run_all2.py         # v2: mechanism / threshold / interaction / deployment
-python scripts/summarize_results.py    # auto-generate results/SUMMARY.md
-```
+python scripts/summarize_results.py    # regenerate results/SUMMARY.md
 
-Models must be available locally (`configs/models.yaml`); the default suite needs
-`Qwen/Qwen2.5-0.5B-Instruct`. Set `DRIFTLAB_QUICK=1` for a smoke run.
+# new lines
+python experiments/e39a_precision_sim.py            # fp16/int8 attention simulation (CPU)
+python experiments/e42_eviction.py                  # KV eviction by attention mass
+python experiments/e42b_gating.py                   # soft gating (oracle conflict source)
+python experiments/e43_conflict_detect.py           # leave-one-record-out detector
+python experiments/e43_make_prompts.py && python experiments/e43_api.py --provider deepseek \
+    --base-url https://api.deepseek.com --model deepseek-chat --out results/e43_detect_api/deepseek.jsonl
+python experiments/e44_bench_probe.py --ckpt <ckpt> --tokenizer <tok.json> --sm-root <repo> \
+    --limit 60 --stride 5 --out results/e44_bench/sft5_60.jsonl
+python experiments/plot_main_figures.py             # six main figures
+```
 
 ## Structure
 
 ```
-src/driftlab/
-  models.py        loading + determinism (CPU / fp32 / eager)
-  probe.py         attention probe: (L×L) matrices reduced to entropy/span-mass/last-row
-  metrics.py       JSD, candidate JSD, margin, gold prob, attention JSD
-  stats.py         logistic regression (IRLS), grouped CV, AUC/Brier, BH-FDR, bootstrap CI
-  taskgen.py       templated task families (zh + en), instance-level hold-out
-  injection/       quant (granularity/layers/heads/coherence) · context · interference · pressure · conflict
-  harness.py       one forward pass → one JSONL row
-  fit.py           OLS ridge + bootstrap (v1 model)
-experiments/
-  e1..e6           v1 block (numerics / context / repetition / conflict / entropy / fit)
-  e7_kv_mechanism  K-vs-V, granularity, layers, error structure
-  e8_threshold     dense dose scan, position control, four logistic models
-  e9_interaction   2-factor grid + model comparison
-  e10_interference neutral / similar / contradictory × evidence rank
-  e11_deployment   batch invariance, KV cache, 16-token generation
-  e12_pareto       cost vs accuracy vs drift frontier
-  e13_flip_prediction  pooled flip model: margin vs trauma intensity, leave-out-task CV
-  crossmodel       Qwen-0.5B / R1-Distill-1.5B / SmolLM2-135M
-docs/              hypothesis list · formulas (two-layer) · literature · protocol · findings · paper · plan
-literature/        79 verified arXiv entries + three survey drafts
-results/           rows.jsonl (source of truth) · summary.json · figures · SUMMARY.md
+src/driftlab/      models · probe · metrics · stats · taskgen · injection/ · harness
+experiments/       e1–e44 (mechanism, interference, validity, register, precision, eviction, detection, bench)
+experiments/gpu/   e25/e25b/e25c/e26/e32/e34/e35* (A800), e39b_ascend (Ascend 910B3), e39c/e41 (GPU dumps)
+scripts/           calibrate_tasks · summarize_results · api_compare · joint_analysis · gpu_ssh · plot helpers
+docs/              01–11: phenomenon · formulas · literature · protocol · findings · paper · plan · artifacts · api · gpu · rebuttal
+literature/        82 verified arXiv entries (+3: MBTI, persona persistence, KVTuner)
+results/           rows.jsonl (source of truth) · summary.json · figures/ · SUMMARY.md
 ```
 
 ## Method in one page
 
-- **Drift**: `D = JSD(P_ref, P_cond)`; reported both full-vocab and candidate-restricted.
+- **Drift**: `D = JSD(P_ref, P_cond)`; full-vocab and candidate-restricted.
 - **Decision**: `margin = logit(gold) − max_{j≠gold} logit(j)`, flip, accuracy.
+- **Flip model**: `P(flip) = σ(b0 + b_L·L + b_m·margin + family)`, with the explicit conflict load
+  `L = w1·kv_err_norm + w2·n_conflict` (weights fitted, not assumed).
 - **Mechanism**: per-layer attention entropy, span mass, `attn_jsd`, KV error norm/coherence.
-- **Interventions**: fake-quant (weights / QK activations / KV cache with granularity+layers+heads),
-  context interference (neutral / similar / contradictory × evidence rank), repetition, conflict.
-- **Statistics**: grouped 5-fold CV, bootstrap CIs at the task level, BH-FDR, effect sizes.
+- **Precision**: fake-quant + real int8/int4 kernels; simulated fp16/bf16/int8 attention truncation.
+- **Statistics**: grouped 5-fold CV, task-level bootstrap CI, BH-FDR, effect sizes.
 
 ## Literature
 
-[`docs/03-literature.md`](docs/03-literature.md) — 79 de-duplicated entries, each verified against
-`arxiv.org/abs/<id>`; falsified IDs are quarantined in `UNVERIFIED` sections and excluded from the
-index. Closest prior work: IntactKV (`2403.01241`), Massive Activations (`2402.17762`),
-Lost in the Middle (`2307.03172`), The Power of Noise (`2401.14887`),
-repetition-penalty gauge (`2607.09791`).
+[`docs/03-literature.md`](docs/03-literature.md) — 82 de-duplicated entries, each verified against
+`arxiv.org/abs/<id>`. Closest prior work: IntactKV (`2403.01241`), Massive Activations (`2402.17762`),
+Lost in the Middle (`2307.03172`), The Power of Noise (`2401.14887`), repetition-penalty gauge
+(`2607.09791`), KVTuner (`2502.04420`), Machine Mindset (`2312.12999`), Persistent Personas (`2512.12775`).
 
 ## Limitations
 
-Single language pair, CPU-only (so no tensor-core/FP8 kernel effects), fake-quant instead of real
-low-precision kernels, 3–5 instances per family, 16-token generations.
-Every number holds only for this setting — see [`docs/04-protocol.md`](docs/04-protocol.md) §7/§9.6.
+- Precision experiments are 0.5B-only on Ascend (1.5B became saturated and was not usable for the
+  int8 comparison); A800's smaller int8 effect is only partly explained (dtype ≈28%, kernel residue
+  open);
+- the conflict detector needs margin/logits; answer-level APIs degrade (DeepSeek 0.36);
+- register metrics are 30-token, bag-of-words proxies; per-family instance counts are still 3–12;
+- KV eviction is simulated by attention masking, not a real H2O implementation.
 
 ## License
-
-MIT
-### Caveat we take seriously: cross-model replication is only partial
-
-Three models were run end-to-end. The K-vs-V channel effect replicates on
-DeepSeek-R1-Distill-Qwen-1.5B (K/V = 0.106/0.080) and on the reduced 9-task subset of Qwen2.5-0.5B (0.404/0.307), but not on
-SmolLM2-135M (0.144/0.196). R1-Distill reaches 56% reference accuracy after a prompt fix
-("answer only, do not think"), so its numbers are indicative at best. The channel claim
-holds for **two of three models** — suggestive, not a general law —
-which is exactly the kind of counterexample the v2 program was designed to surface.
-
----
-
-## Quickstart
-
-```bash
-pip install -e .            # or: pip install -r requirements.txt
-pytest -q                   # unit tests, no model download
-
-python scripts/calibrate_tasks.py      # task calibration (reference correctness, token sanity)
-python experiments/run_all.py          # v1: 6 experiments + fit + figures
-python experiments/run_all2.py         # v2: mechanism / threshold / interaction / deployment
-python scripts/summarize_results.py    # auto-generate results/SUMMARY.md
-```
-
-Models must be available locally (`configs/models.yaml`); the default suite needs
-`Qwen/Qwen2.5-0.5B-Instruct`. Set `DRIFTLAB_QUICK=1` for a smoke run.
-
-## Structure
-
-```
-src/driftlab/
-  models.py        loading + determinism (CPU / fp32 / eager)
-  probe.py         attention probe: (L×L) matrices reduced to entropy/span-mass/last-row
-  metrics.py       JSD, candidate JSD, margin, gold prob, attention JSD
-  stats.py         logistic regression (IRLS), grouped CV, AUC/Brier, BH-FDR, bootstrap CI
-  taskgen.py       templated task families (zh + en), instance-level hold-out
-  injection/       quant (granularity/layers/heads/coherence) · context · interference · pressure · conflict
-  harness.py       one forward pass → one JSONL row
-  fit.py           OLS ridge + bootstrap (v1 model)
-experiments/
-  e1..e6           v1 block (numerics / context / repetition / conflict / entropy / fit)
-  e7_kv_mechanism  K-vs-V, granularity, layers, error structure
-  e8_threshold     dense dose scan, position control, four logistic models
-  e9_interaction   2-factor grid + model comparison
-  e10_interference neutral / similar / contradictory × evidence rank
-  e11_deployment   batch invariance, KV cache, 16-token generation
-  e12_pareto       cost vs accuracy vs drift frontier
-  e13_flip_prediction  pooled flip model: margin vs trauma intensity, leave-out-task CV
-  crossmodel       Qwen-0.5B / R1-Distill-1.5B / SmolLM2-135M
-docs/              hypothesis list · formulas (two-layer) · literature · protocol · findings · paper · plan
-literature/        79 verified arXiv entries + three survey drafts
-results/           rows.jsonl (source of truth) · summary.json · figures · SUMMARY.md
-```
-
-## Method in one page
-
-- **Drift**: `D = JSD(P_ref, P_cond)`; reported both full-vocab and candidate-restricted.
-- **Decision**: `margin = logit(gold) − max_{j≠gold} logit(j)`, flip, accuracy.
-- **Mechanism**: per-layer attention entropy, span mass, `attn_jsd`, KV error norm/coherence.
-- **Interventions**: fake-quant (weights / QK activations / KV cache with granularity+layers+heads),
-  context interference (neutral / similar / contradictory × evidence rank), repetition, conflict.
-- **Statistics**: grouped 5-fold CV, bootstrap CIs at the task level, BH-FDR, effect sizes.
-
-## Literature
-
-[`docs/03-literature.md`](docs/03-literature.md) — 79 de-duplicated entries, each verified against
-`arxiv.org/abs/<id>`; falsified IDs are quarantined in `UNVERIFIED` sections and excluded from the
-index. Closest prior work: IntactKV (`2403.01241`), Massive Activations (`2402.17762`),
-Lost in the Middle (`2307.03172`), The Power of Noise (`2401.14887`),
-repetition-penalty gauge (`2607.09791`).
-
-## Limitations
-
-Single language pair, CPU-only (so no tensor-core/FP8 kernel effects), fake-quant instead of real
-low-precision kernels, 3–5 instances per family, 16-token generations.
-Every number holds only for this setting — see [`docs/04-protocol.md`](docs/04-protocol.md) §7/§9.6.
-
-## License
-
-MIT
-### Caveat we take seriously: cross-model replication is only partial
-
-Three models were run end-to-end. The K-vs-V channel effect replicates on
-DeepSeek-R1-Distill-Qwen-1.5B (K/V = 0.106/0.080) and on the reduced 9-task subset of Qwen2.5-0.5B (0.404/0.307), but not on
-SmolLM2-135M (0.144/0.196). R1-Distill reaches 56% reference accuracy after a prompt fix
-("answer only, do not think"), so its numbers are indicative at best. The channel claim
-holds for **two of three models** — suggestive, not a general law —
-which is exactly the kind of counterexample the v2 program was designed to surface.
-
----
-
-## Quickstart
-
-```bash
-pip install -e .            # or: pip install -r requirements.txt
-pytest -q                   # unit tests, no model download
-
-python scripts/calibrate_tasks.py      # task calibration (reference correctness, token sanity)
-python experiments/run_all.py          # v1: 6 experiments + fit + figures
-python experiments/run_all2.py         # v2: mechanism / threshold / interaction / deployment
-python scripts/summarize_results.py    # auto-generate results/SUMMARY.md
-```
-
-Models must be available locally (`configs/models.yaml`); the default suite needs
-`Qwen/Qwen2.5-0.5B-Instruct`. Set `DRIFTLAB_QUICK=1` for a smoke run.
-
-## Structure
-
-```
-src/driftlab/
-  models.py        loading + determinism (CPU / fp32 / eager)
-  probe.py         attention probe: (L×L) matrices reduced to entropy/span-mass/last-row
-  metrics.py       JSD, candidate JSD, margin, gold prob, attention JSD
-  stats.py         logistic regression (IRLS), grouped CV, AUC/Brier, BH-FDR, bootstrap CI
-  taskgen.py       templated task families (zh + en), instance-level hold-out
-  injection/       quant (granularity/layers/heads/coherence) · context · interference · pressure · conflict
-  harness.py       one forward pass → one JSONL row
-  fit.py           OLS ridge + bootstrap (v1 model)
-experiments/
-  e1..e6           v1 block (numerics / context / repetition / conflict / entropy / fit)
-  e7_kv_mechanism  K-vs-V, granularity, layers, error structure
-  e8_threshold     dense dose scan, position control, four logistic models
-  e9_interaction   2-factor grid + model comparison
-  e10_interference neutral / similar / contradictory × evidence rank
-  e11_deployment   batch invariance, KV cache, 16-token generation
-  e12_pareto       cost vs accuracy vs drift frontier
-  e13_flip_prediction  pooled flip model: margin vs trauma intensity, leave-out-task CV
-  crossmodel       Qwen-0.5B / R1-Distill-1.5B / SmolLM2-135M
-docs/              hypothesis list · formulas (two-layer) · literature · protocol · findings · paper · plan
-literature/        79 verified arXiv entries + three survey drafts
-results/           rows.jsonl (source of truth) · summary.json · figures · SUMMARY.md
-```
-
-## Method in one page
-
-- **Drift**: `D = JSD(P_ref, P_cond)`; reported both full-vocab and candidate-restricted.
-- **Decision**: `margin = logit(gold) − max_{j≠gold} logit(j)`, flip, accuracy.
-- **Mechanism**: per-layer attention entropy, span mass, `attn_jsd`, KV error norm/coherence.
-- **Interventions**: fake-quant (weights / QK activations / KV cache with granularity+layers+heads),
-  context interference (neutral / similar / contradictory × evidence rank), repetition, conflict.
-- **Statistics**: grouped 5-fold CV, bootstrap CIs at the task level, BH-FDR, effect sizes.
-
-## Literature
-
-[`docs/03-literature.md`](docs/03-literature.md) — 79 de-duplicated entries, each verified against
-`arxiv.org/abs/<id>`; falsified IDs are quarantined in `UNVERIFIED` sections and excluded from the
-index. Closest prior work: IntactKV (`2403.01241`), Massive Activations (`2402.17762`),
-Lost in the Middle (`2307.03172`), The Power of Noise (`2401.14887`),
-repetition-penalty gauge (`2607.09791`).
-
-## Limitations
-
-Single language pair, CPU-only (so no tensor-core/FP8 kernel effects), fake-quant instead of real
-low-precision kernels, 3–5 instances per family, 16-token generations.
-Every number holds only for this setting — see [`docs/04-protocol.md`](docs/04-protocol.md) §7/§9.6.
-
-## License
-
-MIT

@@ -57,12 +57,14 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--method", default="both", choices=["record", "value", "both"])
     ap.add_argument("--limit", type=int, default=0, help="只跑前 N 个 prompt（0=全部）")
+    ap.add_argument("--skip", type=int, default=0, help="跳过前 N 个 prompt")
     args = ap.parse_args()
 
     from openai import OpenAI
 
     client = OpenAI(api_key=creds(args.provider), base_url=args.base_url)
     prompts = json.loads(pathlib.Path(args.prompts).read_text(encoding="utf-8"))
+    prompts = prompts[args.skip:]
     if args.limit:
         prompts = prompts[: args.limit]
 
