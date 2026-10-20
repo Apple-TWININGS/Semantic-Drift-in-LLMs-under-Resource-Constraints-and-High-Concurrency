@@ -1,7 +1,7 @@
-# 大语言模型语义漂移的非线性机制：误差通道、上下文干扰与任务决策阈值
+# 注意力的错觉：Margin 过零、上下文冲突与低精度 K 通道如何驱动语义漂移
 
-**English title**: A Non-linear Account of Semantic Drift in LLMs:
-Error Channels, Context Interference, and Task-level Decision Thresholds
+**English title**: The Illusion of Attention: Margin Crossing, Context Conflict, and
+Low-Precision K Channels Drive Semantic Drift in LLMs
 
 > 论文草稿 v2。所有数字来自 `results/SUMMARY.md`；v1 草稿（单层公式）保留在 git 历史中。
 > 投稿前必须补：每族 ≥20 实例；E37–E40 的样本量与语域度量边界见 §7。
@@ -22,7 +22,7 @@ Error Channels, Context Interference, and Task-level Decision Thresholds
 3. **矛盾证据才是主因**：翻转 14% vs 中性 1%；但模型对证据的注意力**更高**却仍翻——
    失败在冲突消解而非检索；真正决定翻转的是 **gold 与矛盾值的 logit margin**（24/24 符号一致、
    AUC=1.0），注意力占比与 margin 相关 r=−0.84，但联合模型里系数≈0：**注意力是上游中介**；
-4. **康复只有一种确定性手段**：道歉 0.31、笑话 0.30、降负载 0.50、安慰 **−0.04**、
+4. **康复只有一种确定性手段**：道歉 0.305、笑话 0.300、降负载 0.475、安慰 **−0.018**、
    干净重置 1.00；降温无效（损伤后 p_gold 0.275→0.330，argmax 仍错）；
 5. **GPU 与真实 kernel 的效度边界**：batch 2/4/8、fp16↔bf16、eager↔sdpa、padding 左↔右
    在 0.5B/1.5B/14B 上改变 logits（max|Δ|≤2.75）但**答案 0 翻转**；低 margin 任务同样 0/12。
@@ -328,8 +328,8 @@ margin 随剂量单调下降并在第 4 档穿过 0，翻转恰好出现；margi
 ### 5.15 损伤后的康复（E23）
 
 4 条矛盾记录把 retrieval 任务的 acc 从 1.00 打到 0.33、margin 从 +9.12 打到 −0.67。康复干预的
-康复指数（0=不恢复，1=完全恢复）：道歉 **0.311**、讲笑话 **0.303**、捏方便面 0.195、鼓励 0.156、
-请客 0.112、提示词更正 0.095、**安慰 −0.040**、降负载 **0.499**、干净重置 1.000。
+康复指数（0=不恢复，1=完全恢复，按 margin 归一化）：道歉 **0.305**、讲笑话 **0.300**、捏方便面 0.191、鼓励 0.158、
+请客 0.137、提示词更正 0.101、**安慰 −0.018**、降负载 **0.475**、干净重置 1.000。
 
 - 社交类里**道歉最有效**；**负面情感干预无恢复效力**（正确率 0.17、margin −0.85），因其增加的是上下文噪声而非支持；
 - **提示词更正几乎无效**：告诉模型"矛盾记录作废"不会真的删掉矛盾，决定胜负的是 margin；
@@ -628,7 +628,7 @@ Kimi 在这 4 个 prompt 上全部答对（`full_ok=1`），没有失败样本�
 - 与 SFT 表的 safety 0/24 一致：**安全与共情维度在 336M 上是零通过**，代码与格式尚可。
   这说明评测台的题对 336M **偏难**，但难度是"知识/多约束"型，不是"模板不会用"型。
 
-六张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
+七张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
 
 | 图 | 文件 | 内容 |
 |---|---|---|
@@ -638,6 +638,7 @@ Kimi 在这 4 个 prompt 上全部答对（`full_ok=1`），没有失败样本�
 | 图 4 | `results/figures/fig_main4_e29_mixture.png` | E29：L1–L8 配比 → 安全人格热图 |
 | 图 5 | `results/figures/fig_main5_e39_precision.png` | E39：fp16/int8 × CPU(fp32/bf16)/昇腾/A800 的 margin 与翻转（红线是 int8） |
 | 图 6 | `results/figures/fig_main6_e42_eviction.png` | E42：淘汰矛盾块 vs 证据块——按注意力质量淘汰会删错 |
+| 图 7 | `results/figures/fig_main7_e23_recovery.png` | E23：九种康复干预的恢复指数（道歉最好、安慰为负、重置=1） |
 
 ## 6 讨论
 

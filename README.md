@@ -1,4 +1,4 @@
-# driftlab — semantic drift in LLMs: measurement, mechanism, prediction
+# driftlab — The Illusion of Attention: semantic drift in LLMs
 
 > 中文别名：**大模型工伤 · driftlab**（仓库目录名）。中文文档在 `docs/`，代码注释中英混排。
 
@@ -584,7 +584,7 @@ bench, SFT5 passes **11/60 (18.3%)**: `fmt` 0.67, `creative` 0.50, `code` 0.20, 
 
 ## Figures
 
-Six main figures, regenerated from `results/` by `python experiments/plot_main_figures.py`:
+Seven main figures, regenerated from `results/` by `python experiments/plot_main_figures.py`:
 
 | # | file | what it shows |
 |---|---|---|
@@ -594,6 +594,7 @@ Six main figures, regenerated from `results/` by `python experiments/plot_main_f
 | 4 | `results/figures/fig_main4_e29_mixture.png` | data mix → safety persona |
 | 5 | `results/figures/fig_main5_e39_precision.png` | fp16 vs int8 across CPU/Ascend/A800 |
 | 6 | `results/figures/fig_main6_e42_eviction.png` | evict contradiction vs evict evidence |
+| 7 | `results/figures/fig_main7_e23_recovery.png` | nine recovery interventions (apology best, comfort negative, reset = 1) |
 
 ## Caveat we take seriously: cross-model replication is only partial
 

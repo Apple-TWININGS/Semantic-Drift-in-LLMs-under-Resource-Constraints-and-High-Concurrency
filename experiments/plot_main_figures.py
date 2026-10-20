@@ -276,6 +276,28 @@ def fig6_eviction() -> None:
     fig.savefig(OUT / "fig_main6_e42_eviction.png", bbox_inches="tight")
     plt.close(fig)
 
+def fig7_recovery() -> None:
+    import json as _json
+    d = _json.loads((R / "e23_recovery" / "summary.json").read_text(encoding="utf-8"))["conditions"]
+    clean, dmg = d["clean"]["margin_mean"], d["damaged"]["margin_mean"]
+    order = ["apology", "entertain", "lower_load", "noodle", "encourage", "treat", "correct", "comfort", "fresh"]
+    labels = ["道歉", "讲笑话", "降负载", "捏方便面", "鼓励", "请客", "提示词更正", "安慰", "干净重置"]
+    idx = [(d[c]["margin_mean"] - dmg) / (clean - dmg) for c in order]
+    color = [ACCENT if v < 0 else BLUE for v in idx]
+    fig, ax = plt.subplots(figsize=(8.2, 3.8))
+    x = np.arange(len(order))
+    ax.bar(x, idx, color=color)
+    ax.axhline(0, color=INK, lw=1)
+    ax.axhline(1, color=MUTED, lw=1, ls="--")
+    for i, v in enumerate(idx):
+        ax.text(i, v + (0.02 if v >= 0 else -0.05), f"{v:+.2f}", ha="center", fontsize=8)
+    ax.set_xticks(x); ax.set_xticklabels(labels, fontsize=8.5)
+    ax.set_ylabel("康复指数（0=不恢复，1=完全恢复）")
+    ax.set_title("E23  康复干预：道歉最有效，安慰为负，干净重置=1", fontsize=10.5)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_main7_e23_recovery.png", bbox_inches="tight")
+    plt.close(fig)
+
 if __name__ == "__main__":
     fig1_margin()
     fig2_routing()
@@ -283,5 +305,6 @@ if __name__ == "__main__":
     fig4_mixture()
     fig5_precision()
     fig6_eviction()
+    fig7_recovery()
     for f in sorted(OUT.glob("fig_main*.png")):
         print(f.name, f.stat().st_size // 1024, "KB")
