@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "npu:0",
+  "chip": "Ascend 910B3",
+  "patch": "5.x",
+  "source": "Notebook 终端输出转录（2026-10-20）；rows.jsonl 待上传",
+  "by_mode": {
+    "bf16_ref": {"n": 24, "margin_mean": 1.828, "flip_rate": 0.167, "flip_changed_vs_bf16": 0},
+    "bf16_k_fp16": {"n": 24, "margin_mean": 1.828, "flip_rate": 0.167, "flip_changed_vs_bf16": 0},
+    "bf16_qk_int8": {"n": 24, "margin_mean": 1.164, "flip_rate": 0.458, "flip_changed_vs_bf16": 7},
+    "bf16_v_int8": {"n": 24, "margin_mean": 1.812, "flip_rate": 0.167, "flip_changed_vs_bf16": 2}
+  }
+}
