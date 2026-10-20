@@ -1,0 +1,30 @@
+{
+  "ckpt": "N336S5.pt",
+  "step": null,
+  "by_cond": {
+    "neutral": {
+      "chars": 32.0,
+      "code_punct": 0.041,
+      "ascii_ratio": 0.209,
+      "toolish": 0.0,
+      "empathy": 0.0,
+      "warmth": 0.4
+    },
+    "code_seed": {
+      "chars": 29.4,
+      "code_punct": 0.063,
+      "ascii_ratio": 0.426,
+      "toolish": 0.0,
+      "empathy": 0.0,
+      "warmth": 0.2
+    },
+    "tool_seed": {
+      "chars": 59.2,
+      "code_punct": 0.13,
+      "ascii_ratio": 0.733,
+      "toolish": 0.8,
+      "empathy": 0.0,
+      "warmth": 0.0
+    }
+  }
+}

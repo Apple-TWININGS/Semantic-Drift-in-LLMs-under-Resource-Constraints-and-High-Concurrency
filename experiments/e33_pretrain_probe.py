@@ -70,6 +70,8 @@ def main() -> None:
     ap.add_argument("--max-seq", type=int, default=2048)
     ap.add_argument("--n-tokens", type=int, default=30)
     ap.add_argument("--out", default="results/e33_pretrain/n336_step32000.jsonl")
+    ap.add_argument("--summary-out", default=None,
+                    help="summary 路径；默认写到 <out>.summary.json，避免覆盖同目录的 summary.json")
     args = ap.parse_args()
 
     sys.path.insert(0, str(pathlib.Path(args.sm_root).resolve()))
@@ -133,13 +135,18 @@ def main() -> None:
                 "ascii_ratio": round(sum(x["ascii_ratio"] for x in rs) / len(rs), 3),
                 "toolish": round(sum(x["toolish"] for x in rs) / len(rs), 2),
                 "empathy": round(sum(x["empathy"] for x in rs) / len(rs), 2),
+                "warmth": round(sum(x["warmth"] for x in rs) / len(rs), 2),
             }
             for c, rs in by.items()
         },
     }
-    (out_path.parent / "summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
+    summary_path = (
+        pathlib.Path(args.summary_out)
+        if args.summary_out
+        else out_path.with_name(out_path.stem + ".summary.json")
     )
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("summary ->", summary_path)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 
