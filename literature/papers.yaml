@@ -3,7 +3,7 @@ source_drafts:
 - literature\drafts\topic_a_numerics_attention.md
 - literature\drafts\topic_b_context_rag.md
 - literature\drafts\topic_c_degeneration_alignment.md
-n_unique_papers: 79
+n_unique_papers: 82
 n_by_topic:
   A_numerics_attention: 28
   C_degeneration_alignment: 25
@@ -635,3 +635,18 @@ papers:
   note: '- **ID**：arXiv:2607.09791 / DOI 10.48550/arXiv.2607.09791'
   topics:
   - C_degeneration_alignment
+- arxiv: '2312.12999'
+  title: 'Machine Mindset: An MBTI Exploration of Large Language Models'
+  topic: C_degeneration_alignment
+  year: 2023
+  note: MBTI 用于 LLM 建模/微调（论文 [16]）
+- arxiv: '2512.12775'
+  title: 'Persistent Personas? Role-Playing, Instruction Following, and Safety in Extended Interactions'
+  topic: B_context_rag
+  year: 2025
+  note: 长时角色扮演下的指令跟随与安全漂移（论文 [17]）
+- arxiv: '2502.04420'
+  title: 'KVTuner: Sensitivity-Aware Layer-Wise Mixed-Precision KV Cache Quantization'
+  topic: A_numerics_attention
+  year: 2025
+  note: KV cache 分层敏感度，支持 K 比 V 更敏感（论文 [18]）
