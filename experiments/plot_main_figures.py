@@ -191,10 +191,56 @@ def fig4_mixture() -> None:
     plt.close(fig)
 
 
+def fig5_precision() -> None:
+    import json as _json
+    runs = [
+        ("CPU fp32", R / "e39a_precision" / "summary.json", "ref", "qk_int8"),
+        ("Ascend 910B3", R / "e39b_ascend" / "summary.json", "bf16_ref", "bf16_qk_int8"),
+        ("A800 bf16", R / "e39c_gpu" / "summary.json", "bf16_ref", "bf16_qk_int8"),
+    ]
+    names, ref_m, int8_m, ref_f, int8_f = [], [], [], [], []
+    for name, path, kref, kint in runs:
+        d = _json.loads(path.read_text(encoding="utf-8"))["by_mode"]
+        names.append(name)
+        ref_m.append(d[kref]["margin_mean"])
+        int8_m.append(d[kint]["margin_mean"])
+        ref_f.append(d[kref]["flip_rate"])
+        int8_f.append(d[kint]["flip_rate"])
+
+    x = np.arange(len(names))
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.6))
+    ax = axes[0]
+    w = 0.36
+    ax.bar(x - w/2, ref_m, w, color=BLUE, label="bf16/fp32 基线")
+    ax.bar(x + w/2, int8_m, w, color=ACCENT, label="int8 q·k")
+    for i, (a, b) in enumerate(zip(ref_m, int8_m)):
+        ax.text(i - w/2, a + 0.05, f"{a:.2f}", ha="center", fontsize=8, color=INK)
+        ax.text(i + w/2, b + 0.05, f"{b:.2f}", ha="center", fontsize=8, color=ACCENT)
+    ax.set_xticks(x); ax.set_xticklabels(names)
+    ax.set_ylabel("margin 均值")
+    ax.set_title("E39  int8 q·k 使 margin 下降（三平台同向）", fontsize=10.5)
+    ax.legend(frameon=False, fontsize=8.5)
+
+    ax2 = axes[1]
+    ax2.bar(x - w/2, ref_f, w, color=BLUE, label="基线翻转率")
+    ax2.bar(x + w/2, int8_f, w, color=ACCENT, label="int8 翻转率")
+    for i, (a, b) in enumerate(zip(ref_f, int8_f)):
+        ax2.text(i - w/2, a + 0.01, f"{a:.2f}", ha="center", fontsize=8, color=INK)
+        ax2.text(i + w/2, b + 0.01, f"{b:.2f}", ha="center", fontsize=8, color=ACCENT)
+    ax2.set_xticks(x); ax2.set_xticklabels(names)
+    ax2.set_ylabel("翻转率")
+    ax2.set_title("红线是 int8：昇腾 ≈ CPU，A800 反而最轻", fontsize=10.5)
+    ax2.legend(frameon=False, fontsize=8.5)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_main5_e39_precision.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig1_margin()
     fig2_routing()
     fig3_register()
     fig4_mixture()
+    fig5_precision()
     for f in sorted(OUT.glob("fig_main*.png")):
         print(f.name, f.stat().st_size // 1024, "KB")
