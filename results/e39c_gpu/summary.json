@@ -1,0 +1,35 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "by_mode": {
+    "bf16_ref": {
+      "n": 24,
+      "margin_mean": 1.766,
+      "flip_rate": 0.25,
+      "flip_changed_vs_bf16": 0
+    },
+    "fp16_ref": {
+      "n": 24,
+      "margin_mean": 1.734,
+      "flip_rate": 0.167,
+      "flip_changed_vs_bf16": 2
+    },
+    "bf16_k_fp16": {
+      "n": 24,
+      "margin_mean": 1.766,
+      "flip_rate": 0.25,
+      "flip_changed_vs_bf16": 0
+    },
+    "bf16_qk_int8": {
+      "n": 24,
+      "margin_mean": 1.312,
+      "flip_rate": 0.417,
+      "flip_changed_vs_bf16": 4
+    },
+    "bf16_v_int8": {
+      "n": 24,
+      "margin_mean": 1.807,
+      "flip_rate": 0.208,
+      "flip_changed_vs_bf16": 1
+    }
+  }
+}

@@ -98,5 +98,6 @@ v2 的目标是把三个现象分别推进到**能经受反例、统计检验与
 | **E37** | Agent 框架 × 矛盾证据（八家 2×2） | ✅ 不买来抗噪；MiniMax 0.333→0.833、DeepSeek 0.5→0.333 |
 | **E38 / E38b** | MBTI 式强制选择（8 题 / 16 题，framework projection） | ✅ 短版 6/8 换类型；加长版塌缩到 INTx |
 | **E39a** | 精度截断模拟（fp16 K/V vs int8 qk） | ✅ fp16 0 翻转；int8 翻转 0.167→0.500、8/24 改答案 |
-| **E39b** | 国产卡真机（ModelArts 910B） | ⏳ 待实例：优先测 int8 attention，协议见论文 §8 |
+| **E39c** | A800 实机复核 int8/fp16 attention | ✅ int8：margin −0.45、翻转 +17pp、4/24 改答案；fp16 0 改变 |
+| **E39b** | 国产卡真机（ModelArts 910B） | ⏳ 待实例：只测 int8 attention（fp16 已被否） |
 
