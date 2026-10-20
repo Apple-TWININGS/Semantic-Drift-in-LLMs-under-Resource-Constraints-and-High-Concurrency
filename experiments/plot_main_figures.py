@@ -196,6 +196,7 @@ def fig5_precision() -> None:
     runs = [
         ("CPU fp32", R / "e39a_precision" / "summary.json", "ref", "qk_int8"),
         ("Ascend 910B3", R / "e39b_ascend" / "summary.json", "bf16_ref", "bf16_qk_int8"),
+        ("CPU bf16", R / "e39d_cpu_bf16" / "summary.json", "ref", "qk_int8"),
         ("A800 bf16", R / "e39c_gpu" / "summary.json", "bf16_ref", "bf16_qk_int8"),
     ]
     names, ref_m, int8_m, ref_f, int8_f = [], [], [], [], []
@@ -236,11 +237,51 @@ def fig5_precision() -> None:
     plt.close(fig)
 
 
+
+
+def fig6_eviction() -> None:
+    import json as _json
+    rows = [_json.loads(l) for l in (R / "e42_eviction" / "rows.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    order = ["full", "evict_contra_low_0.25", "evict_contra_low_0.5",
+             "evict_contra_rand_0.5", "evict_evidence_low_0.25", "evict_evidence_low_0.5"]
+    labels = ["full", "删矛盾\n(质量,25%)", "删矛盾\n(质量,50%)", "删矛盾\n(随机,50%)",
+              "删证据\n(质量,25%)", "删证据\n(质量,50%)"]
+    margins, flips = [], []
+    for c in order:
+        sel = [r for r in rows if r["cond"] == c]
+        margins.append(sum(r["margin"] for r in sel) / len(sel))
+        flips.append(sum(r["flip"] for r in sel) / len(sel))
+
+    x = np.arange(len(order))
+    fig, axes = plt.subplots(1, 2, figsize=(10.0, 3.8))
+    ax = axes[0]
+    colors = [MUTED] + [BLUE] * 3 + [ACCENT] * 2
+    ax.bar(x, margins, color=colors)
+    ax.axhline(0, color=INK, lw=1)
+    for i, v in enumerate(margins):
+        ax.text(i, v + (0.15 if v >= 0 else -0.35), f"{v:+.2f}", ha="center", fontsize=8)
+    ax.set_xticks(x); ax.set_xticklabels(labels, fontsize=7.5)
+    ax.set_ylabel("margin 均值")
+    ax.set_title("E42  淘汰矛盾块 → margin 回升；淘汰证据块 → 崩", fontsize=10)
+
+    ax2 = axes[1]
+    ax2.bar(x, flips, color=colors)
+    for i, v in enumerate(flips):
+        ax2.text(i, v + 0.02, f"{v:.2f}", ha="center", fontsize=8)
+    ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=7.5)
+    ax2.set_ylabel("翻转率")
+    ax2.set_ylim(0, 1.1)
+    ax2.set_title("按注意力质量淘汰会优先删掉证据", fontsize=10)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_main6_e42_eviction.png", bbox_inches="tight")
+    plt.close(fig)
+
 if __name__ == "__main__":
     fig1_margin()
     fig2_routing()
     fig3_register()
     fig4_mixture()
     fig5_precision()
+    fig6_eviction()
     for f in sorted(OUT.glob("fig_main*.png")):
         print(f.name, f.stat().st_size // 1024, "KB")
