@@ -89,3 +89,13 @@ v2 的目标是把三个现象分别推进到**能经受反例、统计检验与
 | 2 | KV 机制（K/V 拆分、粒度、层） | `python experiments/e7_kv_mechanism.py` |
 | 3 | 上下文临界点（剂量、位置、margin） | `python experiments/e8_threshold.py` |
 | 4 | 交互 + 部署 + Pareto + 论文 | `python experiments/run_all2.py` |
+
+## 6. 新增实验（E36–E39）
+
+| 实验 | 内容 | 状态 |
+|---|---|---|
+| **E36** | canon 保真度（无 canon / 稀疏 / 完整 × 人格） | ✅ 无 canon 编造 8/12；完整 canon 11/12 |
+| **E37** | Agent 框架 × 矛盾证据（八家 2×2） | ✅ 不买来抗噪；MiniMax 0.333→0.833、DeepSeek 0.5→0.333 |
+| **E38 / E38b** | MBTI 式强制选择（8 题 / 16 题，framework projection） | ✅ 短版 6/8 换类型；加长版塌缩到 INTx |
+| **E39** | 国产加速卡 K 通道精度验证（H-acc） | ⏳ 未测：需国产卡或等价模拟算子；协议见论文 §8 |
+
