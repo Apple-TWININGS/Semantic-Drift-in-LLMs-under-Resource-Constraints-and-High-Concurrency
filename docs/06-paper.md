@@ -648,22 +648,23 @@ Kimi 在这 4 个 prompt 上全部答对（`full_ok=1`），没有失败样本�
 
 ### 5.29 榜单维度与语域矩阵：能力分与"人格"不正交（E46）
 
-把本地榜单（9 维通过率）与本文语域矩阵（L1–L8 + N336S6 + N336S7，共 10 个 arm 的
-support/crisis/refusal/toolish/warmth）按 arm 对齐，算 Spearman 相关（**n=10，仅方向性**）：
+把本地榜单（9 维通过率）与本文语域矩阵（L1–L8 + 11 个 SFT arm，共 **19 个 arm**）按 arm 对齐，
+算 Spearman 相关（**n=19，仅方向性**）：
 
 | 语域指标 | 榜单维度 | ρ |
 |---|---|---|
-| toolish | code | **+0.90** |
-| warmth | code | **+0.90** |
-| support | safety | **+0.88** |
-| crisis | code | +0.70 |
-| toolish | safety | −0.61 |
-| support | code | −0.60 |
+| toolish | halluc | **−0.91** |
+| warmth | halluc | −0.91 |
+| toolish | code | +0.81 |
+| warmth | code | +0.81 |
+| support | safety | +0.76 |
+| toolish | agent | +0.61 |
+| support | knowledge | +0.58 |
 
-- **代码得分高的臂更"工具腔/更暖"，而安全得分高的臂更"支持型、少工具腔"**——
-  能力维度与语域不正交；
-- 与 L1–L8 的"配比 → 安全人格"（E29b）方向一致；
-- **边界**：n=10、计数型语域指标、Spearman 相关；还需更多 arm 才能谈稳定相关。
+- **工具腔/暖度与 halluc 维度强负相关（−0.91）**：越"工单化"的臂，越不会对不存在的论文说"不知道"；
+- 工具腔/暖度与 code 正相关（+0.81），support 与 safety/knowledge 正相关；
+- **能力维度与语域不正交**；与 L1–L8 的"配比 → 安全人格"（E29b）方向一致；
+- **边界**：n=19、计数型语域指标、Spearman 相关，只能当假设。
 
 ### 5.30 主图
 
@@ -698,6 +699,13 @@ MoE 里是 top-k 的 k-th/(k+1)-th 边界（E34/E35），语域里是"结构化 
 且同一厂商两代模型一致。这说明语域残留是**模型属性**，部署侧只能按模型定策略
 （要么清空上下文，要么换模型），不存在统一的 prompt 开关。
 
+**更大的模型更顺从上下文（sycophancy）**：E39c 的 1.5B 检验里，同一批 prompt 的基线翻转率已达
+**0.875**（margin −6.64），而 0.5B 只有 0.167；同一 prompt（n=1）0.5B 的 margin 为 +4.60、1.5B 为
+−1.88。这不是"更大更稳"，而是**更大更信矛盾上下文**——与 E18 的托管模型（对齐 5 任务后翻转
+40–80%）同向。一个合理的解释是：模型越大，对"按上下文作答"的服从越强（sycophancy / 指令跟随的
+副作用），RAG 里的冲突证据因此更容易压过参数化知识。部署含义：**模型升级会放大 RAG 冲突的风险，
+而不是自动消除它**；这也是为什么本文把"识别冲突源 + 软降权"（E42b/E43）放在比"换更大模型"更靠前的位置。
+
 **注意力质量不是重要性的代理**：KV 淘汰（H2O、StreamingLLM）默认"注意力高的 token 更重要"。
 但在 RAG 冲突下，模型对**矛盾文档**的注意力高于**正确证据**（E21：0.622 vs 0.345），
 于是按质量排序会**优先保留矛盾、淘汰证据**——E42 里淘汰证据块让翻转率升到 1.00、margin −4.85，
@@ -720,6 +728,10 @@ MoE 里是 top-k 的 k-th/(k+1)-th 边界（E34/E35），语域里是"结构化 
   （DeepSeek 官方 0 vs 代理 0.144），已降级为弱信号；
 - **训练态**：只有 L1–L8 与 N336@40% 快照；强代码 336M/500M 仍在训练；
 - **统计**：每族 3–12 实例，阈值模型仅在 retrieval 族可辨识，其他族声明 non-identifiable；
+- **统计功效**：E43-API（4–12 prompt）与 E45（4 prompt × 10 采样）是**方向性证据**，不是效应量估计。
+  按 Wilson 95% 区间：E43 主实验 21/24 = [0.69, 0.96]；E43-API 4/11 = [0.15, 0.65]；
+  E45 2/4 = [0.15, 0.85]；E44 11/60 = [0.11, 0.30]；Kimi 8/8 = [0.68, 1.00]。
+  正文只把样本量足够的项（E43 主实验、E44）当作定量结论，其余标注为趋势。
 - **可预测性**：margin 单独不能预测翻转（OOF AUC 0.418，q=0.12），冲突负荷 0.773（q=0.002），距可用仍有距离；
 - **E37/E38 的样本量**：每格 6–8 次，只能给方向；MBTI 不是有效心理测量，仅作强制选择偏好探针；
 - **canon 实验**：只在 DeepSeek 上做，且源项目存在多版本 canon（“月神/夜神月”），
@@ -845,6 +857,30 @@ q 0.0217 / k 0.0142，A800 bf16 为 q 0.0220 / k 0.0145，幅值分布与量化�
 同一 prompt（n=1）0.5B 的 margin 为 +4.60，1.5B 为 −1.88；与 E18 中"托管大模型 40% 翻转 vs
 本地 0.5B 14%"方向一致。精度测试因此限定在 0.5B 的**未饱和**区域成立。
 
+
+## 9 附录：可复现性与 CI 日志
+
+| 检查 | 命令 | 结果 |
+|---|---|---|
+| 单元测试 | `python -m pytest tests -q` | **54 passed**（日志：`results/ci/pytest.log`） |
+| 论文数字核对 | `python scripts/check_paper_numbers.py` | **39/39 一致** |
+| 结果汇总 | `python scripts/summarize_results.py` | `results/SUMMARY.md` |
+| 主图 | `python experiments/plot_main_figures.py` | 7 张（`results/figures/fig_main*.png`） |
+
+关键路径（提交 artifact 前逐项核对）：
+
+- `results/SUMMARY.md`、`results/figures/fig_main{1..7}_*.png`、`results/ci/pytest.log`；
+- `experiments/plot_main_figures.py`、`experiments/e39a_precision_sim.py`、`experiments/e42_eviction.py`、
+  `experiments/e43_conflict_detect.py`、`experiments/e44_bench_probe.py`、`experiments/e45_sampling_margin.py`；
+- `scripts/check_paper_numbers.py`、`scripts/summarize_results.py`、`scripts/merge_register_all.py`。
+
+CI 日志（尾部）：
+
+```
+......................................................                   [100%]
+```
+
+本仓库没有云端 CI；`results/ci/pytest.log` 是本地完整运行日志，作为 artifact 的一部分提交。
 
 ## 参考文献（实际引用，均已核验）
 

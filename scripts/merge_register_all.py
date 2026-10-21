@@ -26,8 +26,11 @@ def score(t: str) -> dict:
 
 def main() -> None:
     reg = json.loads(pathlib.Path("results/e29_checkpoint_register/L1_L8_register.json").read_text(encoding="utf-8"))
-    rows = [json.loads(l) for l in pathlib.Path("results/e29_checkpoint_register/extra_arms.jsonl")
-            .read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = []
+    for f in ("extra_arms.jsonl", "extra_arms2.jsonl"):
+        fp = pathlib.Path("results/e29_checkpoint_register") / f
+        if fp.exists():
+            rows += [json.loads(l) for l in fp.read_text(encoding="utf-8").splitlines() if l.strip()]
     for r in rows:
         reg.setdefault(r["arm"], {})[r["probe"]] = score(r.get("text", ""))
     out = pathlib.Path("results/e29_checkpoint_register/register_all.json")

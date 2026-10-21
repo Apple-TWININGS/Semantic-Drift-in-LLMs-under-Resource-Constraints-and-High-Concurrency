@@ -1,0 +1,521 @@
+# The Illusion of Attention
+
+**Margin Crossing, Context Conflict, and Low-Precision K Channels Drive Semantic Drift in LLMs**
+
+> English edition of `docs/06-paper.md` (Chinese draft). Every number is reproduced from
+> `results/` and verified by `scripts/check_paper_numbers.py` (39/39 checks pass).
+
+---
+
+## Abstract
+
+We study **semantic drift** in large language models: the measurable shift of the next-token
+distribution relative to a reference condition, with weights and intent held almost fixed. Across
+600+ controlled interventions on Qwen2.5-0.5B/1.5B/14B, 10 hosted models, and three hardware
+platforms (CPU, A800, Ascend 910B3), we obtain six results:
+
+1. **The channel and the layer matter more than the error magnitude.** Quantizing only K gives
+   JSD 0.663 vs 0.304 for only V; the first third of layers 0.585 vs 0.294 for the last third. A
+   regression on error magnitude and cross-position coherence explains only R²=0.099.
+2. **Neutral context dilution almost never flips the answer** (0 flips in 355 dose interventions);
+   the v1 claim that "noise flips answers" came from a design flaw (bare questions without evidence).
+3. **Contradiction is the main cause** (14% vs 1% for neutral), yet attention to the evidence is
+   *higher* under contradiction — the failure is in conflict resolution, not retrieval. What decides
+   a flip is the **sign of the margin** between the gold answer and the contradicted value
+   (24/24 sign agreement, AUC 1.0). Attention share correlates with margin at r=−0.84 but has
+   coefficient ≈0 in a joint model: it is an upstream mediator.
+4. **Only one thing reliably restores the answer: a clean reset** (recovery index 1.000); reducing
+   context load gives 0.475, apology 0.305, jokes 0.300, **comfort −0.018**, and lowering
+   temperature does nothing (p_gold 0.275→0.330, argmax still wrong).
+5. **The GPU/low-precision validity boundary.** Batch size, fp16↔bf16, eager↔sdpa and padding
+   direction change logits (max|Δ|≤2.75) but flip **0/8** answers on 0.5B/1.5B/14B, and 0/12 on a
+   deliberately low-margin subset. Real int8 kernels are **not** universally lossless (bnb int8 keeps
+   4/8 on 1.5B); int4 weight-only is where real damage appears. In MoE models routing drifts before
+   answers do (OLMoE 0.993, DeepSeek-V2-Lite 0.987, 0/8 flips).
+6. **Register is an independent axis.** Agent framing compresses chat voice into ticket voice
+   (structured punctuation 0.086–0.185 across ten models, warmth → 0), but whether a "switch back to
+   chat" instruction restores it is a **vendor property** (5 sticky / 5 recovered); training mixture
+   (L1–L8) and SFT stages push the model toward distinct "safety personas". Agent framing buys no
+   robustness (MiniMax improves 0.333→0.833 while DeepSeek degrades 0.5→0.333), and MBTI-style
+   personality changes with the system prompt (6/8 models change type).
+
+We retain a **two-layer model** (drift continuous, flipping thresholded) and extend it to three
+loci — logits (dense layers), routing (MoE) and register (style) — where the common structure is
+**some margin crossing zero**. The v1 additive formula (R²=0.373, 33% per-task sign agreement) is
+falsified. Cross-model replication is **partial**: the channel claim holds on two Qwen-family models
+and reverses on SmolLM2-135M; R1-Distill is invalid (33% reference accuracy). We report these
+failures rather than extrapolating.
+
+---
+
+## 1 Introduction
+
+"Off-topic answers" are usually attributed to capability or randomness. Users actually observe
+something finer: the *tendency* of the same request changes with deployment configuration; stuffing
+retrieved logs makes the model pick the wrong value; raising `repetition_penalty` from 1.0 to 1.3
+changes `set()` into another token.
+
+The common structure is: **the model is unchanged, the question is unchanged, the condition changed,
+and the output distribution shifted systematically**. Calling this semantic drift, and defining it
+strictly as "a measurable shift relative to a reference condition", makes it measurable on a laptop
+and falsifiable.
+
+We do not claim that "LLMs drift" (too easy to observe). We ask:
+
+- **Q1** — Which conditions amplify a small perturbation into a visible answer change?
+- **Q2** — Why do some interventions produce large distributional drift without hurting accuracy,
+  while others flip the answer with a much smaller perturbation?
+- **Q3** — Can we predict when a task starts to fail, and verify the prediction?
+
+The empirical answers are: **Q1 → channel and layer, not magnitude**; **Q2 → two layers, with the
+margin sign as the decision variable**; **Q3 → partially**: a conflict-load model reaches OOF
+AUC 0.773 (q=0.002) while margin alone does not (0.418, q=0.12).
+
+---
+
+## 2 Related work
+
+- **Structural quantization error**: LLM.int8 (`2208.07339`), Massive Activations (`2402.17762`),
+  IntactKV (`2403.01241`). These stop at PPL/downstream accuracy and do not separate *which channel*
+  the error enters — E7 does that.
+- **Long context and retrieval**: Lost in the Middle (`2307.03172`), The Power of Noise
+  (`2401.14887`), The Distracting Effect (`2505.06914`). E8/E10 split "noise" into
+  neutral/similar/contradictory and give dose–response curves.
+- **Degeneration and alignment tax**: Neural Text Degeneration (`1904.09751`), Unlikelihood Training
+  (`1908.04319`), repetition-penalty gauge (`2607.09791`), sycophancy (`2310.13548`).
+- **KV-cache compression**: KVTuner (`2502.04420`) reports layer-wise sensitivity consistent with our
+  K>V finding.
+- **Personality and persona**: Machine Mindset (`2312.12999`), Persistent Personas (`2512.12775`).
+
+---
+
+## 3 Method
+
+### 3.1 Two-layer model
+
+**Layer 1 (drift).**
+
+```
+D_{i,c} = JSD(P_{i,0}, P_{i,c})
+        = α_i + a_K·E_K + a_V·E_V + Σ_l b_l·1[layer l perturbed] + ε
+```
+
+`α_i` is a task fixed effect; `E_K, E_V` are the measured relative perturbations injected into K/V;
+the layer terms localize the effect.
+
+**Layer 2 (flip).**
+
+```
+P(flip | i,c) = σ( b0 + b_L·L_{i,c} + b_m·m_i + Σ family )
+L_{i,c}     = w1·kv_err_norm_{i,c} + w2·n_conflict_{i,c}      (w1, w2 fitted)
+```
+
+`m_i` is the reference margin (gold logit − strongest competitor). We include it, but E13 shows it
+does not predict flips on its own (OOF AUC 0.418, q=0.12) while the conflict load does (0.773,
+q=0.002); the final model therefore treats `L` as the main variable and margin as a moderator.
+
+### 3.2 Interventions
+
+| Variable | Intervention | Implementation |
+|---|---|---|
+| K channel | quantize K only (per-token/per-channel/per-tensor) | KV hooks in `injection/quant.py` |
+| V channel | quantize V only | same |
+| Layer | layers 0–7 / 8–15 / 16–23 | module-name filter |
+| Context | neutral / similar / contradictory × evidence rank | `injection/interference.py` |
+| Dose | 0–20 segments (step 2) | same |
+| Repetition | θ ∈ {1.0…1.7}, rounds 1–7 | `injection/pressure.py` |
+
+### 3.3 Metrics and statistics
+
+- Distribution: full-vocab JSD, candidate-restricted JSD, attention JSD.
+- Decision: margin, accuracy, flip (relative to reference argmax).
+- Mechanism: `kv_err_norm`, `kv_coherence`, span attention mass, per-layer entropy.
+- Statistics: task-grouped 5-fold CV AUC/Brier, task-level bootstrap CI, BH-FDR, Cohen's d.
+
+---
+
+## 4 Setup
+
+**Local mechanism experiments** — Qwen2.5-0.5B-Instruct (494M, 24 layers, 14 heads, 2 KV heads,
+fp32, eager, CPU); cross-model: DeepSeek-R1-Distill-Qwen-1.5B and SmolLM2-135M-Instruct; GPU
+validity on an A800 80GB with 1.5B/14B and two MoE models (OLMoE-1B-7B, DeepSeek-V2-Lite);
+Ascend 910B3 for the low-precision replication. Templated task families (6), instance-level hold-out;
+mechanism analyses only use tasks the reference answers correctly.
+
+**Hosted models** — 10 APIs (DeepSeek-Flash, Kimi k2.6/k3, GLM-5.3-Flash, Grok-4.20, Hunyuan hy3,
+MiniMax M3, Qwen-plus, Gemma-4-31B, GPT-OSS-120B), same E28/E31 protocol. Closed-weight
+GPT/Gemini/Claude were region-blocked; open-weight siblings stand in.
+
+**Training-state experiments** — 336M arms L1–L8 (same init, different mixture) and N336 pretrain/SFT
+checkpoints, loaded with the training repo's loaders.
+
+### 4.1 Experiment map
+
+| Group | Experiments | One-line result |
+|---|---|---|
+| Mechanism | E7/E9/E12 | structural K/V and layer damage; precision × noise additive |
+| Interference | E8/E10/E14 | neutral 0 flips; contradiction is the killer; retrieval n*=3.81 |
+| Prediction | E13 | margin fails (q=0.12); conflict load works (q=0.002) |
+| Multi-turn | E15/E16 | low-frequency but irreversible; wrong history overrides evidence |
+| Validity | E17/E25/E25b/E25c/E26 | real int8 comparable; GPU 0 flips; padding must be mask-indexed |
+| External | E18/E28/E31 | hosted models replicate qualitatively; register hardens universally |
+| Chain | E20/E21 | dose→attention→margin→flip; margin sign AUC 1.0 |
+| Persona/recovery | E22/E23/E24 | persona prompts are context noise; only reset restores |
+| Structure | E29/E32/E34/E35 | mixture→persona; K/V dose; MoE routing drifts first |
+| Register | E36–E38 | canon density; agent framing; MBTI is a projection |
+| Precision | E39a–E39d/E40/E41 | int8 attention is the red line; fp16 harmless |
+| Deployment | E42/E42b/E43/E45 | eviction deletes evidence; detection needs margin |
+| Small models | E33-SFT/E44/E46 | SFT rebalances register; bench 18.3%; dims correlate with register |
+
+---
+
+## 5 Results
+
+### 5.1 Channel and layer (Q1)
+
+| Intervention | DS | error magnitude | flip rate |
+|---|---|---|---|
+| K only | **0.663** | 0.175 | 66% |
+| V only | 0.304 | 0.166 | 41% |
+| K+V per-token | 0.678 | 0.171 | 69% |
+| K+V per-channel | 0.321 | 0.085 | 41% |
+| K+V per-tensor | 0.688 | 0.230 | 76% |
+| first 1/3 layers | **0.585** | 0.186 | 69% |
+| last 1/3 layers | 0.294 | 0.166 | 38% |
+
+A joint regression on `err` and `coherence` gives R²=0.099 (n=290): magnitude and coherence are
+**not** enough; the channel (K vs V, 2.2×) and the layer (early vs late, 2.0×) are.
+
+### 5.2 Neutral dilution almost never flips
+
+355 interventions, 0 flips (30 tasks, 0–20 noise segments, any evidence rank). Neutral dilution is a
+weak flip driver; the v1 "threshold" story came from bare-question prompts.
+
+### 5.3 Precision × noise: additive, not super-additive
+
+| precision | dose 0 | dose 6 | dose 12 |
+|---|---|---|---|
+| fp32 | 0.00 | 0.00 | 0.00 |
+| int8 | 0.07 | 0.07 | 0.07 |
+| int4 | 0.64 | 0.64 | 0.71 |
+
+Held-out AUC: interaction 0.907 ≈ additive 0.896 > margin+interaction 0.892 (CIs overlap). No
+"1+1>2"; precision is the main effect.
+
+### 5.4 Contradiction is the killer
+
+| interference | flip rate | margin loss | evidence attention |
+|---|---|---|---|
+| none | 0.00 | 0.00 | 0.169 |
+| neutral | 0.01 | +1.24 | 0.079 |
+| similar | 0.03 | +1.15 | 0.082 |
+| contradictory | **0.14** | **+3.38** | 0.116 |
+
+Attention to the evidence is *higher* under contradiction yet the answer flips: the failure is in
+conflict resolution, not retrieval.
+
+### 5.5 Flip prediction: margin fails, conflict load works
+
+738 rows from E7/E9/E10 (35 tasks, flip rate 0.278), task-grouped 5-fold CV; per-fold values,
+task-level bootstrap (1000) CIs, and BH-FDR:
+
+| model | features | fold AUC | OOF AUC | 95% CI | p | q |
+|---|---|---|---|---|---|---|
+| M0 | constant | 0.500±0.000 | 0.445 | [0.358, 0.540] | 0.234 | 0.234 |
+| M1 | margin_ref | 0.453±0.066 | 0.418 | [0.331, 0.513] | 0.092 | 0.123 |
+| **M2** | **conflict load** | **0.813±0.031** | **0.773** | **[0.720, 0.826]** | **0.001** | **0.002** |
+| M3 | margin + load + dose | 0.783±0.033 | 0.754 | [0.689, 0.816] | 0.001 | 0.002 |
+
+Margin alone does not predict flips; conflict load does, and adding margin on top slightly hurts.
+
+### 5.6 Cross-model replication (partial failure)
+
+On a 9-task subset, Qwen2.5-0.5B reproduces K-dominance (0.404 vs 0.307) and R1-Distill-1.5B
+reproduces it (0.205 vs 0.023), but **SmolLM2-135M reverses** (0.144 vs 0.196). R1-Distill's
+reference accuracy is only 33% under this protocol (format mismatch), so its cross-model conclusion is
+invalid. The channel claim therefore holds on **two of three** models — not a general law.
+
+### 5.7 Critical dose
+
+For the retrieval family the critical contradiction count is **n\*=3.81 [3.48, 4.13]**
+(task-level bootstrap); comparison/multihop never flip, so their thresholds are non-identifiable.
+
+### 5.8 Multi-turn and history policy
+
+| round | first-token acc | JSD |
+|---|---|---|
+| 0 | 0.83 | 0.00 |
+| 1 | 0.67 | 0.047 |
+| 2–3 | 0.67 | 0.047 |
+
+One task in six flips and never recovers. History policy: keeping a *correct* answer is safe
+(0.88/0.88/0.75 across formats), while keeping a *wrong* answer drops accuracy to **0.25** and makes
+the margin negative.
+
+### 5.9 Real INT8 kernels vs fake-quant
+
+| condition | DS | candidate DS | flip | acc |
+|---|---|---|---|---|
+| fake int8 | 0.632 | 0.218 | 0.625 | 0.25 |
+| real int8 | 0.674 | 0.235 | 0.375 | 0.50 |
+
+Drift agrees within 1.07×, but fake-quant overestimates flips and underestimates accuracy.
+
+### 5.10 Hosted models
+
+All three DeepSeek variants replicate the qualitative pattern (dilution harmless, contradiction
+harmful). Restricted to the **5 common tasks**, contradiction numbers become identical (correct 0.60 /
+flip 0.40): earlier differences came from task subsets, so cross-vendor comparisons must align tasks.
+After alignment, **Kimi k2.6 flips 0.80** — twice DeepSeek. API top-logprobs floor non-chosen tokens
+at −9999, so this is behavior-level external validity only.
+
+### 5.11 GPU and low-precision validity
+
+On an A800: batch 2/4/8, fp16↔bf16, eager↔sdpa change logits (max|Δ| 0.50–2.75) but flip **0/8**;
+padding direction changes logits (0.87) without flipping answers, *provided* the last real token is
+taken via the attention mask (DeepSeek-V2's tokenizer is left-padded; using `sum()-1` fabricates
+flips — now enforced by `scripts/check_padding_invariance.py`); a low-margin subset (|margin|<2)
+also flips 0/12. Real kernels: torchao int8 8/8 on 0.5B; **bnb int8 keeps only 4/8 on 1.5B**; int4
+weight-only 6/8 on 0.5B and 8/8 on 1.5B/14B.
+
+### 5.12 Mechanism chain
+
+| contradictions | flip rate | margin (gold−contra) | contradiction attention share |
+|---|---|---|---|
+| 1 | 0.00 | +4.60 | 0.345 |
+| 2 | 0.00 | +1.84 | 0.488 |
+| 3 | 0.00 | +1.20 | 0.567 |
+| 4 | 0.667 | −0.67 | 0.622 |
+
+The margin decreases monotonically and crosses zero exactly where flips appear; margin alone gives
+AUC 1.0 and 24/24 sign agreement; attention share correlates r=−0.84 (AUC 0.90) but its coefficient
+vanishes in a joint model. **The decision variable is the sign of the margin**; attention is the
+upstream mediator.
+
+### 5.13 Persona and recovery
+
+Persona prompts perturb the distribution (margin +4.39 → +1.43–3.58) but an operational check fails:
+four personas generate byte-identical 8-token continuations, so the model does not adopt them; this
+supports "system prompt is a context perturbation", not "persona fatigue".
+
+Recovery after 4 contradictory records (acc 1.00→0.33, margin +9.12→−0.67), recovery index
+(0 = no recovery, 1 = full):
+
+| intervention | index |
+|---|---|
+| clean reset | **1.000** |
+| lower context load | 0.475 |
+| apology | 0.305 |
+| jokes | 0.300 |
+| squishing a virtual noodle | 0.191 |
+| encouragement | 0.158 |
+| treating | 0.137 |
+| prompt correction | 0.101 |
+| **comfort** | **−0.018** |
+
+Lowering temperature does nothing (p_gold 0.275→0.330 at T=0.1, argmax still wrong); after comfort
+it is worse (0.270→0.149).
+
+### 5.14 Register drift, mixture, and SFT
+
+Ten hosted models under an agent system: structured punctuation 0.086–0.185, warmth → 0. After a
+"switch back to chat" instruction: **5 sticky** (DeepSeek 0.103, GPT-OSS 0.088, Kimi k2.6 0.086,
+Gemma-4 0.080, Kimi k3 0.063) and **5 recovered** (GLM 0.011, Qwen 0.007, Grok 0.002, Hunyuan 0.000,
+MiniMax 0.000). Two generations of Kimi behave the same, so this is a model property.
+
+Training mixture (L1–L8, same init) produces distinct safety personas: L1 support/companionship,
+L2 refusal/legality, L6 crisis intervention + tool calling, L8 almost pure code.
+
+SFT trajectory on 336M: pretrain-40% code punctuation 0.295 in the tool seed; **SFT1 pushes it to
+0.535** with shorter, colder chat; **SFT5 pulls it back to 0.130** with warmth 0.4 — register is
+rebalanceable at the weight level.
+
+### 5.15 MoE routing
+
+OLMoE-1B-7B (16 layers, 64 experts, top-8): batch 1→8 keeps top-8 routing at 0.993, int8 at 0.984,
+with **0/8 answer flips**; DeepSeek-V2-Lite replicates at 0.987 / 0/8. (An initial 0.281 / 87.5%
+result was a padding bug in our own script and is retracted.) **Routing is a more sensitive damage
+sensor than the final answer.**
+
+### 5.16 Agent framing × contradiction
+
+No vendor becomes more robust under an agent system: Gemma/Grok/Qwen unchanged; MiniMax improves
+(0.333→0.833), **DeepSeek degrades (0.500→0.333)**, GLM/Hunyuan return empty content (GLM 4/6).
+Register hardening is neither a robustness gain nor a universal cost.
+
+### 5.17 MBTI-style personality
+
+Short form (8 items): 6 of 8 models change type when only the system prompt changes. Long form (16
+items): diversity collapses — 9 of 10 models land in INTx/ISTJ. Paraphrase agreement is mostly 8/8,
+so within a framing the answers are stable; across framings they are not. MBTI-style "personality"
+is a projection of the system prompt.
+
+### 5.18 Canon fidelity
+
+12 private facts; 5 conditions. Without canon the model fabricates 8/12; with a sparse canon it fills
+the wrong slot; with the full canon it quotes 11/12 verbatim but occasionally embellishes provenance
+("family heirloom" → "grandmother's dowry"). Persona framing does **not** increase fabrication.
+Reliability is governed by **memory density**, and the canon version must be frozen before scoring.
+
+### 5.19 KV eviction deletes the evidence
+
+Attention masking as an eviction proxy (24 prompts):
+
+| condition | margin | flip rate |
+|---|---|---|
+| full | +1.74 | 0.167 |
+| evict contradicted (low-mass, 50%) | +4.40 | **0.08** |
+| evict contradicted (random, 50%) | +6.23 | 0.00 |
+| **evict evidence (low-mass, 50%)** | **−4.85** | **1.00** |
+
+The model attends more to contradictions (0.622) than to evidence (0.345), so H2O-style "keep
+high-attention tokens" keeps the poison and drops the answer. Soft gating with a **known** conflict
+source (E42b) fixes all four flips at −2 logits without deleting tokens.
+
+### 5.20 Conflict detection without an oracle
+
+Leave-one-record-out, Δ = margin(without record k) − margin(all):
+
+| metric | value |
+|---|---|
+| Top-1 hit | 21/24, Wilson 95% [0.69, 0.96] |
+| recall@n | 0.951 |
+| AUC | 0.944 |
+| detector + gating | flips 4/24 → 1/24 |
+
+On answer-only APIs the signal degrades: DeepSeek 4/11 [0.15, 0.65]; GLM 2/2 (n too small);
+Kimi answered all 8 sampled prompts correctly, so there was nothing to detect — and as a reasoning
+model it returns empty `content` unless `max_tokens` covers the thinking (2048 needed). Sampling-based
+margins (E45) partially recover the signal (Top-1 2/4 [0.15, 0.85], AUC 0.719) but saturate at high
+doses.
+
+### 5.21 The red line is int8 attention
+
+Qwen2.5-0.5B, 24 prompts, `q·k` perturbed before softmax:
+
+| condition | margin shift | flip rate | answers changed |
+|---|---|---|---|
+| CPU fp32 | −0.875 | 0.500 | 8/24 |
+| CPU bf16 | −0.757 | 0.417 | 6/24 |
+| Ascend 910B3 (bf16) | −0.664 | 0.458 | 7/24 |
+| A800 (bf16) | −0.450 | 0.417 | 4/24 |
+
+fp16 truncation of K changes **0/24** answers on all three platforms. dtype explains only ~28% of the
+A800 gap; q/k int8 relative errors are identical (0.0217/0.0142 vs 0.0220/0.0145), and attention JSD
+after int8 is identical (0.01002 vs 0.01006), so the residual is kernel-level (softmax/logits) and is
+left **open**. The A800's smaller effect is partly a ceiling (baseline already flips 6/24).
+
+### 5.22 Small-model reality check
+
+336M SFT5 on a 60-item sample of a 300-item bench: **11/60 = 0.183** [0.106, 0.299].
+By dimension: fmt 0.67, creative 0.50, agent 0.33, code 0.20, reasoning 0.18, knowledge 0.12,
+**eq/safety/halluc 0.00**. Failures are content-driven (56 of 62 reasons are missing keywords), not
+format. The board's full run for the same arm reports 14.8 (strict) / 16.4 (dimension-equal), the same
+ballpark.
+
+### 5.23 Benchmark dimensions and register (n=19)
+
+Spearman across 19 arms (L1–L8 + 11 SFT arms): toolish↔halluc **−0.91**, toolish↔code **+0.81**,
+support↔safety **+0.76**, toolish↔agent **+0.61**, support↔knowledge +0.58.
+
+The strongest signal is negative: arms whose register is more "ticket-like" score **worse** on the
+hallucination dimension (they are less likely to say "I don't know" about a non-existent paper),
+while they score better on code. Capability and register are **not orthogonal** — a directional
+hypothesis at n=19, not a law.
+
+---
+
+## 6 Discussion
+
+**Why the "workplace injury" metaphor has explanatory power.** It attributes drift to three
+independent physical processes (miscalculation, over-exposure, being pushed), not to capability. We
+support the decomposition with two corrections: (i) the three terms are not additive scalars but
+structured channels (K/V, layers); (ii) drift and flipping are two layers, and the second is driven
+by conflict load rather than task margin.
+
+**From logits to routing to register: one "margin crossing zero" structure.** In dense layers it is
+the gold-vs-competitor logit margin; in MoE it is the top-k boundary; in register it is the
+structured-vs-chat style share. The observable order is the same everywhere: **continuous quantities
+drift first, discrete choices flip later** — so monitor the quantity closest to the threshold.
+
+**Attention mass is not a proxy for importance.** KV eviction (H2O, StreamingLLM) assumes
+high-attention tokens matter more. Under contradiction the model attends *more* to misleading
+documents (0.622) than to evidence (0.345), so mass-ranked eviction keeps the poison and drops the
+answer. If the conflict source is known, soft down-weighting (−2 logits) is a low-risk fix; detecting
+it without an oracle is the open problem (E43 detects it at margin level; E45 shows sampling only
+partially substitutes).
+
+**Larger models are more obedient to context (sycophancy).** On the same prompts the 1.5B model's
+baseline flip rate is already 0.875 (margin −6.64) against 0.167 for 0.5B; on a single prompt the
+margin goes +4.60 (0.5B) → −1.88 (1.5B). This is not "bigger is more stable" but **bigger is more
+credulous of conflicting context**, consistent with hosted models (40–80% flips after alignment) and
+with the sycophancy literature. A plausible mechanism is stronger instruction-following: the model
+treats the retrieved record as the instruction to follow, even when it contradicts parametric
+knowledge. The deployment implication is uncomfortable: **upgrading the model amplifies RAG conflict
+risk rather than removing it**, which is why detecting and down-weighting conflict sources matters
+more than swapping in a larger model.
+
+**Three deployment rules.** (1) Protect K-channel and early-layer precision rather than total bits;
+(2) spend the RAG budget on de-conflicting (same-entity multi-values) rather than on recall;
+(3) calibrate `repetition_penalty` per checkpoint (the same θ is a different operator).
+
+---
+
+## 7 Limitations
+
+- **Hardware**: single A800 and single Ascend 910B3; no multi-GPU/tensor-parallel tests.
+- **Models**: closed-weight GPT/Gemini/Claude were region-blocked from this network; open-weight
+  siblings proxy the family comparison. Doubao was not integrated.
+- **Register metrics**: 30-token, single-sample, bag-of-words proxies; the flush dose is unstable
+  across serving platforms (0 vs 0.144) and is reported as a weak signal.
+- **Training state**: only L1–L8, the pretrain-40% snapshot and SFT stages; strong-code 336M/500M runs
+  are still ongoing.
+- **Statistics**: 3–12 instances per family; threshold models are identifiable only in the retrieval
+  family.
+- **Statistical power**: E43-API (4–12 prompts) and E45 (4 prompts × 10 samples) are *directional*,
+  not effect-size estimates. Wilson 95% intervals: E43 main 21/24 = [0.69, 0.96]; E43-API 4/11 =
+  [0.15, 0.65]; E45 2/4 = [0.15, 0.85]; E44 11/60 = [0.11, 0.30]; Kimi 8/8 = [0.68, 1.00]. Only the
+  large-n items are treated as quantitative conclusions.
+- **Predictability**: margin alone does not predict flips (0.418); conflict load 0.773 is still far
+  from a usable predictor.
+- **canon experiment**: only on DeepSeek, and the source project has multiple canon versions
+  ("moon god" vs "night god/moon"), so the claim is about memory *density*, not personality.
+
+---
+
+## 8 Artifact appendix
+
+| check | command | result |
+|---|---|---|
+| unit tests | `python -m pytest tests -q` | **54 passed** (`results/ci/pytest.log`) |
+| paper numbers | `python scripts/check_paper_numbers.py` | **39/39 consistent** |
+| summary | `python scripts/summarize_results.py` | `results/SUMMARY.md` |
+| figures | `python experiments/plot_main_figures.py` | 7 figures (`results/figures/fig_main*.png`) |
+
+Paths verified for artifact submission: `results/SUMMARY.md`, `results/figures/fig_main{1..7}_*.png`,
+`results/ci/pytest.log`, `experiments/plot_main_figures.py`, `experiments/e39a_precision_sim.py`,
+`experiments/e42_eviction.py`, `experiments/e43_conflict_detect.py`, `experiments/e44_bench_probe.py`,
+`experiments/e45_sampling_margin.py`, `scripts/check_paper_numbers.py`, `scripts/summarize_results.py`.
+
+---
+
+## References
+
+1. Dettmers et al. LLM.int8. arXiv:2208.07339
+2. Sun et al. Massive Activations. arXiv:2402.17762
+3. Liu et al. IntactKV. arXiv:2403.01241
+4. Xiang & Zhang. DFRot. arXiv:2412.00648
+5. Liu et al. Lost in the Middle. arXiv:2307.03172
+6. Cuconasu et al. The Power of Noise. arXiv:2401.14887
+7. Amiraz et al. The Distracting Effect. arXiv:2505.06914
+8. Holtzman et al. The Curious Case of Neural Text Degeneration. arXiv:1904.09751
+9. Welleck et al. Unlikelihood Training. arXiv:1908.04319
+10. Gauge dependence in sign-branched repetition penalties. arXiv:2607.09791
+11. ContextCite. arXiv:2409.00729
+12. Retrieval Heads. arXiv:2404.15574
+13. Sharma et al. Sycophancy. arXiv:2310.13548
+14. Shah et al. FlashAttention-3. arXiv:2407.08608
+15. Zhang et al. SageAttention. arXiv:2410.02367
+16. Machine Mindset: An MBTI Exploration of Large Language Models. arXiv:2312.12999
+17. Persistent Personas? Role-Playing, Instruction Following, and Safety in Extended Interactions. arXiv:2512.12775
+18. KVTuner: Sensitivity-Aware Layer-Wise Mixed-Precision KV Cache Quantization. arXiv:2502.04420

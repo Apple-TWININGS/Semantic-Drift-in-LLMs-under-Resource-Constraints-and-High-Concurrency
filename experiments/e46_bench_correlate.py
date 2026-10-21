@@ -17,7 +17,12 @@ import urllib.request
 import numpy as np
 
 REG = pathlib.Path("results/e29_checkpoint_register/register_all.json")
-BOARD_NAME = {"L10": "N336S6", "L11": "N336S7", "L12": "M500L_S2"}
+BOARD_NAME = {
+    "L10": "N336S6", "L11": "N336S7", "L12": "M500L_S2",
+    "L13": "N336S2", "L14": "N336S3", "L15": "N336S4", "L16": "N336S8",
+    "L17": "M500L_S3", "L18": "M500L_S4", "L19": "M500L_S5",
+    "L20": "M500L_S6", "L21": "M500L_S7", "L22": "M500L_S8",
+}
 OUT = pathlib.Path("results/e46_bench_register")
 OUT.mkdir(parents=True, exist_ok=True)
 

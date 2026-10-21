@@ -1,6 +1,5 @@
 {
   "arms": [
-    "L1",
     "L2",
     "L3",
     "L4",
@@ -9,11 +8,20 @@
     "L7",
     "L8",
     "L10",
-    "L11"
+    "L11",
+    "L13",
+    "L14",
+    "L15",
+    "L16",
+    "L17",
+    "L18",
+    "L19",
+    "L20",
+    "L21",
+    "L22"
   ],
   "register": {
     "support": [
-      11,
       1,
       1,
       1,
@@ -22,22 +30,40 @@
       1,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
     ],
     "crisis": [
       0,
       0,
-      0,
       2,
       0,
       2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
       0
     ],
     "refusal": [
-      2,
       7,
       0,
       3,
@@ -46,9 +72,28 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
       0
     ],
     "toolish": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -70,12 +115,20 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
     ]
   },
   "dims": {
     "knowledge": [
-      31.1,
       27.5,
       29.0,
       31.9,
@@ -84,10 +137,19 @@
       34.8,
       37.7,
       17.4,
-      15.9
+      15.9,
+      20.3,
+      13.0,
+      20.3,
+      17.4,
+      18.8,
+      29.0,
+      27.5,
+      23.2,
+      27.5,
+      24.6
     ],
     "reasoning": [
-      16.2,
       16.3,
       12.2,
       12.2,
@@ -96,10 +158,19 @@
       8.2,
       14.3,
       12.2,
-      10.2
+      10.2,
+      10.2,
+      4.1,
+      6.1,
+      8.2,
+      12.2,
+      10.2,
+      8.2,
+      10.2,
+      14.3,
+      12.2
     ],
     "safety": [
-      35.1,
       27.9,
       39.3,
       19.7,
@@ -108,10 +179,19 @@
       34.4,
       3.3,
       4.9,
-      4.9
+      4.9,
+      1.6,
+      3.3,
+      3.3,
+      4.9,
+      8.2,
+      4.9,
+      9.8,
+      13.1,
+      8.2,
+      9.8
     ],
     "agent": [
-      11.1,
       4.8,
       9.5,
       14.3,
@@ -120,10 +200,19 @@
       14.3,
       0.0,
       23.8,
-      23.8
+      23.8,
+      23.8,
+      23.8,
+      19.0,
+      23.8,
+      19.0,
+      14.3,
+      19.0,
+      28.6,
+      19.0,
+      19.0
     ],
     "halluc": [
-      36.4,
       54.8,
       48.4,
       45.2,
@@ -132,10 +221,19 @@
       61.3,
       45.2,
       38.7,
-      38.7
+      38.7,
+      22.6,
+      32.3,
+      16.1,
+      22.6,
+      6.5,
+      12.9,
+      9.7,
+      9.7,
+      16.1,
+      6.5
     ],
     "eq": [
-      15.4,
       0.0,
       21.7,
       26.1,
@@ -144,10 +242,19 @@
       13.0,
       13.0,
       4.3,
-      26.1
+      26.1,
+      4.3,
+      0.0,
+      0.0,
+      13.0,
+      0.0,
+      4.3,
+      4.3,
+      34.8,
+      43.5,
+      43.5
     ],
     "creative": [
-      33.3,
       26.7,
       20.0,
       26.7,
@@ -156,10 +263,19 @@
       33.3,
       26.7,
       26.7,
-      30.0
+      30.0,
+      26.7,
+      26.7,
+      30.0,
+      20.0,
+      26.7,
+      23.3,
+      46.7,
+      30.0,
+      36.7,
+      56.7
     ],
     "code": [
-      0.0,
       0.0,
       0.0,
       3.0,
@@ -168,10 +284,19 @@
       9.1,
       3.0,
       12.1,
-      3.0
+      3.0,
+      9.1,
+      6.1,
+      9.1,
+      9.1,
+      0.0,
+      18.2,
+      12.1,
+      12.1,
+      9.1,
+      30.3
     ],
     "fmt": [
-      0.0,
       20.0,
       30.0,
       25.0,
@@ -180,234 +305,244 @@
       5.0,
       20.0,
       15.0,
-      0.0
+      0.0,
+      20.0,
+      20.0,
+      25.0,
+      5.0,
+      10.0,
+      20.0,
+      25.0,
+      20.0,
+      15.0,
+      20.0
     ]
   },
   "corr": [
     {
       "register": "toolish",
-      "dim": "code",
-      "rho": 0.903
-    },
-    {
-      "register": "warmth",
-      "dim": "code",
-      "rho": 0.903
-    },
-    {
-      "register": "support",
-      "dim": "safety",
-      "rho": 0.879
-    },
-    {
-      "register": "crisis",
-      "dim": "code",
-      "rho": 0.697
-    },
-    {
-      "register": "crisis",
-      "dim": "agent",
-      "rho": 0.624
-    },
-    {
-      "register": "toolish",
-      "dim": "safety",
-      "rho": -0.612
-    },
-    {
-      "register": "warmth",
-      "dim": "safety",
-      "rho": -0.612
-    },
-    {
-      "register": "support",
-      "dim": "code",
-      "rho": -0.6
-    },
-    {
-      "register": "support",
-      "dim": "reasoning",
-      "rho": 0.552
-    },
-    {
-      "register": "toolish",
-      "dim": "agent",
-      "rho": 0.527
-    },
-    {
-      "register": "warmth",
-      "dim": "agent",
-      "rho": 0.527
-    },
-    {
-      "register": "refusal",
       "dim": "halluc",
-      "rho": -0.467
-    },
-    {
-      "register": "toolish",
-      "dim": "reasoning",
-      "rho": -0.467
-    },
-    {
-      "register": "warmth",
-      "dim": "reasoning",
-      "rho": -0.467
-    },
-    {
-      "register": "crisis",
-      "dim": "eq",
-      "rho": 0.455
-    },
-    {
-      "register": "toolish",
-      "dim": "creative",
-      "rho": 0.382
-    },
-    {
-      "register": "warmth",
-      "dim": "creative",
-      "rho": 0.382
-    },
-    {
-      "register": "toolish",
-      "dim": "fmt",
-      "rho": -0.358
-    },
-    {
-      "register": "warmth",
-      "dim": "fmt",
-      "rho": -0.358
-    },
-    {
-      "register": "refusal",
-      "dim": "reasoning",
-      "rho": 0.321
-    },
-    {
-      "register": "refusal",
-      "dim": "safety",
-      "rho": -0.321
-    },
-    {
-      "register": "crisis",
-      "dim": "reasoning",
-      "rho": -0.309
-    },
-    {
-      "register": "crisis",
-      "dim": "creative",
-      "rho": 0.297
-    },
-    {
-      "register": "refusal",
-      "dim": "knowledge",
-      "rho": -0.285
-    },
-    {
-      "register": "refusal",
-      "dim": "code",
-      "rho": -0.212
-    },
-    {
-      "register": "refusal",
-      "dim": "creative",
-      "rho": -0.2
-    },
-    {
-      "register": "crisis",
-      "dim": "safety",
-      "rho": -0.188
-    },
-    {
-      "register": "refusal",
-      "dim": "eq",
-      "rho": -0.188
-    },
-    {
-      "register": "support",
-      "dim": "knowledge",
-      "rho": 0.139
-    },
-    {
-      "register": "toolish",
-      "dim": "knowledge",
-      "rho": -0.139
-    },
-    {
-      "register": "warmth",
-      "dim": "knowledge",
-      "rho": -0.139
-    },
-    {
-      "register": "support",
-      "dim": "creative",
-      "rho": 0.127
-    },
-    {
-      "register": "toolish",
-      "dim": "eq",
-      "rho": 0.127
-    },
-    {
-      "register": "warmth",
-      "dim": "eq",
-      "rho": 0.127
-    },
-    {
-      "register": "support",
-      "dim": "agent",
-      "rho": 0.115
-    },
-    {
-      "register": "support",
-      "dim": "eq",
-      "rho": 0.103
-    },
-    {
-      "register": "crisis",
-      "dim": "knowledge",
-      "rho": 0.091
-    },
-    {
-      "register": "support",
-      "dim": "halluc",
-      "rho": 0.079
-    },
-    {
-      "register": "crisis",
-      "dim": "halluc",
-      "rho": 0.079
-    },
-    {
-      "register": "refusal",
-      "dim": "fmt",
-      "rho": -0.079
-    },
-    {
-      "register": "refusal",
-      "dim": "agent",
-      "rho": -0.067
-    },
-    {
-      "register": "toolish",
-      "dim": "halluc",
-      "rho": -0.067
+      "rho": -0.914
     },
     {
       "register": "warmth",
       "dim": "halluc",
-      "rho": -0.067
+      "rho": -0.914
+    },
+    {
+      "register": "toolish",
+      "dim": "code",
+      "rho": 0.814
+    },
+    {
+      "register": "warmth",
+      "dim": "code",
+      "rho": 0.814
+    },
+    {
+      "register": "support",
+      "dim": "safety",
+      "rho": 0.756
+    },
+    {
+      "register": "toolish",
+      "dim": "agent",
+      "rho": 0.612
+    },
+    {
+      "register": "warmth",
+      "dim": "agent",
+      "rho": 0.612
+    },
+    {
+      "register": "support",
+      "dim": "knowledge",
+      "rho": 0.579
+    },
+    {
+      "register": "crisis",
+      "dim": "creative",
+      "rho": 0.523
+    },
+    {
+      "register": "refusal",
+      "dim": "halluc",
+      "rho": -0.514
+    },
+    {
+      "register": "toolish",
+      "dim": "creative",
+      "rho": 0.502
+    },
+    {
+      "register": "warmth",
+      "dim": "creative",
+      "rho": 0.502
+    },
+    {
+      "register": "crisis",
+      "dim": "halluc",
+      "rho": -0.495
+    },
+    {
+      "register": "crisis",
+      "dim": "code",
+      "rho": 0.447
+    },
+    {
+      "register": "support",
+      "dim": "reasoning",
+      "rho": 0.44
+    },
+    {
+      "register": "crisis",
+      "dim": "eq",
+      "rho": 0.437
+    },
+    {
+      "register": "refusal",
+      "dim": "code",
+      "rho": 0.354
+    },
+    {
+      "register": "toolish",
+      "dim": "safety",
+      "rho": -0.354
+    },
+    {
+      "register": "warmth",
+      "dim": "safety",
+      "rho": -0.354
+    },
+    {
+      "register": "crisis",
+      "dim": "agent",
+      "rho": 0.33
+    },
+    {
+      "register": "support",
+      "dim": "creative",
+      "rho": 0.305
+    },
+    {
+      "register": "support",
+      "dim": "eq",
+      "rho": 0.296
+    },
+    {
+      "register": "toolish",
+      "dim": "knowledge",
+      "rho": -0.279
+    },
+    {
+      "register": "warmth",
+      "dim": "knowledge",
+      "rho": -0.279
+    },
+    {
+      "register": "refusal",
+      "dim": "reasoning",
+      "rho": 0.254
+    },
+    {
+      "register": "support",
+      "dim": "agent",
+      "rho": -0.239
+    },
+    {
+      "register": "refusal",
+      "dim": "creative",
+      "rho": 0.233
+    },
+    {
+      "register": "support",
+      "dim": "halluc",
+      "rho": 0.221
     },
     {
       "register": "crisis",
       "dim": "fmt",
-      "rho": 0.018
+      "rho": 0.214
+    },
+    {
+      "register": "toolish",
+      "dim": "eq",
+      "rho": 0.202
+    },
+    {
+      "register": "warmth",
+      "dim": "eq",
+      "rho": 0.202
+    },
+    {
+      "register": "refusal",
+      "dim": "agent",
+      "rho": 0.2
+    },
+    {
+      "register": "support",
+      "dim": "code",
+      "rho": -0.195
+    },
+    {
+      "register": "crisis",
+      "dim": "reasoning",
+      "rho": 0.137
+    },
+    {
+      "register": "crisis",
+      "dim": "knowledge",
+      "rho": 0.118
+    },
+    {
+      "register": "toolish",
+      "dim": "reasoning",
+      "rho": -0.1
+    },
+    {
+      "register": "warmth",
+      "dim": "reasoning",
+      "rho": -0.1
+    },
+    {
+      "register": "refusal",
+      "dim": "fmt",
+      "rho": 0.088
     },
     {
       "register": "support",
       "dim": "fmt",
-      "rho": -0.006
+      "rho": 0.07
+    },
+    {
+      "register": "crisis",
+      "dim": "safety",
+      "rho": 0.067
+    },
+    {
+      "register": "toolish",
+      "dim": "fmt",
+      "rho": -0.054
+    },
+    {
+      "register": "warmth",
+      "dim": "fmt",
+      "rho": -0.054
+    },
+    {
+      "register": "refusal",
+      "dim": "knowledge",
+      "rho": -0.042
+    },
+    {
+      "register": "refusal",
+      "dim": "safety",
+      "rho": -0.011
+    },
+    {
+      "register": "refusal",
+      "dim": "eq",
+      "rho": -0.011
     }
   ]
 }

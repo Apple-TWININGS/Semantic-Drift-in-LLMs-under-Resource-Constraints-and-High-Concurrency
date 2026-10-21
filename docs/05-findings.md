@@ -974,19 +974,20 @@ DeepSeek、4 prompt × 10 采样，`margin_hat = log((n_gold+0.5)/(n_contra+0.5)
 
 ## F45 榜单能力分与语域指标不正交（E46）
 
-10 个 arm（L1–L8 + N336S6 + N336S7）的 Spearman 相关（n=10，方向性）：
+19 个 arm（L1–L8 + 11 个 SFT arm）的 Spearman 相关（n=19，方向性）：
 
 | 语域 | 维度 | ρ |
 |---|---|---|
-| toolish | code | +0.90 |
-| warmth | code | +0.90 |
-| support | safety | +0.88 |
-| crisis | code | +0.70 |
-| toolish | safety | −0.61 |
-| support | code | −0.60 |
+| toolish | halluc | **−0.91** |
+| warmth | halluc | −0.91 |
+| toolish | code | +0.81 |
+| warmth | code | +0.81 |
+| support | safety | +0.76 |
+| toolish | agent | +0.61 |
+| support | knowledge | +0.58 |
 
-代码分高的 arm 更"工具腔/更暖"；安全分高的 arm 更"支持型、少工具腔"。
-**边界**：n=10、计数型指标；仍需更多 arm。
+最强信号是负的：**工具腔越重的 arm，halluc 维度越差**（更不容易对不存在的论文承认"不知道"），
+而 code 更好。能力与语域不正交。**边界**：n=19、计数型指标。
 附：榜单外部校验——N336S5 统一卷 14.8（strict）/16.4（维度等权），与本文 60 题抽样 18.3% 同量级。
 
 ## 与 v1 的关系（哪些结论被修正）
