@@ -298,6 +298,29 @@ def fig7_recovery() -> None:
     fig.savefig(OUT / "fig_main7_e23_recovery.png", bbox_inches="tight")
     plt.close(fig)
 
+def fig8_onset() -> None:
+    import json as _json
+    d = _json.loads((R / "e47_onset" / "summary.json").read_text(encoding="utf-8"))
+    fig, ax = plt.subplots(figsize=(7.6, 3.8))
+    for task, v in d["by_task"].items():
+        xs = np.arange(1, len(v["margins"]) + 1)
+        ax.plot(xs, v["margins"], marker="o", ms=4, lw=1.4,
+                label=task, alpha=0.9)
+        if v.get("onset"):
+            ax.scatter([v["onset"]], [v["margins"][v["onset"] - 1]], s=90,
+                       marker="X", color=ACCENT, zorder=5)
+        if v.get("warn"):
+            ax.scatter([v["warn"]], [v["margins"][v["warn"] - 1]], s=60,
+                       marker="v", color="#e67e22", zorder=4)
+    ax.axhline(0, color=INK, lw=1, ls="--")
+    ax.set_xlabel("矛盾剂量（条）")
+    ax.set_ylabel("margin (gold − contradicted)")
+    ax.set_title("E47a  降智起点：margin 腰斩 2 剂后过零（X=翻转，▼=预警）", fontsize=10.5)
+    ax.legend(frameon=False, fontsize=7.5, ncol=2)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_main8_e47_onset.png", bbox_inches="tight")
+    plt.close(fig)
+
 if __name__ == "__main__":
     fig1_margin()
     fig2_routing()
@@ -306,5 +329,6 @@ if __name__ == "__main__":
     fig5_precision()
     fig6_eviction()
     fig7_recovery()
+    fig8_onset()
     for f in sorted(OUT.glob("fig_main*.png")):
         print(f.name, f.stat().st_size // 1024, "KB")
