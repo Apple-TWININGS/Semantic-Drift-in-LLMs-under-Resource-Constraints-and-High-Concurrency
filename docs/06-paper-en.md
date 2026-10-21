@@ -413,7 +413,24 @@ By dimension: fmt 0.67, creative 0.50, agent 0.33, code 0.20, reasoning 0.18, kn
 format. The board's full run for the same arm reports 14.8 (strict) / 16.4 (dimension-equal), the same
 ballpark.
 
-### 5.23 Benchmark dimensions and register (n=21)
+### 5.23 Where degradation starts (E47a)
+
+Dose grid 1–8, six retrieval tasks:
+
+| task | margins (dose 1→8) | onset | warning at |
+|---|---|---|---|
+| retrieval_0 | 4.0, 0.9, 0.1, **−1.7**, … | 4 | 2 |
+| retrieval_1 | 4.9, 3.3, 2.5, 1.1, … | never | 4 |
+| retrieval_2 | 4.2, 1.4, 1.2, **−0.4**, … | 4 | 2 |
+| retrieval_3 | 3.3, 0.3, 0.2, **−1.7**, … | 4 | 2 |
+| retrieval_4 | 4.6, 1.7, 0.4, **−1.7**, … | 4 | 2 |
+| retrieval_5 | 6.6, 3.5, 2.7, 0.4, … | never | 3 |
+
+Onset lands at dose 4 for every task that flips (consistent with n\*=3.81, E14); the warning window is
+2 doses (margin halves at dose 2, crosses zero at 4); margin at dose *d* predicts a flip at *d+1* with
+**AUC 0.966**. Caveat: `n_docs=5` saturates the contradiction count at 4, so doses 5–8 equal dose 4.
+
+### 5.24 Benchmark dimensions and register (n=21)
 
 Spearman across 21 arms (L1–L8 + 13 SFT arms): toolish↔code **+0.86**, support↔safety **+0.79**,
 toolish↔halluc **−0.74**, toolish↔agent +0.69, support↔knowledge +0.59.

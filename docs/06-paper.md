@@ -665,9 +665,28 @@ Kimi 在这 4 个 prompt 上全部答对（`full_ok=1`），没有失败样本�
 - `support` 与 safety/knowledge 正相关（+0.79/+0.59），与 L1–L8 的"配比 → 安全人格"一致；
 - **能力维度与语域不正交**；边界：n=21、计数型语域指标、Spearman 相关，只能当假设。
 
-### 5.30 主图
+### 5.30 降智的起点与预警窗口（E47a）
 
-七张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
+把矛盾剂量从 1–4 扩到 1–8（6 个 retrieval 任务），逐档看 margin：
+
+| 任务 | margin（剂量 1→8） | onset | 预警起点 |
+|---|---|---|---|
+| retrieval_0 | 4.0, 0.9, 0.1, **−1.7**, −1.7… | 4 | 2 |
+| retrieval_1 | 4.9, 3.3, 2.5, 1.1… | 未翻 | 4 |
+| retrieval_2 | 4.2, 1.4, 1.2, **−0.4**… | 4 | 2 |
+| retrieval_3 | 3.3, 0.3, 0.2, **−1.7**… | 4 | 2 |
+| retrieval_4 | 4.6, 1.7, 0.4, **−1.7**… | 4 | 2 |
+| retrieval_5 | 6.6, 3.5, 2.7, 0.4… | 未翻 | 3 |
+
+- **onset 一致落在第 4 剂**（与 E14 的 n\*=3.81 一致）；2 个任务始终不翻；
+- **预警窗口 = 2 剂**：margin 在第 2 剂就跌破剂量 1 的 50%，第 4 剂才过零；
+- **用第 d 剂 margin 预测第 d+1 剂翻转，AUC = 0.966**——提前一剂预警可行；
+- 边界：剂量 >4 时 `n_docs=5` 已把矛盾条数打满，5–8 档与 4 档等价（曲线尾部平台化），
+  "onset 分布"只说明这批任务的共同起点，不代表剂量上限。
+
+### 5.31 主图
+
+八张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
 
 | 图 | 文件 | 内容 |
 |---|---|---|
@@ -678,6 +697,7 @@ Kimi 在这 4 个 prompt 上全部答对（`full_ok=1`），没有失败样本�
 | 图 5 | `results/figures/fig_main5_e39_precision.png` | E39：fp16/int8 × CPU(fp32/bf16)/昇腾/A800 的 margin 与翻转（红线是 int8） |
 | 图 6 | `results/figures/fig_main6_e42_eviction.png` | E42：淘汰矛盾块 vs 证据块——按注意力质量淘汰会删错 |
 | 图 7 | `results/figures/fig_main7_e23_recovery.png` | E23：九种康复干预的恢复指数（道歉最好、安慰为负、重置=1） |
+| 图 8 | `results/figures/fig_main8_e47_onset.png` | E47a：margin 轨迹、翻转点（X）与预警点（▼） |
 
 ## 6 讨论
 
