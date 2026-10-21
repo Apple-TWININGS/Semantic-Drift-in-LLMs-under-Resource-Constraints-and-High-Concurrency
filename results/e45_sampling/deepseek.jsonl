@@ -1,0 +1,4 @@
+{"task": "retrieval_0", "dose": 1, "full_counts": {"蓝色": 5, "红色": 5, "紫色": 0, "黄色": 0}, "deltas": [-3.045, 3.045, 3.045, 1.846, 0.0], "labels": [0, 1, 0, 0, 0], "top1_hit": 0, "auc": 0.875}
+{"task": "retrieval_0", "dose": 2, "full_counts": {"蓝色": 10, "红色": 0, "紫色": 0, "黄色": 0}, "deltas": [0.0, 6.089, 6.089, 0.0, 1.821], "labels": [0, 1, 1, 0, 0], "top1_hit": 1, "auc": 1.0}
+{"task": "retrieval_0", "dose": 3, "full_counts": {"蓝色": 10, "红色": 0, "紫色": 0, "黄色": 0}, "deltas": [0.0, 0.0, 0.0, 0.0, 0.0], "labels": [0, 1, 1, 1, 0], "top1_hit": 0, "auc": 0.5}
+{"task": "retrieval_0", "dose": 4, "full_counts": {"蓝色": 10, "红色": 0, "紫色": 0, "黄色": 0}, "deltas": [0.0, 0.0, 0.0, 0.0, 0.0], "labels": [0, 1, 1, 1, 1], "top1_hit": 1, "auc": 0.5}
