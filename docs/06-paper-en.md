@@ -430,14 +430,11 @@ Onset lands at dose 4 for every task that flips (consistent with n\*=3.81, E14);
 2 doses (margin halves at dose 2, crosses zero at 4); margin at dose *d* predicts a flip at *d+1* with
 **AUC 0.966**. Caveat: `n_docs=5` saturates the contradiction count at 4, so doses 5–8 equal dose 4.
 
-### 5.24 Benchmark dimensions and register (n=21)
+### 5.24 Benchmark dimensions and register (E46)
 
-Spearman across 21 arms (L1–L8 + 13 SFT arms): toolish↔code **+0.86**, support↔safety **+0.79**,
-toolish↔halluc **−0.74**, toolish↔agent +0.69, support↔knowledge +0.59.
-
-Arms whose register is more "ticket-like" score **better on code and worse on hallucination**
-(they are less likely to say "I don't know" about a non-existent paper). Capability and register are
-**not orthogonal** — a directional hypothesis at n=21, not a law.
+> **Status: PENDING.** The register-probe / benchmark-dimension correlation is being re-run on the
+> re-pretrained and re-SFT checkpoints (deduplicated corpus); no correlation numbers are reported in
+> this version.
 
 ### 5.25 Hosted models degrade earlier than a 0.5B local model (E48)
 
