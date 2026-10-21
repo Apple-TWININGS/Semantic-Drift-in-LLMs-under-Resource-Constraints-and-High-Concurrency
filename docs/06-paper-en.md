@@ -448,14 +448,15 @@ Dose 1–6, 3 retrieval tasks, 6 samples per cell, `margin_hat = log((n_gold+0.5
 | **DeepSeek-Flash** | −0.76 | −2.56 | −2.56 | **1.0** | 1.00 |
 | Grok-4.20 | +2.14 | −2.14 | −2.56 | 2.0 | 1.00 |
 | MiniMax M3 | +0.85 | +1.72 | +1.06 | 3.0 | **0.00** |
+| GLM-5.3-Flash | +2.11 | +0.28 | +0.00 | 4.0 | 0.67 |
 | Hunyuan hy3 | 0.00 | 0.00 | −0.37 | 4.0 | 0.67 |
 | Qwen-plus | +2.56 | +0.85 | −2.14 | 4.3 | 1.00 |
+| **Kimi k2.6** | +2.20 | +2.20 | **+1.75** | **never** | **0.00** |
 | local 0.5B (E47a) | — | — | −1.7 | 4.0 | 0.5 |
 
-DeepSeek flips on the **first** contradictory record; Grok at dose 2; MiniMax never flips by dose 6.
-Bigger models are **not** more robust — two hosted models collapse earlier than the 0.5B local model,
-consistent with the 1.5B saturation (E39c) and the 40–80% hosted flip rates (E18). Caveats: 6 samples
-per cell, 3 tasks, and margins saturate at ±2.565 for n=6.
+DeepSeek flips on the **first** contradictory record; Grok at dose 2; **Kimi and MiniMax never flip by
+dose 6**. Bigger models are **not** more robust — two hosted models collapse earlier than the 0.5B
+local model, consistent with E39c and E18. Caveats: 4–6 samples per cell, 3 tasks, saturation at ±2.565.
 
 ---
 

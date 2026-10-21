@@ -1008,11 +1008,13 @@ DeepSeek、4 prompt × 10 采样，`margin_hat = log((n_gold+0.5)/(n_contra+0.5)
 | DeepSeek-Flash | **1.0** | 1.00 |
 | Grok-4.20 | 2.0 | 1.00 |
 | MiniMax M3 | 3.0 | **0.00** |
+| GLM-5.3-Flash | 4.0 | 0.67 |
 | Hunyuan hy3 | 4.0 | 0.67 |
 | Qwen-plus | 4.3 | 1.00 |
+| **Kimi k2.6** | **未翻** | **0.00** |
 | 本地 0.5B | 4.0 | 0.5 |
 
-"更大的模型更抗冲突"不成立：DeepSeek 第 1 剂、Grok 第 2 剂就翻；MiniMax 最稳。
+"更大的模型更抗冲突"不成立：DeepSeek 第 1 剂、Grok 第 2 剂就翻；Kimi/MiniMax 最稳（6 剂不翻）。
 与 E39c（1.5B 更信矛盾）同向。
 
 ## 与 v1 的关系（哪些结论被修正）
