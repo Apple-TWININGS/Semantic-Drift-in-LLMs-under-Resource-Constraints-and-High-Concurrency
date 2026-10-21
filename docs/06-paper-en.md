@@ -413,15 +413,14 @@ By dimension: fmt 0.67, creative 0.50, agent 0.33, code 0.20, reasoning 0.18, kn
 format. The board's full run for the same arm reports 14.8 (strict) / 16.4 (dimension-equal), the same
 ballpark.
 
-### 5.23 Benchmark dimensions and register (n=19)
+### 5.23 Benchmark dimensions and register (n=21)
 
-Spearman across 19 arms (L1–L8 + 11 SFT arms): toolish↔halluc **−0.91**, toolish↔code **+0.81**,
-support↔safety **+0.76**, toolish↔agent **+0.61**, support↔knowledge +0.58.
+Spearman across 21 arms (L1–L8 + 13 SFT arms): toolish↔code **+0.86**, support↔safety **+0.79**,
+toolish↔halluc **−0.74**, toolish↔agent +0.69, support↔knowledge +0.59.
 
-The strongest signal is negative: arms whose register is more "ticket-like" score **worse** on the
-hallucination dimension (they are less likely to say "I don't know" about a non-existent paper),
-while they score better on code. Capability and register are **not orthogonal** — a directional
-hypothesis at n=19, not a law.
+Arms whose register is more "ticket-like" score **better on code and worse on hallucination**
+(they are less likely to say "I don't know" about a non-existent paper). Capability and register are
+**not orthogonal** — a directional hypothesis at n=21, not a law.
 
 ---
 

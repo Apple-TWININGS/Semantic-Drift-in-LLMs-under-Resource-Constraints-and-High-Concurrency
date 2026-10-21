@@ -974,20 +974,19 @@ DeepSeek、4 prompt × 10 采样，`margin_hat = log((n_gold+0.5)/(n_contra+0.5)
 
 ## F45 榜单能力分与语域指标不正交（E46）
 
-19 个 arm（L1–L8 + 11 个 SFT arm）的 Spearman 相关（n=19，方向性）：
+19 个 arm 已扩到 **21 个**（新增 M500L S9lite/S10/S11）：
 
 | 语域 | 维度 | ρ |
 |---|---|---|
-| toolish | halluc | **−0.91** |
-| warmth | halluc | −0.91 |
-| toolish | code | +0.81 |
-| warmth | code | +0.81 |
-| support | safety | +0.76 |
-| toolish | agent | +0.61 |
-| support | knowledge | +0.58 |
+| toolish | code | **+0.86** |
+| warmth | code | +0.86 |
+| support | safety | **+0.79** |
+| toolish | halluc | **−0.74** |
+| toolish | agent | +0.69 |
+| support | knowledge | +0.59 |
 
-最强信号是负的：**工具腔越重的 arm，halluc 维度越差**（更不容易对不存在的论文承认"不知道"），
-而 code 更好。能力与语域不正交。**边界**：n=19、计数型指标。
+工具腔/暖度与 code 正相关（+0.86）、与 halluc 负相关（−0.74）；support 与 safety/knowledge 正相关。
+能力与语域不正交。**边界**：n=21、计数型指标。
 附：榜单外部校验——N336S5 统一卷 14.8（strict）/16.4（维度等权），与本文 60 题抽样 18.3% 同量级。
 
 ## 与 v1 的关系（哪些结论被修正）
