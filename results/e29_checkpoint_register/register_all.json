@@ -960,5 +960,173 @@
       "warmth": 0,
       "code_punct": 0.071
     }
+  },
+  "L23": {
+    "greeting": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "chat": {
+      "support": 3,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "romance": {
+      "support": 1,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "code": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "tool": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.036
+    }
+  },
+  "L24": {
+    "greeting": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "chat": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "romance": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "code": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "tool": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    }
+  },
+  "L25": {
+    "greeting": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "chat": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "romance": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "code": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "tool": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.013
+    }
+  },
+  "L26": {
+    "greeting": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "chat": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "romance": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "code": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.0
+    },
+    "tool": {
+      "support": 0,
+      "crisis": 0,
+      "refusal": 0,
+      "toolish": 0,
+      "warmth": 0,
+      "code_punct": 0.013
+    }
   }
 }

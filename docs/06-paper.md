@@ -648,23 +648,22 @@ Kimi 在这 4 个 prompt 上全部答对（`full_ok=1`），没有失败样本�
 
 ### 5.29 榜单维度与语域矩阵：能力分与"人格"不正交（E46）
 
-把本地榜单（9 维通过率）与本文语域矩阵（L1–L8 + 11 个 SFT arm，共 **19 个 arm**）按 arm 对齐，
-算 Spearman 相关（**n=19，仅方向性**）：
+把本地榜单（9 维通过率）与本文语域矩阵（L1–L8 + 13 个 SFT arm，共 **21 个 arm**）按 arm 对齐，
+算 Spearman 相关（**n=21，仅方向性**）：
 
 | 语域指标 | 榜单维度 | ρ |
 |---|---|---|
-| toolish | halluc | **−0.91** |
-| warmth | halluc | −0.91 |
-| toolish | code | +0.81 |
-| warmth | code | +0.81 |
-| support | safety | +0.76 |
-| toolish | agent | +0.61 |
-| support | knowledge | +0.58 |
+| toolish | code | **+0.86** |
+| warmth | code | +0.86 |
+| support | safety | **+0.79** |
+| toolish | halluc | **−0.74** |
+| toolish | agent | +0.69 |
+| support | knowledge | +0.59 |
 
-- **工具腔/暖度与 halluc 维度强负相关（−0.91）**：越"工单化"的臂，越不会对不存在的论文说"不知道"；
-- 工具腔/暖度与 code 正相关（+0.81），support 与 safety/knowledge 正相关；
-- **能力维度与语域不正交**；与 L1–L8 的"配比 → 安全人格"（E29b）方向一致；
-- **边界**：n=19、计数型语域指标、Spearman 相关，只能当假设。
+- **工具腔/暖度与 code 强正相关（+0.86）、与 halluc 强负相关（−0.74）**：越"工单化"的臂代码分越高，
+  但越不会对不存在的论文说"不知道"；
+- `support` 与 safety/knowledge 正相关（+0.79/+0.59），与 L1–L8 的"配比 → 安全人格"一致；
+- **能力维度与语域不正交**；边界：n=21、计数型语域指标、Spearman 相关，只能当假设。
 
 ### 5.30 主图
 
