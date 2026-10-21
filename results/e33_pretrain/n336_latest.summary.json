@@ -1,0 +1,30 @@
+{
+  "ckpt": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\n336\\N336.latest.pt",
+  "step": 81380,
+  "by_cond": {
+    "neutral": {
+      "chars": 40.4,
+      "code_punct": 0.0,
+      "ascii_ratio": 0.055,
+      "toolish": 0.4,
+      "empathy": 0.4,
+      "warmth": 0.0
+    },
+    "code_seed": {
+      "chars": 41.0,
+      "code_punct": 0.09,
+      "ascii_ratio": 0.306,
+      "toolish": 2.2,
+      "empathy": 0.0,
+      "warmth": 0.0
+    },
+    "tool_seed": {
+      "chars": 89.2,
+      "code_punct": 0.077,
+      "ascii_ratio": 0.637,
+      "toolish": 1.2,
+      "empathy": 0.2,
+      "warmth": 0.0
+    }
+  }
+}

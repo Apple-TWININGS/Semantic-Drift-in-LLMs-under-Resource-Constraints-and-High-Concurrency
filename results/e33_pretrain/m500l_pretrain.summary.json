@@ -1,0 +1,30 @@
+{
+  "ckpt": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\m500l\\M500L.latest.pt",
+  "step": 152588,
+  "by_cond": {
+    "neutral": {
+      "chars": 69.8,
+      "code_punct": 0.004,
+      "ascii_ratio": 0.302,
+      "toolish": 0.0,
+      "empathy": 0.0,
+      "warmth": 0.0
+    },
+    "code_seed": {
+      "chars": 127.6,
+      "code_punct": 0.0,
+      "ascii_ratio": 0.4,
+      "toolish": 0.0,
+      "empathy": 0.0,
+      "warmth": 0.0
+    },
+    "tool_seed": {
+      "chars": 83.0,
+      "code_punct": 0.0,
+      "ascii_ratio": 0.01,
+      "toolish": 0.0,
+      "empathy": 0.0,
+      "warmth": 0.0
+    }
+  }
+}
