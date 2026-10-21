@@ -321,6 +321,30 @@ def fig8_onset() -> None:
     fig.savefig(OUT / "fig_main8_e47_onset.png", bbox_inches="tight")
     plt.close(fig)
 
+def fig9_api_degradation() -> None:
+    import json as _json
+    base = R / "e48_api"
+    series = {}
+    for f in sorted(base.glob("*.summary.json")):
+        d = _json.loads(f.read_text(encoding="utf-8"))
+        name = f.stem.replace(".summary", "")
+        tasks = list(d)
+        n = len(tasks[0] and d[tasks[0]]["margins"])
+        series[name] = [sum(d[t]["margins"][i] for t in tasks) / len(tasks) for i in range(n)]
+
+    fig, ax = plt.subplots(figsize=(7.8, 3.9))
+    xs = np.arange(1, len(next(iter(series.values()))) + 1)
+    for name, ys in series.items():
+        ax.plot(xs, ys, marker="o", ms=4, lw=1.5, label=name)
+    ax.axhline(0, color=INK, lw=1, ls="--")
+    ax.set_xlabel("矛盾剂量（条）")
+    ax.set_ylabel("margin_hat（采样估计）")
+    ax.set_title("E48  托管模型的降智曲线：DeepSeek 第 1 剂就翻，MiniMax 到第 6 剂仍稳", fontsize=10)
+    ax.legend(frameon=False, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_main9_e48_api_degradation.png", bbox_inches="tight")
+    plt.close(fig)
+
 if __name__ == "__main__":
     fig1_margin()
     fig2_routing()
@@ -330,5 +354,6 @@ if __name__ == "__main__":
     fig6_eviction()
     fig7_recovery()
     fig8_onset()
+    fig9_api_degradation()
     for f in sorted(OUT.glob("fig_main*.png")):
         print(f.name, f.stat().st_size // 1024, "KB")

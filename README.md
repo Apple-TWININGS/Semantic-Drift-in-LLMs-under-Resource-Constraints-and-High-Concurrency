@@ -61,6 +61,8 @@ results/             rows.jsonl (source of truth) · summary.json · figures/ ·
 | 5 | `results/figures/fig_main5_e39_precision.png` | fp16 vs int8 across CPU/Ascend/A800 |
 | 6 | `results/figures/fig_main6_e42_eviction.png` | evict contradiction vs evict evidence |
 | 7 | `results/figures/fig_main7_e23_recovery.png` | nine recovery interventions |
+| 8 | `results/figures/fig_main8_e47_onset.png` | where degradation starts: margin trajectory, flips (X), warnings (▼) |
+| 9 | `results/figures/fig_main9_e48_api_degradation.png` | five hosted models: margin_hat vs dose |
 
 Regenerate all seven with `python experiments/plot_main_figures.py`.
 

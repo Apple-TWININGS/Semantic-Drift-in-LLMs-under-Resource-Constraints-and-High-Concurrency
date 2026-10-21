@@ -684,9 +684,28 @@ Kimi 在这 4 个 prompt 上全部答对（`full_ok=1`），没有失败样本�
 - 边界：剂量 >4 时 `n_docs=5` 已把矛盾条数打满，5–8 档与 4 档等价（曲线尾部平台化），
   "onset 分布"只说明这批任务的共同起点，不代表剂量上限。
 
-### 5.31 主图
+### 5.31 托管模型的降智曲线：谁最先崩（E48）
 
-八张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
+剂量 1–6、3 个 retrieval 任务、每格采样 6 次，用 `margin_hat = log((n_gold+0.5)/(n_contra+0.5))`：
+
+| 模型 | dose1 | dose3 | dose6 | onset | flip@6 |
+|---|---|---|---|---|---|
+| **DeepSeek-Flash** | −0.76 | −2.56 | −2.56 | **1.0** | 1.00 |
+| Grok-4.20 | +2.14 | −2.14 | −2.56 | 2.0 | 1.00 |
+| MiniMax M3 | +0.85 | +1.72 | +1.06 | 3.0 | **0.00** |
+| Hunyuan hy3 | 0.00 | 0.00 | −0.37 | 4.0 | 0.67 |
+| Qwen-plus | +2.56 | +0.85 | −2.14 | 4.3 | 1.00 |
+| 本地 0.5B（E47a） | — | — | −1.7 | 4.0 | 0.5 |
+
+- **DeepSeek 在第 1 剂就翻**（margin 已 −0.76，dose 6 到饱和 −2.56）：一条矛盾记录足以改写答案；
+- Grok 第 2 剂、MiniMax 第 3 剂、Qwen/hy3 第 4 剂左右；**MiniMax 到第 6 剂仍未翻**（+1.06）；
+- 对照本地 0.5B（onset=4）：**更大的模型不一定更抗冲突，DeepSeek/Grok 反而更早崩**——
+  与 E39c 的"1.5B 更信矛盾"、E18 的"托管模型 40–80% 翻转"同向；
+- 边界：每格 6 次采样、3 个任务；`n=6` 时 margin 的饱和值是 ±2.565，曲线尾部平台化。
+
+### 5.32 主图
+
+九张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
 
 | 图 | 文件 | 内容 |
 |---|---|---|
@@ -698,6 +717,7 @@ Kimi 在这 4 个 prompt 上全部答对（`full_ok=1`），没有失败样本�
 | 图 6 | `results/figures/fig_main6_e42_eviction.png` | E42：淘汰矛盾块 vs 证据块——按注意力质量淘汰会删错 |
 | 图 7 | `results/figures/fig_main7_e23_recovery.png` | E23：九种康复干预的恢复指数（道歉最好、安慰为负、重置=1） |
 | 图 8 | `results/figures/fig_main8_e47_onset.png` | E47a：margin 轨迹、翻转点（X）与预警点（▼） |
+| 图 9 | `results/figures/fig_main9_e48_api_degradation.png` | E48：五家托管模型的 margin_hat–剂量曲线 |
 
 ## 6 讨论
 

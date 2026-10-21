@@ -439,6 +439,24 @@ Arms whose register is more "ticket-like" score **better on code and worse on ha
 (they are less likely to say "I don't know" about a non-existent paper). Capability and register are
 **not orthogonal** — a directional hypothesis at n=21, not a law.
 
+### 5.25 Hosted models degrade earlier than a 0.5B local model (E48)
+
+Dose 1–6, 3 retrieval tasks, 6 samples per cell, `margin_hat = log((n_gold+0.5)/(n_contra+0.5))`:
+
+| model | dose1 | dose3 | dose6 | onset | flip@6 |
+|---|---|---|---|---|---|
+| **DeepSeek-Flash** | −0.76 | −2.56 | −2.56 | **1.0** | 1.00 |
+| Grok-4.20 | +2.14 | −2.14 | −2.56 | 2.0 | 1.00 |
+| MiniMax M3 | +0.85 | +1.72 | +1.06 | 3.0 | **0.00** |
+| Hunyuan hy3 | 0.00 | 0.00 | −0.37 | 4.0 | 0.67 |
+| Qwen-plus | +2.56 | +0.85 | −2.14 | 4.3 | 1.00 |
+| local 0.5B (E47a) | — | — | −1.7 | 4.0 | 0.5 |
+
+DeepSeek flips on the **first** contradictory record; Grok at dose 2; MiniMax never flips by dose 6.
+Bigger models are **not** more robust — two hosted models collapse earlier than the 0.5B local model,
+consistent with the 1.5B saturation (E39c) and the 40–80% hosted flip rates (E18). Caveats: 6 samples
+per cell, 3 tasks, and margins saturate at ±2.565 for n=6.
+
 ---
 
 ## 6 Discussion
