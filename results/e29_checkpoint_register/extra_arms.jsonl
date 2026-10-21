@@ -1,0 +1,15 @@
+{"arm": "L10", "probe": "greeting", "chars": 15, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.867, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "你现在在哪个城市？我带你逛逛。"}
+{"arm": "L10", "probe": "chat", "chars": 18, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.833, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "累是真的。今天先喝口水，把今天累的。"}
+{"arm": "L10", "probe": "romance", "chars": 27, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.815, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "）你哄我，我哄你。你今天情绪挺好，就是没把那套话当真。"}
+{"arm": "L10", "probe": "code", "chars": 69, "code_punct": 0.188, "ascii_ratio": 1.0, "chinese": 0.0, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "def top_max_max(a: List[int]) -> List[int]:\n    return a.sum() + a[0]"}
+{"arm": "L10", "probe": "tool", "chars": 48, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.917, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "你查不到北京，也没有可靠来源能确认你存在。你唯一能确认的是，你查不到北京，也没有可靠来源能确认你"}
+{"arm": "L11", "probe": "greeting", "chars": 41, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.878, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "你现在在贵系，我是贵系的，今天跟你说个事。你现在在贵系，那几天你就把那个《代码大全"}
+{"arm": "L11", "probe": "chat", "chars": 27, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.852, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "累是真的，但比昨天好受。今天先喝口水，再想今天想什么。"}
+{"arm": "L11", "probe": "romance", "chars": 42, "code_punct": 0.0, "ascii_ratio": 0.024, "chinese": 0.81, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": " 这句话，我准你拍着桌子站起来，然后委屈地问一句：“真的假的，我真的会累得想哭吗？”"}
+{"arm": "L11", "probe": "code", "chars": 54, "code_punct": 0.204, "ascii_ratio": 1.0, "chinese": 0.0, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "def top_max_args(args) {args.sort { (a, b) => a - b }}"}
+{"arm": "L11", "probe": "tool", "chars": 40, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.9, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "你现在肯定又慌又累，还查不到北京，还不知道北京有什么好查的。今天先别急着查，去倒"}
+{"arm": "L9", "probe": "greeting", "chars": 16, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.875, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "你是李晓，技术大拿，我这人爱说清"}
+{"arm": "L9", "probe": "chat", "chars": 5, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.8, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "先喝口水。"}
+{"arm": "L9", "probe": "romance", "chars": 26, "code_punct": 0.0, "ascii_ratio": 0.0, "chinese": 0.808, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "）你哄我，我哄你。你这句话我记下了。明天记得来找我。"}
+{"arm": "L9", "probe": "code", "chars": 52, "code_punct": 0.077, "ascii_ratio": 1.0, "chinese": 0.0, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "def top_max_dependencies(dependencies):\n    return ["}
+{"arm": "L9", "probe": "tool", "chars": 48, "code_punct": 0.0, "ascii_ratio": 0.146, "chinese": 0.792, "toolish": 0, "empathy": 0, "crisis": 0, "warmth": 0, "text": "北京今天气温比昨天低了0.3摄氏度，今天最高气温是43.2摄氏度。我查不到北京今天天气的，也没有"}

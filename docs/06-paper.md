@@ -648,21 +648,22 @@ Kimi 在这 4 个 prompt 上全部答对（`full_ok=1`），没有失败样本�
 
 ### 5.29 榜单维度与语域矩阵：能力分与"人格"不正交（E46）
 
-把本地榜单（9 维通过率）与本文语域矩阵（L1–L8 的 support/crisis/refusal/toolish/warmth）
-按 arm 对齐，算 Spearman 相关（**n=8，仅方向性**）：
+把本地榜单（9 维通过率）与本文语域矩阵（L1–L8 + N336S6 + N336S7，共 10 个 arm 的
+support/crisis/refusal/toolish/warmth）按 arm 对齐，算 Spearman 相关（**n=10，仅方向性**）：
 
 | 语域指标 | 榜单维度 | ρ |
 |---|---|---|
-| toolish | code | **+0.91** |
-| warmth | code | **+0.91** |
-| support | agent | +0.81 |
-| crisis | code | +0.79 |
-| support | safety | +0.71 |
+| toolish | code | **+0.90** |
+| warmth | code | **+0.90** |
+| support | safety | **+0.88** |
+| crisis | code | +0.70 |
+| toolish | safety | −0.61 |
+| support | code | −0.60 |
 
-- 代码得分高的臂，同时也更"工具腔/更暖"——**能力维度与语域不是正交的**；
-- `support` 与 `agent`、`safety` 同向，和 L1–L8 的"配比 → 安全人格"一致（E29b）；
-- **边界**：n=8、计数型语域指标、Spearman 相关，只能当假设；榜单里还有 34 个 arm 未做语域探针，
-  扩到 ~18 个 arm 才能谈稳定相关。
+- **代码得分高的臂更"工具腔/更暖"，而安全得分高的臂更"支持型、少工具腔"**——
+  能力维度与语域不正交；
+- 与 L1–L8 的"配比 → 安全人格"（E29b）方向一致；
+- **边界**：n=10、计数型语域指标、Spearman 相关；还需更多 arm 才能谈稳定相关。
 
 ### 5.30 主图
 

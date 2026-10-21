@@ -16,7 +16,8 @@ import urllib.request
 
 import numpy as np
 
-REG = pathlib.Path("results/e29_checkpoint_register/L1_L8_register.json")
+REG = pathlib.Path("results/e29_checkpoint_register/register_all.json")
+BOARD_NAME = {"L10": "N336S6", "L11": "N336S7", "L12": "M500L_S2"}
 OUT = pathlib.Path("results/e46_bench_register")
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -33,7 +34,12 @@ def main() -> None:
     reg = json.loads(REG.read_text(encoding="utf-8"))
     board = json.loads(urllib.request.urlopen("http://127.0.0.1:8765/bench/leaderboard", timeout=20).read().decode())
     rows = {r["arm"]: r for r in (board.get("unified") or {}).get("rows") or []}
-    arms = [a for a in sorted(reg, key=lambda s: int(s[1:])) if a in rows]
+    arms = []
+    for a in sorted(reg, key=lambda s: int(s[1:])):
+        name = BOARD_NAME.get(a, a)
+        if name in rows:
+            arms.append(a)
+    print("register arms:", arms)
     print("arms:", arms)
 
     metrics = ["support", "crisis", "refusal", "toolish", "warmth"]
@@ -42,7 +48,7 @@ def main() -> None:
     reg_vec = {
         m: [sum(v.get(m, 0) for v in reg[a].values()) for a in arms] for m in metrics
     }
-    dim_vec = {d: [rows[a]["dims"][d]["pct"] for a in arms] for d in dims}
+    dim_vec = {d: [rows[BOARD_NAME.get(a, a)]["dims"][d]["pct"] for a in arms] for d in dims}
 
     table = []
     for m in metrics:
