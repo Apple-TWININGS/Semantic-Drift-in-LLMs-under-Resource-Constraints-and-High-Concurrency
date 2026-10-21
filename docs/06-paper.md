@@ -134,7 +134,7 @@ Hunyuan hy3、MiniMax M3、Qwen-plus、Gemma-4-31B、GPT-OSS-120B），统一用
 **训练态实验**：336M 的 L1–L8（同一 init、不同配比）与 N336 预训练 40% 快照，
 用仓库自己的 `load_checkpoint / decode_loop` 加载。所有数字均来自 `results/SUMMARY.md`。
 
-### 4.1 实验总览（E1–E43）
+### 4.1 实验总览（E1–E45）
 
 | 组 | 实验 | 一句话结论 |
 |---|---|---|
@@ -156,6 +156,8 @@ Hunyuan hy3、MiniMax M3、Qwen-plus、Gemma-4-31B、GPT-OSS-120B），统一用
 | 部署 | E41 | q/k/v dump + fp32 参考重算：两平台注意力 JSD 相同 → 排除注意力层 |
 | 训练态 | E33-SFT | N336 SFT1 代码化（0.535）→ SFT5 收口（0.130、warmth 0.4） |
 | 部署 | E42/E42b/E43 | 按注意力质量淘汰会删证据；软降权可修；leave-one-out 可无 oracle 检测冲突源 |
+| 部署 | E43-API | 答案级检测退化（DeepSeek 0.36）；推理模型需 2048 token |
+| 小模型 | E44/E45 | 336M 在 300 题台 18.3%（瓶颈是内容）；采样估 margin 的检测率 |
 
 ## 5 结果
 
@@ -628,6 +630,8 @@ Kimi 在这 4 个 prompt 上全部答对（`full_ok=1`），没有失败样本�
 - 失败样本的回答长度中位数只有个位数——模型不是"格式写错"，而是**答不出内容**；
 - 与 SFT 表的 safety 0/24 一致：**安全与共情维度在 336M 上是零通过**，代码与格式尚可。
   这说明评测台的题对 336M **偏难**，但难度是"知识/多约束"型，不是"模板不会用"型。
+
+### 5.29 主图
 
 七张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
 
