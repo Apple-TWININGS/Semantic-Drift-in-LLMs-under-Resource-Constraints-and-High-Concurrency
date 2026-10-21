@@ -972,6 +972,22 @@ DeepSeek、4 prompt × 10 采样，`margin_hat = log((n_gold+0.5)/(n_contra+0.5)
 高剂量时分布饱和（10 次采样全落在同一错答案），去掉任一记录 Δ≈0 → 检测失效。
 纯 API 部署需 logprobs 接口或接受更低检出率。
 
+## F45 榜单能力分与语域指标不正交（E46）
+
+L1–L8 共 8 个 arm 的 Spearman 相关（n=8，方向性）：
+
+| 语域 | 维度 | ρ |
+|---|---|---|
+| toolish | code | +0.91 |
+| warmth | code | +0.91 |
+| support | agent | +0.81 |
+| crisis | code | +0.79 |
+| support | safety | +0.71 |
+
+代码分高的 arm 更"工具腔/更暖"，support 与 agent/safety 同向。
+**边界**：n=8、计数型指标；需扩到更多 arm 才能谈稳定相关。
+附：榜单外部校验——N336S5 统一卷 14.8（strict）/16.4（维度等权），与本文 60 题抽样 18.3% 同量级。
+
 ## 与 v1 的关系（哪些结论被修正）
 
 | v1 的说法 | v2 的修正 | 依据 |
