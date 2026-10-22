@@ -17,7 +17,9 @@ platforms (CPU, A800, Ascend 910B3), we obtain six results:
 1. **The channel and the layer matter more than the error magnitude.** Quantizing only K gives
    JSD 0.663 vs 0.304 for only V; the first third of layers 0.585 vs 0.294 for the last third. A
    regression on error magnitude and cross-position coherence explains only R²=0.099.
-2. **Neutral context dilution almost never flips the answer** (0 flips in 355 dose interventions);
+2. **Neutral context dilution almost never flips the answer in a single turn** (0 flips in 355
+   dose interventions); feeding the model's own wrong answer back across turns instead drops
+   accuracy to 0.25 (§5.9) — the two mechanisms differ;
    the v1 claim that "noise flips answers" came from a design flaw (bare questions without evidence).
 3. **Contradiction is the main cause** (14% vs 1% for neutral), yet attention to the evidence is
    *higher* under contradiction — the failure is in conflict resolution, not retrieval. What decides
@@ -400,10 +402,21 @@ Qwen2.5-0.5B, 24 prompts, `q·k` perturbed before softmax:
 | Ascend 910B3 (bf16) | −0.664 | 0.458 | 7/24 |
 | A800 (bf16) | −0.450 | 0.417 | 4/24 |
 
-fp16 truncation of K changes **0/24** answers on all three platforms. dtype explains only ~28% of the
+fp16 truncation of K changes **0/24** answers on all three platforms.
+
+Two kinds of "dilution" must be separated (avoiding an apparent conflict with §5.9):
+**single-turn dilution** (the 355 interventions in §5.2) adds neutral/similar noise within one turn
+and almost never flips the answer; **multi-turn history dilution** (§5.9) feeds the model its own
+previous wrong answer back, which changes the decision input itself and can drop accuracy from 0.83
+to 0.25. The mechanisms differ: one changes information density, the other changes the input. dtype explains only ~28% of the
 A800 gap; q/k int8 relative errors are identical (0.0217/0.0142 vs 0.0220/0.0145), and attention JSD
-after int8 is identical (0.01002 vs 0.01006), so the residual is kernel-level (softmax/logits) and is
-left **open**. The A800's smaller effect is partly a ceiling (baseline already flips 6/24).
+after int8 is identical (0.01002 vs 0.01006), so the residual is kernel-level (softmax/logits).
+
+We state this as a named **open problem**: feed the same q/k/v into a CPU reference softmax and into
+the A800 fused-softmax kernel, then replace one component at a time (reduction order, accumulate
+dtype, exp implementation) to bisect whether the difference comes from **reduction order** or the
+**kernel implementation**. That is a systems paper in itself; we leave it open rather than
+speculating. The A800's smaller effect is partly a ceiling (baseline already flips 6/24).
 
 ### 5.22 Small-model reality check
 
