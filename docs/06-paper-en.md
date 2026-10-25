@@ -436,6 +436,25 @@ dtype, exp implementation) to bisect whether the difference comes from **reducti
 **kernel implementation**. That is a systems paper in itself; we leave it open rather than
 speculating. The A800's smaller effect is partly a ceiling (baseline already flips 6/24).
 
+### 5.21b The int8-attention penalty vanishes with scale (E50)
+
+To address the "0.5B-only" precision limitation we ran a 2×2 aligned experiment on an A800 with the
+same patch (per-tensor symmetric int8 on q and k before softmax), keeping only prompts the model
+answers correctly at baseline:
+
+| model | prompt set | n | int8_qk shift | int8_kv shift | answers changed |
+|---|---|---|---|---|---|
+| Qwen2.5-0.5B | e39a (24) | 18 | **−0.271** | +0.087 | 3 |
+| Qwen2.5-0.5B | new30 | 26 | **−0.368** | −0.156 | 3 |
+| Qwen1.5-1.8B | e39a (24) | 18 | +0.015 | −0.005 | **0** |
+| Qwen1.5-1.8B | new30 | 12 | +0.004 | +0.026 | **0** |
+
+At 0.5B int8 attention does clear damage (−0.27…−0.37, 3 flips); at 1.8B the damage is essentially
+zero (0 flips) with identical quantization and prompts. fp16 changes nothing in all four cells.
+Boundaries: different families (Qwen2.5-0.5B vs Qwen1.5-1.8B), per-tensor quantization (coarser than
+per-head), n=12–26. The honest reading is that **the int8 red line is a small-model red line**, not a
+universal law.
+
 ### 5.22 Small-model reality check
 
 336M SFT5 on a 60-item sample of a 300-item bench: **11/60 = 0.183** [0.106, 0.299].
