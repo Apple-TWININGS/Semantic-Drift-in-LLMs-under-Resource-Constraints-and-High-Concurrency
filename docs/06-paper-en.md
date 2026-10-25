@@ -529,7 +529,9 @@ more than swapping in a larger model.
 - **Hardware**: single A800 and single Ascend 910B3; no multi-GPU/tensor-parallel tests.
 - **Models**: closed-weight GPT/Gemini/Claude were region-blocked from this network; open-weight
   siblings proxy the family comparison. Doubao was not integrated.
-- **Register metrics**: 30-token, single-sample, bag-of-words proxies; the flush dose is unstable
+- **Register metrics (pilot)**: 30-token, single-sample, bag-of-words proxies, 3–12 instances per
+  family. They support the qualitative claim that register is an independent layer, but they are
+  **not a main claim** and are not used for precise cross-arm ranking; the flush dose is unstable
   across serving platforms (0 vs 0.144) and is reported as a weak signal.
 - **Training state**: only L1–L8, the pretrain-40% snapshot and SFT stages; strong-code 336M/500M runs
   are still ongoing.
