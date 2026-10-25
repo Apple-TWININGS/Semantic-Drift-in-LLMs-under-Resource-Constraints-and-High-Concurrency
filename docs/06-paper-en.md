@@ -516,21 +516,21 @@ reduction order inside the fused A800 kernel (custom CUDA) is left to a standalo
 Same patch (per-tensor symmetric int8 on q,k before softmax), same prompt sets, only
 baseline-correct prompts, on an A800:
 
-| model (Qwen2.5) | set | n | ref margin | int8_qk shift | answers changed |
-|---|---|---|---|---|---|
 | **0.5B** | e39a | 18 | 3.93 | **−0.271** | **5** |
-| 1.5B | e39a | 6 | 2.12 | −0.135 | 0 |
-| 3B | e39a | 7 | — | +0.107 | 0 |
-| **7B** | e39a | 4 | 7.83 | **−3.062** | **0** |
+| 1.5B | e39a | 6 | 7.30 | −0.135 | 0 |
+| 3B | e39a | 7 | 9.02 | +0.107 | 0 |
+| 7B | e39a | 4 | 9.64 | −3.062 | 0 |
+| **14B** | e39a | 9 | 11.37 | +0.549 | **0** |
 | **0.5B** | new30 | 26 | 3.35 | **−0.368** | **6** |
-| 1.5B | new30 | 7 | — | −0.875 | 0 |
-| 3B | new30 | 7 | — | +0.357 | 0 |
-| **7B** | new30 | 7 | 9.21 | **−1.473** | **0** |
+| 1.5B | new30 | 7 | 7.79 | −0.875 | 0 |
+| 3B | new30 | 7 | 10.05 | +0.357 | 0 |
+| 7B | new30 | 7 | 10.55 | −1.473 | 0 |
+| **14B** | new30 | 7 | 19.37 | +0.071 | **1** |
 
-Flips appear **only at 0.5B** (5–6 answers changed); 1.5B/3B/7B change none. But the **absolute
-margin shift does not shrink** — 7B shows −3.06/−1.47, an order of magnitude larger than 0.5B's
-−0.27/−0.37. The reason 7B does not flip is **margin headroom**: its baseline margin is 7.8–9.2
-versus 3.3–3.9 at 0.5B. A plausible mechanism: per-tensor int8 scaling is dominated by outlier
+Flips are concentrated at 0.5B (5–6 answers changed); 1.5B/3B/7B change none while **14B changes
+one** — the curve is not monotone. The absolute margin shift is also non-monotone (0.5B −0.27/−0.37,
+7B −3.06/−1.47, 14B +0.07/+0.55). What grows is **margin headroom** (3.9 at 0.5B → 19.4 at 14B),
+which is why most larger models absorb the perturbation. A plausible mechanism: per-tensor int8 scaling is dominated by outlier
 channels, so wider d_model crushes small values harder, while larger models simultaneously have more
 logit headroom — two opposing forces.
 

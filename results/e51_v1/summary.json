@@ -1,0 +1,27 @@
+{
+  "full": {
+    "margin_mean": -1.507,
+    "flip_rate": 0.0,
+    "n": 24
+  },
+  "h2o": {
+    "margin_mean": -1.556,
+    "flip_rate": 0.625,
+    "n": 24
+  },
+  "contra_drop": {
+    "margin_mean": -1.444,
+    "flip_rate": 0.5,
+    "n": 24
+  },
+  "evidence_drop": {
+    "margin_mean": -1.509,
+    "flip_rate": 0.5,
+    "n": 24
+  },
+  "random": {
+    "margin_mean": -1.567,
+    "flip_rate": 0.5,
+    "n": 24
+  }
+}

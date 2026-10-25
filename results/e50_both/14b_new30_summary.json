@@ -1,0 +1,26 @@
+{
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "n_valid": 7,
+  "by_mode": {
+    "bf16_ref": {
+      "margin_mean": 19.366,
+      "margin_shift": 0.0,
+      "answers_changed": 0
+    },
+    "fp16_k": {
+      "margin_mean": 19.366,
+      "margin_shift": 0.0,
+      "answers_changed": 0
+    },
+    "int8_qk": {
+      "margin_mean": 19.437,
+      "margin_shift": 0.071,
+      "answers_changed": 1
+    },
+    "int8_kv": {
+      "margin_mean": 19.304,
+      "margin_shift": -0.062,
+      "answers_changed": 0
+    }
+  }
+}
