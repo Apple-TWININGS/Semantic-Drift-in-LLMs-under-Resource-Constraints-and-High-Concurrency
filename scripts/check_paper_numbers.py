@@ -111,6 +111,36 @@ r45 = jl("e45_sampling/deepseek.jsonl")
 claim("E45 Top-1", 2, sum(r["top1_hit"] for r in r45), 0.001)
 claim("E45 AUC", 0.719, round(statistics.mean(r["auc"] for r in r45 if r["auc"] is not None), 3), 0.01)
 
+
+# E47a
+e47 = js("e47_onset/summary.json")
+claim("E47a onset", 4.0, e47["onset_mean"], 0.01)
+claim("E47a window", 2.0, e47["warning_window_mean"], 0.01)
+claim("E47a AUC", 0.966, e47["predictive_auc_d_to_d1"], 0.01)
+
+# E48（七家 onset）
+E48 = {"deepseek": 1.0, "grok": 2.0, "minimax": 3.0, "glm": 4.0, "hy3": 4.0, "qwen": 4.3, "kimi": None}
+for name, want in E48.items():
+    d = js(f"e48_api/{name}.summary.json")
+    onsets = [v["onset"] for v in d.values() if v["onset"]]
+    got = round(sum(onsets) / len(onsets), 1) if onsets else None
+    claim(f"E48 {name} onset", want, got, 0.15)
+
+# E49
+e49 = js("e49_gpu/bisect_tf32.json")
+claim("E49 native tf32", -0.271, e49["native_shift"], 0.02)
+claim("E49 fp32ref tf32", -0.150, e49["fp32ref_shift"], 0.02)
+e49c = js("e49_cpu/bisect_fp32acc.json")
+claim("E49 cpu native", -0.560, e49c["native_shift"], 0.02)
+claim("E49 cpu fp32ref", -0.343, e49c["fp32ref_shift"], 0.02)
+
+# E50（0.5B/1.5B/1.8B）
+for tag, want in (("0p5b_e39a", -0.271), ("0p5b_new30", -0.368),
+                  ("1p5b_e39a", -0.135), ("1p5b_new30", -0.875),
+                  ("1p8b_e39a", 0.015), ("1p8b_new30", 0.004)):
+    d = js(f"e50_both/{tag}_summary.json")
+    claim(f"E50 {tag} qk", want, d["by_mode"]["int8_qk"]["margin_shift"], 0.03)
+
 bad = 0
 print(f"{'claim':<24} {'paper':>8} {'data':>9}  ok")
 for name, pv, cv, ok in rows:
