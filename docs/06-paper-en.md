@@ -489,6 +489,8 @@ answers correctly at baseline:
 | Qwen1.5-1.8B | new30 | 12 | +0.004 | +0.026 | **0** |
 | Qwen2.5-1.5B | e39a | 6 | −0.135 | −0.083 | **0** |
 | Qwen2.5-1.5B | new30 | 7 | −0.875 | +0.491 | **0** |
+| Qwen2.5-3B | e39a | 7 | +0.107 | −0.518 | **0** |
+| Qwen2.5-3B | new30 | 7 | +0.357 | +0.375 | **0** |
 
 At 0.5B int8 attention does clear damage (−0.27…−0.37, 3 flips); at 1.8B the damage is essentially
 zero (0 flips) with identical quantization and prompts. fp16 changes nothing in all four cells.
