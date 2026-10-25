@@ -1,0 +1,27 @@
+{
+  "full": {
+    "acc": 0.75,
+    "margin_mean": 2.708,
+    "n": 24
+  },
+  "h2o_doc": {
+    "acc": 0.625,
+    "margin_mean": 2.331,
+    "n": 24
+  },
+  "random_doc": {
+    "acc": 0.5,
+    "margin_mean": 0.599,
+    "n": 24
+  },
+  "contra_drop": {
+    "acc": 1.0,
+    "margin_mean": 6.793,
+    "n": 24
+  },
+  "evidence_drop": {
+    "acc": 0.0,
+    "margin_mean": -4.405,
+    "n": 24
+  }
+}

@@ -392,6 +392,21 @@ The model attends more to contradictions (0.622) than to evidence (0.345), so H2
 high-attention tokens" keeps the poison and drops the answer. Soft gating with a **known** conflict
 source (E42b) fixes all four flips at −2 logits without deleting tokens.
 
+**E51: real record-level eviction (2026-10-22, A800).** Instead of masking attention, we actually
+remove whole records from the input (keep 2 of 5; the instruction is always kept):
+
+| condition | accuracy | margin |
+|---|---|---|
+| full (all 5) | 0.75 | +2.71 |
+| **h2o_doc (keep top-2 by attention mass)** | **0.625** | **+2.33** |
+| random_doc (keep 2 at random) | 0.50 | +0.60 |
+| **contra_drop (drop contradicted records)** | **1.00** | **+6.79** |
+| **evidence_drop (drop the evidence record)** | **0.00** | **−4.41** |
+
+Dropping contradictions makes the model fully correct; dropping evidence makes it fully wrong — the
+E42 simulation is reproduced with a real implementation. Mass-ranked selection (0.625) sits between
+full (0.75) and random (0.50), confirming that **attention mass is not the right ranking criterion**.
+
 ### 5.20 Conflict detection without an oracle
 
 Leave-one-record-out, Δ = margin(without record k) − margin(all):

@@ -141,6 +141,14 @@ for tag, want in (("0p5b_e39a", -0.271), ("0p5b_new30", -0.368),
     d = js(f"e50_both/{tag}_summary.json")
     claim(f"E50 {tag} qk", want, d["by_mode"]["int8_qk"]["margin_shift"], 0.03)
 
+
+# E51
+e51 = js("e51_gpu/summary.json")
+claim("E51 full acc", 0.75, e51["full"]["acc"], 0.01)
+claim("E51 h2o_doc acc", 0.625, e51["h2o_doc"]["acc"], 0.01)
+claim("E51 contra_drop acc", 1.0, e51["contra_drop"]["acc"], 0.01)
+claim("E51 evidence_drop acc", 0.0, e51["evidence_drop"]["acc"], 0.01)
+
 bad = 0
 print(f"{'claim':<24} {'paper':>8} {'data':>9}  ok")
 for name, pv, cv, ok in rows:
