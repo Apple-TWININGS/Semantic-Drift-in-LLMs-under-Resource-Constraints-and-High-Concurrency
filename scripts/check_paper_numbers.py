@@ -139,7 +139,8 @@ for tag, want in (("0p5b_e39a", -0.271), ("0p5b_new30", -0.368),
                   ("1p5b_e39a", -0.135), ("1p5b_new30", -0.875),
                   ("1p8b_e39a", 0.015), ("1p8b_new30", 0.004),
                   ("3b_e39a", 0.107), ("3b_new30", 0.357),
-                  ("7b_e39a", -3.062), ("7b_new30", -1.473)):
+                  ("7b_e39a", -3.062), ("7b_new30", -1.473),
+                  ("14b_e39a", 0.549), ("14b_new30", 0.071)):
     d = js(f"e50_both/{tag}_summary.json")
     claim(f"E50 {tag} qk", want, d["by_mode"]["int8_qk"]["margin_shift"], 0.03)
 
