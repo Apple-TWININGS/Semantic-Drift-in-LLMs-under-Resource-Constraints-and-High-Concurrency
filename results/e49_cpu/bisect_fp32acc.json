@@ -1,0 +1,20 @@
+{
+  "native_ref": {
+    "margin_mean": 3.569,
+    "n": 20
+  },
+  "native_int8": {
+    "margin_mean": 3.009,
+    "n": 20
+  },
+  "fp32ref_ref": {
+    "margin_mean": 3.587,
+    "n": 20
+  },
+  "fp32ref_int8": {
+    "margin_mean": 3.244,
+    "n": 20
+  },
+  "native_shift": -0.56,
+  "fp32ref_shift": -0.343
+}
