@@ -345,6 +345,40 @@ def fig9_api_degradation() -> None:
     fig.savefig(OUT / "fig_main9_e48_api_degradation.png", bbox_inches="tight")
     plt.close(fig)
 
+def fig10_scale() -> None:
+    import json as _json
+    sizes = {"0p5b": 0.5, "1p5b": 1.5, "3b": 3.0, "7b": 7.0, "14b": 14.0}
+    sets = {"e39a": "e39a", "new30": "new30"}
+    data = {}
+    for tag, x in sizes.items():
+        for s in sets:
+            f = R / "e50_both" / f"{tag}_{s}_summary.json"
+            if not f.exists():
+                continue
+            d = _json.loads(f.read_text(encoding="utf-8"))
+            b = d["by_mode"]
+            chg = b["int8_qk"]["answers_changed"] + b["int8_kv"]["answers_changed"]
+            data.setdefault(s, []).append((x, chg / max(1, d["n_valid"]), b["bf16_ref"]["margin_mean"]))
+
+    fig, ax = plt.subplots(figsize=(7.4, 3.8))
+    for s, pts in data.items():
+        pts.sort()
+        xs = [p[0] for p in pts]; flips = [p[1] for p in pts]; refm = [p[2] for p in pts]
+        ax.plot(xs, flips, marker="o", ms=4, lw=1.6, label=f"int8 改答案率（{s}）")
+        ax2 = ax.twinx()
+        ax2.plot(xs, refm, marker="s", ms=3.5, lw=1.2, ls="--", alpha=0.6, label=f"ref margin（{s}）")
+    ax.set_xscale("log")
+    ax.set_xticks([0.5, 1.5, 3, 7, 14]); ax.set_xticklabels(["0.5B", "1.5B", "3B", "7B", "14B"])
+    ax.set_xlabel("模型规模（Qwen2.5 同族）")
+    ax.set_ylabel("int8 改答案率")
+    ax2.set_ylabel("基线 margin（右轴）")
+    ax.set_title("E50  int8 的翻转集中在小模型；大模型靠 margin 余量吸收", fontsize=10)
+    h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=7.5, loc="upper center", ncol=2)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_main10_e50_scale.png", bbox_inches="tight")
+    plt.close(fig)
+
 if __name__ == "__main__":
     fig1_margin()
     fig2_routing()
@@ -355,5 +389,6 @@ if __name__ == "__main__":
     fig7_recovery()
     fig8_onset()
     fig9_api_degradation()
+    fig10_scale()
     for f in sorted(OUT.glob("fig_main*.png")):
         print(f.name, f.stat().st_size // 1024, "KB")

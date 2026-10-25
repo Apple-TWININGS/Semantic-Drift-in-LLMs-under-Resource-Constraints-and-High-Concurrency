@@ -45,7 +45,7 @@ src/driftlab/        models · probe · metrics · stats · taskgen · injection
 experiments/         e1–e45: mechanism, interference, validity, register, precision, eviction, detection, bench
 experiments/gpu/     A800 runs (E25/E26/E32/E34/E35), Ascend 910B3 (E39b), GPU q/k/v dumps (E41)
 scripts/             calibrate_tasks · summarize_results · check_paper_numbers · api_compare · joint_analysis · gpu_ssh
-docs/                01–12: phenomenon · formulas · literature · protocol · findings · paper · plan · artifacts · api · gpu · rebuttal · deployment checklist
+docs/                01–12: phenomenon · formulas · literature · protocol · findings · paper · plan · artifacts · api · gpu · rebuttal · deployment checklist · 1B pre-registration
 literature/          82 verified arXiv entries
 results/             rows.jsonl (source of truth) · summary.json · figures/ · SUMMARY.md
 ```
@@ -63,6 +63,7 @@ results/             rows.jsonl (source of truth) · summary.json · figures/ ·
 | 7 | `results/figures/fig_main7_e23_recovery.png` | nine recovery interventions |
 | 8 | `results/figures/fig_main8_e47_onset.png` | where degradation starts: margin trajectory, flips (X), warnings (▼) |
 | 9 | `results/figures/fig_main9_e48_api_degradation.png` | five hosted models: margin_hat vs dose |
+| 10 | `results/figures/fig_main10_e50_scale.png` | E50: int8 answer-change rate and baseline margin from 0.5B to 14B |
 
 Regenerate all seven with `python experiments/plot_main_figures.py`.
 

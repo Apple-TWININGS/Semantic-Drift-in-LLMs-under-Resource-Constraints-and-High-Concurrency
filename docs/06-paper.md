@@ -822,7 +822,7 @@ flash 风格的 online softmax（等价于改变归约的结合顺序），并�
 
 ### 5.32 主图
 
-九张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
+十张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
 
 | 图 | 文件 | 内容 |
 |---|---|---|
@@ -835,6 +835,7 @@ flash 风格的 online softmax（等价于改变归约的结合顺序），并�
 | 图 7 | `results/figures/fig_main7_e23_recovery.png` | E23：九种康复干预的恢复指数（道歉最好、安慰为负、重置=1） |
 | 图 8 | `results/figures/fig_main8_e47_onset.png` | E47a：margin 轨迹、翻转点（X）与预警点（▼） |
 | 图 9 | `results/figures/fig_main9_e48_api_degradation.png` | E48：五家托管模型的 margin_hat–剂量曲线 |
+| 图 10 | `results/figures/fig_main10_e50_scale.png` | E50：0.5B→14B 的 int8 改答案率与基线 margin 双轴 |
 
 ## 6 讨论
 
