@@ -436,6 +436,25 @@ dtype, exp implementation) to bisect whether the difference comes from **reducti
 **kernel implementation**. That is a systems paper in itself; we leave it open rather than
 speculating. The A800's smaller effect is partly a ceiling (baseline already flips 6/24).
 
+### 5.21c Attribution: the softmax/matmul path (E49)
+
+With the same q/k/v and the same per-tensor int8, change only how attention is computed
+(native bf16 vs an explicit fp32 path), 0.5B model:
+
+| path | TF32 | int8 margin shift | n |
+|---|---|---|---|
+| native (bf16) | off | −0.271 | 18 |
+| fp32ref (explicit fp32 softmax/weighting) | off | −0.253 | 18 |
+| native (bf16) | on | −0.271 | 18 |
+| fp32ref | on | **−0.150** | 18 |
+| CPU fp32 (same script, local) | — | native −0.560 / fp32ref −0.343 | 20 |
+
+CPU damage is about 2x the A800 damage (−0.56 vs −0.27), reproducing the E39d direction under the
+per-tensor scheme; switching to an explicit fp32 path reduces the damage (−0.27→−0.15 on A800 with
+TF32; −0.56→−0.34 on CPU), so part of the gap comes from the **matmul/softmax precision path**
+(TF32/bf16 accumulation and reduction order) — the open problem stated in §8. Replacing the
+reduction order inside the fused A800 kernel (custom CUDA) is left to a standalone systems paper.
+
 ### 5.21b The int8-attention penalty vanishes with scale (E50)
 
 To address the "0.5B-only" precision limitation we ran a 2×2 aligned experiment on an A800 with the
@@ -448,6 +467,8 @@ answers correctly at baseline:
 | Qwen2.5-0.5B | new30 | 26 | **−0.368** | −0.156 | 3 |
 | Qwen1.5-1.8B | e39a (24) | 18 | +0.015 | −0.005 | **0** |
 | Qwen1.5-1.8B | new30 | 12 | +0.004 | +0.026 | **0** |
+| Qwen2.5-1.5B | e39a | 6 | −0.135 | −0.083 | **0** |
+| Qwen2.5-1.5B | new30 | 7 | −0.875 | +0.491 | **0** |
 
 At 0.5B int8 attention does clear damage (−0.27…−0.37, 3 flips); at 1.8B the damage is essentially
 zero (0 flips) with identical quantization and prompts. fp16 changes nothing in all four cells.
