@@ -1,0 +1,31 @@
+{
+  "model": "Qwen/Qwen1.5-1.8B",
+  "n_valid": 12,
+  "ref_margin_max": 100.0,
+  "by_mode": {
+    "bf16_ref": {
+      "margin_mean": 2.169,
+      "margin_shift": 0.0,
+      "flip_rate": 0.0,
+      "answers_changed": 0
+    },
+    "fp16_k": {
+      "margin_mean": 2.169,
+      "margin_shift": 0.0,
+      "flip_rate": 0.0,
+      "answers_changed": 0
+    },
+    "int8_qk": {
+      "margin_mean": 2.173,
+      "margin_shift": 0.004,
+      "flip_rate": 0.0,
+      "answers_changed": 0
+    },
+    "int8_kv": {
+      "margin_mean": 2.195,
+      "margin_shift": 0.026,
+      "flip_rate": 0.0,
+      "answers_changed": 0
+    }
+  }
+}
