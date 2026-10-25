@@ -451,6 +451,27 @@ dtype, exp implementation) to bisect whether the difference comes from **reducti
 **kernel implementation**. That is a systems paper in itself; we leave it open rather than
 speculating. The A800's smaller effect is partly a ceiling (baseline already flips 6/24).
 
+**E49c: reduction order and exp implementation (2026-10-22).** We implement flash-style online
+softmax explicitly in PyTorch with chunking (i.e. changing the association order), and switch
+accumulate precision and exp/exp2. Fixed 24-prompt paired comparison:
+
+| config | ref margin | int8 margin | shift |
+|---|---|---|---|
+| fp32 acc / chunk 32 / exp2 | 2.672 | 2.461 | **−0.211** |
+| fp32 acc / chunk 128 / exp2 | 2.664 | 2.523 | **−0.141** |
+| fp32 acc / chunk 1024 / exp2 | 2.695 | 2.549 | **−0.146** |
+| fp32 acc / chunk 128 / exp | 2.638 | 2.383 | −0.255 |
+| bf16 acc / chunk 32 / exp2 | 2.779 | 2.560 | −0.219 |
+| bf16 acc / chunk 128 / exp2 | 2.839 | 2.495 | −0.344 |
+| bf16 acc / chunk 128 / exp | 2.664 | 2.341 | −0.323 |
+| bf16 acc / chunk 1024 / exp | 2.740 | 2.234 | **−0.505** |
+
+Accumulate precision and exp implementation each move the int8 damage by 0.1–0.4 — **the same order
+as the CPU/A800 gap (≈0.29)**. exp2 yields smaller damage than exp; bf16 accumulation is less stable;
+chunk size (32/128/1024) has no monotone effect, so **reduction order per se is not the main factor**.
+The open problem should therefore be stated as **implementation-level numerics** (accumulation, exp
+approximation, outlier handling), not "a particular reduction order".
+
 ### 5.21d Swapping the attention backend: eager vs sdpa (E49b)
 
 Without writing CUDA we can still probe the kernel layer: hook the q_proj/k_proj outputs with

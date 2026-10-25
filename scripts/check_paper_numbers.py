@@ -151,6 +151,18 @@ claim("E51 h2o_doc acc", 0.625, e51["h2o_doc"]["acc"], 0.01)
 claim("E51 contra_drop acc", 1.0, e51["contra_drop"]["acc"], 0.01)
 claim("E51 evidence_drop acc", 0.0, e51["evidence_drop"]["acc"], 0.01)
 
+
+# E49c（配对后，全 24 题）
+_d49 = json.loads(pathlib.Path("results/e49c/c128_fp32_exp2_none.json").read_text(encoding="utf-8"))
+_cfg = {}
+for _f in pathlib.Path("results/e49c").glob("c*.json"):
+    _d = json.loads(_f.read_text(encoding="utf-8"))
+    _cfg[_f.stem] = {r["id"]: r["margin"] for r in _d["rows"]}
+_ids = sorted(set.intersection(*[set(v) for v in _cfg.values()]))
+_mean = lambda tag: sum(_cfg[tag][i] for i in _ids) / len(_ids)
+claim("E49c c128 fp32 exp2", -0.141, round(_mean("c128_fp32_exp2_int8") - _mean("c128_fp32_exp2_none"), 3), 0.05)
+claim("E49c c1024 bf16 exp", -0.505, round(_mean("c1024_bf16_exp_int8") - _mean("c1024_bf16_exp_none"), 3), 0.05)
+
 bad = 0
 print(f"{'claim':<24} {'paper':>8} {'data':>9}  ok")
 for name, pv, cv, ok in rows:

@@ -1035,6 +1035,20 @@ per-tensor int8 在更宽的 d_model 上被离群通道主导，小值被压得�
 **结论**：红线是"小模型/低 margin"情形，不是"大模型免疫"。
 边界：7B 的 n=4–7；per-tensor 比 per-head 粗；1.8B 属不同族。
 
+## F49c 归约顺序不是主因，累加/exp 精度才是（E49c）
+
+24 题配对，分块 online-softmax：
+
+| 配置 | shift |
+|---|---|
+| fp32 acc / chunk 128 / exp2 | **−0.141** |
+| fp32 acc / chunk 32 / exp2 | −0.211 |
+| fp32 acc / chunk 128 / exp | −0.255 |
+| bf16 acc / chunk 1024 / exp | **−0.505** |
+
+累加精度与 exp 实现各移动 0.1–0.4（与 CPU/A800 差距 ≈0.29 同量级）；chunk 大小无单调影响。
+open problem 表述改为"实现级数值路径"，排除"归约顺序"这个单一解释。
+
 ## F49b 换后端影响很小，累加精度才是关键（E49b）
 
 固定 18 题配对：eager/int8 shift +0.594、sdpa/int8 +0.465（差约 0.13）；ref 差仅 −0.021。
