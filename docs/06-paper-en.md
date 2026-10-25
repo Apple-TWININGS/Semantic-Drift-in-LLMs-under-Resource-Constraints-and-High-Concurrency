@@ -436,6 +436,26 @@ dtype, exp implementation) to bisect whether the difference comes from **reducti
 **kernel implementation**. That is a systems paper in itself; we leave it open rather than
 speculating. The A800's smaller effect is partly a ceiling (baseline already flips 6/24).
 
+### 5.21d Swapping the attention backend: eager vs sdpa (E49b)
+
+Without writing CUDA we can still probe the kernel layer: hook the q_proj/k_proj outputs with
+per-tensor int8 and let different backends compute attention. On a fixed set of 18 baseline-correct
+prompts (paired comparison):
+
+| backend / quant | margin | shift vs eager-ref | answers changed |
+|---|---|---|---|
+| eager / none | 3.931 | 0.000 | 0 |
+| **eager / int8** | 4.524 | **+0.594** | 1 |
+| sdpa / none | 3.910 | −0.021 | 0 |
+| **sdpa / int8** | 4.396 | **+0.465** | 2 |
+
+Swapping the backend changes almost nothing (ref −0.021; int8 shift differs by ~0.13). This probe
+quantizes at a different point than E49 (q_proj/k_proj output, before rotary), so the sign differs
+(+0.5 vs −0.27) and cross-experiment magnitudes are not comparable. Combined with E49, the evidence
+points to **accumulation precision** (TF32 on/off moves the shift from −0.27 to −0.15) rather than the
+choice of eager vs sdpa. Going further means replacing the reduction order inside the kernel
+(custom CUDA/Triton), which we leave out of scope.
+
 ### 5.21c Attribution: the softmax/matmul path (E49)
 
 With the same q/k/v and the same per-tensor int8, change only how attention is computed

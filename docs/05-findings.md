@@ -1021,6 +1021,12 @@ DeepSeek、4 prompt × 10 采样，`margin_hat = log((n_gold+0.5)/(n_contra+0.5)
 fp16 四组全部 0 偏移、0 改答案。结论：**int8 红线是小模型红线**，不是普适规律。
 边界：不同族（Qwen2.5 vs Qwen1.5）、per-tensor 量化、n=12–26。
 
+## F49b 换后端影响很小，累加精度才是关键（E49b）
+
+固定 18 题配对：eager/int8 shift +0.594、sdpa/int8 +0.465（差约 0.13）；ref 差仅 −0.021。
+结合 E49（TF32 开关让位移 −0.27→−0.15）：**是累加精度，不是选哪个 kernel**。
+未做：替换 kernel 内部 reduce 顺序（自定义 CUDA/Triton）。
+
 ## F49 残余差异归因：softmax/matmul 精度路径（E49）
 
 | 路径 | tf32 | int8 偏移 |
