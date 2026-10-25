@@ -29,10 +29,10 @@ find where it breaks.
 |---|---|---|
 | 1 | **The channel matters more than the magnitude** | quantizing only K: JSD 0.663 vs only V: 0.304; early third of layers 0.585 vs late third 0.294; error magnitude + coherence explain only R²=0.099 |
 | 2 | **Neutral context dilution almost never flips** | 0 flips in 355 interventions; contradiction flips 14% |
-| 3 | **Contradiction is the killer, and the mechanism is margin** | dose 1→4: margin +4.60 → −0.67; margin sign predicts flip 24/24, AUC 1.0; attention share correlates r=−0.84 but adds nothing in a joint model (it is an upstream mediator) |
-| 4 | **Margin alone does not predict flips; conflict load does** | margin OOF AUC 0.418 (q=0.12) vs conflict load `L = w₁·kv_err_norm + w₂·n_conflict` 0.773 (q=0.002) |
-| 5 | **fp16 is harmless; int8 attention is the red line** | fp16 K: 0/24 answers changed on CPU/A800/Ascend; int8 q·k: margin −0.45…−0.88, 4–8/24 answers changed, on all three platforms |
-| 6 | **"Domestic hardware is fragile" is false** | Ascend 910B3 int8 shift −0.664 ≈ CPU −0.875; A800 mildest at −0.450; dtype explains ~28% of the gap, the rest is kernel-level (open) |
+| 3 | **Margin explains a flip that happened — and fails to predict one that has not** | dose 1→4: margin +4.60 → −0.67; every flip sits at margin<0 (sign 24/24, AUC 1.0); but held-out prediction of flips: margin OOF AUC 0.418 (q=0.12) vs conflict load `L = w₁·kv_err_norm + w₂·n_conflict` 0.773 (q=0.002). *Explanation* and *prediction* are different tasks — the paper's central tension |
+| 4 | **Conflict load is the deployable signal, with its boundary stated up front** | leave-one-record-out detector Top-1 21/24, AUC 0.944; soft gating cuts flips 4/24→1/24; **needs logits** — answer-only APIs degrade to 0.36, sampling only partially recovers (2/4, AUC 0.719) |
+| 5 | **fp16 is harmless; int8 attention is the red line (0.5B controlled evidence)** | fp16 K: 0/24 answers changed on CPU/A800/Ascend; int8 q·k: margin −0.45…−0.88, 4–8/24 answers changed; 1.5B saturated the task set and could not be used for this comparison |
+| 6 | **The int8 effect is directionally consistent across hardware; its magnitude differs** | CPU −0.875, Ascend 910B3 −0.664, A800 −0.450 int8 margin shift; dtype explains only ~28% of the A800 gap, the rest is a kernel-level open problem (softmax/reduction order) |
 | 7 | **KV eviction ranked by attention mass deletes the evidence** | evict contradicted block → flip 0.08; evict evidence block → flip 1.00; the model attends *more* to contradictions (0.622) than to evidence (0.345) |
 | 8 | **Conflict sources are detectable without an oracle — at margin level** | leave-one-record-out: Top-1 21/24, AUC 0.944, detector+gating flips 4/24→1/24; answer-only APIs degrade to 0.36 |
 | 9 | **Register hardens under agent framing; recovery is vendor-specific** | 10 models: structured output 0.086–0.185, warmth → 0; "switch back" leaves 5 sticky vs 5 recovered |

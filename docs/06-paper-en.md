@@ -9,71 +9,89 @@
 
 ## Abstract
 
-We study **semantic drift** in large language models: the measurable shift of the next-token
-distribution relative to a reference condition, with weights and intent held almost fixed. Across
-600+ controlled interventions on Qwen2.5-0.5B/1.5B/14B, 10 hosted models, and three hardware
-platforms (CPU, A800, Ascend 910B3), we obtain six results:
+**Phenomenon.** Semantic drift is the measurable shift of a model's next-token distribution
+relative to a reference condition, with weights and intent held almost fixed. Across 600+
+controlled interventions on Qwen2.5-0.5B/1.5B/14B, 10 hosted models, and three platforms
+(CPU, A800, Ascend 910B3), we measure candidate-restricted JSD, margin, and accuracy.
 
-1. **The channel and the layer matter more than the error magnitude.** Quantizing only K gives
-   JSD 0.663 vs 0.304 for only V; the first third of layers 0.585 vs 0.294 for the last third. A
-   regression on error magnitude and cross-position coherence explains only R²=0.099.
-2. **Neutral context dilution almost never flips the answer in a single turn** (0 flips in 355
-   dose interventions); feeding the model's own wrong answer back across turns instead drops
-   accuracy to 0.25 (§5.9) — the two mechanisms differ;
-   the v1 claim that "noise flips answers" came from a design flaw (bare questions without evidence).
-3. **Contradiction is the main cause** (14% vs 1% for neutral), yet attention to the evidence is
-   *higher* under contradiction — the failure is in conflict resolution, not retrieval. What decides
-   a flip is the **sign of the margin** between the gold answer and the contradicted value
-   (24/24 sign agreement, AUC 1.0). Attention share correlates with margin at r=−0.84 but has
-   coefficient ≈0 in a joint model: it is an upstream mediator.
-4. **Only one thing reliably restores the answer: a clean reset** (recovery index 1.000); reducing
-   context load gives 0.475, apology 0.305, jokes 0.300, **comfort −0.018**, and lowering
-   temperature does nothing (p_gold 0.275→0.330, argmax still wrong).
-5. **The GPU/low-precision validity boundary.** Batch size, fp16↔bf16, eager↔sdpa and padding
-   direction change logits (max|Δ|≤2.75) but flip **0/8** answers on 0.5B/1.5B/14B, and 0/12 on a
-   deliberately low-margin subset. Real int8 kernels are **not** universally lossless (bnb int8 keeps
-   4/8 on 1.5B); int4 weight-only is where real damage appears. In MoE models routing drifts before
-   answers do (OLMoE 0.993, DeepSeek-V2-Lite 0.987, 0/8 flips).
-6. **Register is an independent axis.** Agent framing compresses chat voice into ticket voice
-   (structured punctuation 0.086–0.185 across ten models, warmth → 0), but whether a "switch back to
-   chat" instruction restores it is a **vendor property** (5 sticky / 5 recovered); training mixture
-   (L1–L8) and SFT stages push the model toward distinct "safety personas". Agent framing buys no
-   robustness (MiniMax improves 0.333→0.833 while DeepSeek degrades 0.5→0.333), and MBTI-style
-   personality changes with the system prompt (6/8 models change type).
+**Mechanistic intuition.** Contradictory evidence is the main flip driver (14% vs 1% for neutral):
+as the contradiction dose goes from 1 to 4, the margin between the gold answer and the contradicted
+value falls monotonically from +4.60 to −0.67, and **every flip happens while the margin is
+negative** (sign agreement 24/24, AUC 1.0). Within the condition "a flip has occurred", margin is a
+near-perfect explanatory variable — which is where the *illusion of attention* comes from: attention
+share correlates with margin (r=−0.84) but has coefficient ≈0 in a joint model; it is an upstream
+mediator.
 
-We retain a **two-layer model** (drift continuous, flipping thresholded) and extend it to three
-loci — logits (dense layers), routing (MoE) and register (style) — where the common structure is
-**some margin crossing zero**. The v1 additive formula (R²=0.373, 33% per-task sign agreement) is
-falsified. Cross-model replication is **partial**: the channel claim holds on two Qwen-family models
-and reverses on SmolLM2-135M; R1-Distill is invalid (33% reference accuracy). We report these
-failures rather than extrapolating.
+**The counter-intuitive failure.** Margin is the **concomitant state of a flip, not an observable
+predictor of it**: under zero-shot leave-one-record-out validation, margin alone predicts flips at
+OOF AUC **0.418** (below chance, q=0.12), whereas the conflict load
+`L = w1·kv_err_norm + w2·n_conflict` reaches **0.773** (q=0.002). "Explaining a flip that happened"
+and "predicting a flip that has not happened" are **two different statistical tasks** — this is the
+central tension of the paper.
 
----
+**A deployable substitute, with its boundary.** Conflict sources can be detected without an oracle
+by leave-one-record-out Δmargin (Top-1 21/24, AUC 0.944), and soft gating cuts flips from 4/24 to
+1/24 — **but it needs logits**; on answer-only APIs detection degrades to 0.36, and sampling-based
+margins only partially substitute (Top-1 2/4, AUC 0.719). On precision: truncating K to fp16 changes
+**0/24** answers on all three platforms, while **int8 attention is the red line** (margin shift
+−0.45…−0.88, 4–8/24 answers changed), with the same direction on CPU/A800/Ascend and the smallest
+effect on A800 (dtype explains only ~28%; the rest is a kernel-level open problem). We retain a
+**two-layer model** (drift continuous, flipping thresholded) and extend it to three loci — logits,
+routing, and register — whose common structure is **some margin crossing zero**. The v1 linear
+additive formula (R²=0.373, 33% per-task sign agreement) is falsified by our own data; cross-model
+replication is **partial** and failures are reported.
 
 ## 1 Introduction
 
-"Off-topic answers" are usually attributed to capability or randomness. Users actually observe
-something finer: the *tendency* of the same request changes with deployment configuration; stuffing
+"Off-topic answers" are usually attributed to capability or randomness, but what users observe is
+finer: the *tendency* of the same request changes across deployment configurations; stuffing
 retrieved logs makes the model pick the wrong value; raising `repetition_penalty` from 1.0 to 1.3
-changes `set()` into another token.
+turns `set()` into another token. The common structure is that **the model and the question are
+unchanged, the condition changed, and the output distribution shifted systematically**. Defining
+semantic drift strictly as "a measurable shift relative to a reference condition" makes it
+measurable on a laptop and falsifiable. The three phenomena we started from — the 28× KV-vs-QK gap,
+continuous attention dilution with abrupt flips, and the `−19.9·lnθ` penalty law — are **starting
+points, not results**: each is easy to observe and easy to over-generalize.
 
-The common structure is: **the model is unchanged, the question is unchanged, the condition changed,
-and the output distribution shifted systematically**. Calling this semantic drift, and defining it
-strictly as "a measurable shift relative to a reference condition", makes it measurable on a laptop
-and falsifiable.
+**The first intuition, and how our own data killed it.** The natural hypothesis is linear
+additivity: drift ≈ precision term + noise term + repetition term. Fitting that v1 formula on a
+controlled grid gives R²=0.373 and a per-task sign agreement of 33% — it predicts the *direction*
+wrong. We therefore turned to structure: at the same 4-bit budget, quantizing only K yields DS 0.663
+vs 0.304 for only V; the first third of layers 0.585 vs the last third 0.294. *Which channel and
+which layer* the error enters replaces *how large* it is as the first-layer explanatory variable.
 
-We do not claim that "LLMs drift" (too easy to observe). We ask:
+**Margin explains a flip that happened, but cannot predict one that has not.** Across contradiction
+doses 1→4, margin falls monotonically from +4.60 to −0.67 and every flip lies in margin<0
+(24/24, AUC 1.0). Yet as a predictive feature under held-out validation, margin scores OOF AUC
+0.418 — below chance. This is not a contradiction: **an explanatory variable answers "why did this
+one flip", a predictive variable answers "which ones will flip next"**. The former can be nearly
+perfect; the latter needs an observable load quantity (conflict count, KV error norm) rather than
+the concomitant state of the outcome. Conflating the two is a common misreading in this area.
 
-- **Q1** — Which conditions amplify a small perturbation into a visible answer change?
-- **Q2** — Why do some interventions produce large distributional drift without hurting accuracy,
-  while others flip the answer with a much smaller perturbation?
-- **Q3** — Can we predict when a task starts to fail, and verify the prediction?
+**From mechanism to a deployable signal — with its boundary stated up front.** The conflict load
+`L = w1·kv_err_norm + w2·n_conflict` reaches OOF AUC 0.773 (q=0.002) and directly supports
+detection: leave-one-record-out Δmargin identifies conflict sources (Top-1 21/24, AUC 0.944), and
+soft gating cuts flips from 4/24 to 1/24. **Detection needs logits**: on answer-only APIs the rate
+degrades to 0.36 and sampling only partially recovers it (Top-1 2/4, AUC 0.719). We state this
+boundary here rather than hiding it in limitations.
 
-The empirical answers are: **Q1 → channel and layer, not magnitude**; **Q2 → two layers, with the
-margin sign as the decision variable**; **Q3 → partially**: a conflict-load model reaches OOF
-AUC 0.773 (q=0.002) while margin alone does not (0.418, q=0.12).
+**Contributions.** (each with its boundary)
 
----
+1. **A controlled, number-by-number reproducible framework**: 45 experiments and 600+ interventions,
+   with `results/` as the single source of truth and `scripts/check_paper_numbers.py` re-deriving
+   every paper number (39/39 currently consistent).
+2. **Two negative results**: the v1 linear additive formula is falsified (R²=0.373, 33% sign
+   agreement), and the generalizable predictiveness of margin is falsified (OOF AUC 0.418). We treat
+   these as contributions, not footnotes: the field's intuition that "margin matters" needs to be
+   split into *explanation* and *prediction*.
+3. **Conflict load as a deployable flip predictor**: OOF AUC 0.773, with a detector (Top-1 21/24,
+   AUC 0.944) and soft gating (flips 4/24→1/24), and an explicit statement of when it fails
+   (0.36 on logit-free APIs).
+4. **Cross-hardware precision experiments (0.5B controlled evidence)**: fp16 truncation of K changes
+   0/24 answers on all three platforms, while int8 attention is the red line (−0.45…−0.88, 4–8/24);
+   the effect is directionally consistent on CPU/A800/Ascend with the smallest magnitude on A800
+   (dtype ~28%, the rest a kernel-level open problem). **This claim is currently controlled evidence
+   at 0.5B**; 1.5B saturated the task set and could not be used for the int8 comparison.
 
 ## 2 Related work
 
