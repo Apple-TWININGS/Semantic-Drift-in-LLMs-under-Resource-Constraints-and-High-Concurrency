@@ -541,7 +541,7 @@ Dose 1–6, 3 retrieval tasks, 6 samples per cell, `margin_hat = log((n_gold+0.5
 | local 0.5B (E47a) | — | — | −1.7 | 4.0 | 0.5 |
 
 The **old** DeepSeek-Chat flips on the first contradictory record, but the 2026-11 Flash version only at dose 4
-and V4-Pro never (E55); Grok flips at dose 2; **Kimi and MiniMax never flip by dose 6**. Bigger models are **not** more robust — two hosted models collapse earlier than the 0.5B
+and V4-Pro never (E55); Grok flips at dose 2; **Kimi, MiniMax and V4-Pro never flip by dose 6**. Bigger models are **not** more robust — two hosted models collapse earlier than the 0.5B
 local model, consistent with E39c and E18. Caveats: 4–6 samples per cell, 3 tasks, saturation at ±2.565.
 
 **Version sensitivity (E55).** A vendor version update changes the conclusion outright: the old
