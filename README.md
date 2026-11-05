@@ -46,7 +46,7 @@ find where it breaks.
 | 5 | **fp16 is harmless; int8 attention hurts where margin headroom is small** | fp16 K: 0 answers changed everywhere; int8 q·k at **0.5B**: −0.27…−0.37 shift, 5–6 answers changed; at **1.5B/3B/7B**: 0; at **14B**: 1. 7B's absolute shift is *larger* (−3.06/−1.47) and only forgiven by its 7.8–9.2 margin headroom, and 14B's headroom is 19.4 (E50, 2×2 aligned) |
 | 6 | **The int8 effect is directionally consistent across hardware; its magnitude differs** | CPU −0.875, Ascend 910B3 −0.664, A800 −0.450 int8 margin shift; dtype explains only ~28% of the A800 gap; the rest is implementation-level numerics — accumulation and exp approximation move the damage by 0.1–0.4 while reduction order does not (E49c) |
 | 7 | **KV eviction ranked by attention mass deletes the evidence** | evict contradicted block → flip 0.08; evict evidence block → flip 1.00; the model attends *more* to contradictions (0.622) than to evidence (0.345) |
-| 8 | **Conflict sources are detectable without an oracle — at margin level** | leave-one-record-out: Top-1 21/24, AUC 0.944, detector+gating flips 4/24→1/24; answer-only APIs degrade to 0.36 |
+| 8 | **Conflict sources are detectable without an oracle — at margin level** | leave-one-record-out: Top-1 21/24, AUC 0.944, detector+gating flips 4/24→1/24; answer-only APIs: 0.36 on the 2026-10 model, untestable on 2026-11 (E55) |
 | 9 | **Register hardens under agent framing; recovery is vendor-specific** | 10 models: structured output 0.086–0.185, warmth → 0; "switch back" leaves 5 sticky vs 5 recovered |
 | 10 | **Small-model reality check** | 336M SFT5 passes 11/60 (18.3%) of a 300-item bench; failures are content-driven (56/62 missing keywords), not format; safety/empathy ≈ 0 |
 | 11 | **Degradation has a measurable onset** | E47a: margin halves 2 doses before it crosses zero; onset = 4 for all flipping tasks, prediction of the next dose AUC **0.966** |
@@ -118,7 +118,8 @@ Negative results are part of the output, not a failure of it:
 - margin, the obvious candidate, **does not** predict flips;
 - the K-vs-V channel claim replicates on two Qwen-family models and **reverses** on SmolLM2-135M;
 - A800's smaller int8 effect is only ~28% explained by dtype, and the rest is **left open**;
-- the conflict detector **needs logits**; on answer-only APIs it degrades to 0.36;
+- the conflict detector **needs logits**; on answer-only APIs the 2026-10 model degrades to 0.36, while
+  the 2026-11 versions answer so many prompts correctly that detection becomes untestable (E55);
 - the int8 "red line" is a **small-model** red line: 14B still changes one answer, and margin
   headroom — not robustness — is what absorbs it.
 

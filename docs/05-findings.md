@@ -941,7 +941,9 @@ DeepSeek-Chat，12 个 prompt（答错 11 个）：
 
 | 模型/方法 | 检出率 |
 |---|---|
-| DeepSeek-Chat 单条删除（答案级） | 4/11（0.36） |
+| DeepSeek-Chat（2026-10）单条删除 | 4/11（0.36） |
+| DeepSeek-Flash（2026-11） | 1/1（仅 1 题错） |
+| DeepSeek-V4-Pro（2026-11） | 不适用（0 题错） |
 | DeepSeek-Chat 按值成组（答案级） | 0/11（0.00） |
 | GLM-5.3-Flash（4 prompt，2 条错） | 2/2（样本过小，仅方向） |
 | Kimi k2.6（8 prompt） | 8/8 全对，无失败样本 |
