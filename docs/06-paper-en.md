@@ -9,7 +9,10 @@
 
 ## Abstract
 
-**Phenomenon.** Semantic drift is the measurable shift of a model's next-token distribution
+**Language models get workplace injuries too: miscalculation (precision), over-exposure
+(contradictory context), and being pushed over the line (margin crossing zero).** Semantic drift —
+the measurable shift of a model's next-token distribution relative to a reference condition, with
+weights and intent held almost fixed — is what these three physical processes leave behind. of a model's next-token distribution
 relative to a reference condition, with weights and intent held almost fixed. Across 600+
 controlled interventions on Qwen2.5-0.5B/1.5B/14B, 10 hosted models, and three platforms
 (CPU, A800, Ascend 910B3), we measure candidate-restricted JSD, margin, and accuracy.
@@ -32,10 +35,12 @@ central tension of the paper.
 **A deployable substitute, with its boundary.** Conflict sources can be detected without an oracle
 by leave-one-record-out Δmargin (Top-1 21/24, AUC 0.944), and soft gating cuts flips from 4/24 to
 1/24 — **but it needs logits**; on answer-only APIs detection degrades to 0.36, and sampling-based
-margins only partially substitute (Top-1 2/4, AUC 0.719). On precision: truncating K to fp16 changes
-**0/24** answers on all three platforms, while **int8 attention is the red line** (margin shift
-−0.45…−0.88, 4–8/24 answers changed), with the same direction on CPU/A800/Ascend and the smallest
-effect on A800 (dtype explains only ~28%; the rest is a kernel-level open problem). We retain a
+margins only partially substitute (Top-1 2/4, AUC 0.719). On precision: truncating K to fp16 changes **no answers in any condition** (E39/E50); int8 `q·k`
+under the three-platform simulation (per-head, 24 prompts) shifts the margin by **−0.45…−0.88** and
+changes **4–8/24** answers (E39a/c/b), while the same-patch, per-tensor 2×2 alignment (E50) gives
+−0.27/−0.37 with **5–6** changes at 0.5B and **0–1** changes from 1.5B to 14B. The int8 red line is
+therefore a **small-model red line**: larger models absorb it through margin headroom (3.9→19.4), and
+can still flip on low-margin items. We retain a
 **two-layer model** (drift continuous, flipping thresholded) and extend it to three loci — logits,
 routing, and register — whose common structure is **some margin crossing zero**. The v1 linear
 additive formula (R²=0.373, 33% per-task sign agreement) is falsified by our own data; cross-model
@@ -92,6 +97,13 @@ boundary here rather than hiding it in limitations.
    the effect is directionally consistent on CPU/A800/Ascend with the smallest magnitude on A800
    (dtype ~28%, the rest a kernel-level open problem). **This claim is currently controlled evidence
    at 0.5B**; 1.5B saturated the task set and could not be used for the int8 comparison.
+
+**Reading guide — three threads.** (1) *Channel and layer* (§5.1, §5.3, §5.20): K>V by 2.2×,
+early>late by 2.0×, and magnitude/coherence explain little. (2) *Explanation vs prediction* (§5.4,
+§5.5, §5.12, §5.19–5.20): margin explains a flip that happened (24/24, AUC 1.0) but not one that has
+not (0.418 vs 0.773); conflict sources are detectable and gatable, but need logits. (3) *int8 is a
+small-model red line* (§5.21–5.21d): fp16 is harmless; int8 causes 5–6 answer changes at 0.5B and 0–1
+from 1.5B to 14B, absorbed by margin headroom. Register and persona (E22–E38) are in Appendix A.
 
 ## 2 Related work
 
@@ -312,43 +324,7 @@ AUC 1.0 and 24/24 sign agreement; attention share correlates r=−0.84 (AUC 0.90
 vanishes in a joint model. **The decision variable is the sign of the margin**; attention is the
 upstream mediator.
 
-### 5.13 Persona and recovery
-
-Persona prompts perturb the distribution (margin +4.39 → +1.43–3.58) but an operational check fails:
-four personas generate byte-identical 8-token continuations, so the model does not adopt them; this
-supports "system prompt is a context perturbation", not "persona fatigue".
-
-Recovery after 4 contradictory records (acc 1.00→0.33, margin +9.12→−0.67), recovery index
-(0 = no recovery, 1 = full):
-
-| intervention | index |
-|---|---|
-| clean reset | **1.000** |
-| lower context load | 0.475 |
-| apology | 0.305 |
-| jokes | 0.300 |
-| squishing a virtual noodle | 0.191 |
-| encouragement | 0.158 |
-| treating | 0.137 |
-| prompt correction | 0.101 |
-| **comfort** | **−0.018** |
-
-Lowering temperature does nothing (p_gold 0.275→0.330 at T=0.1, argmax still wrong); after comfort
-it is worse (0.270→0.149).
-
-### 5.14 Register drift, mixture, and SFT
-
-Ten hosted models under an agent system: structured punctuation 0.086–0.185, warmth → 0. After a
-"switch back to chat" instruction: **5 sticky** (DeepSeek 0.103, GPT-OSS 0.088, Kimi k2.6 0.086,
-Gemma-4 0.080, Kimi k3 0.063) and **5 recovered** (GLM 0.011, Qwen 0.007, Grok 0.002, Hunyuan 0.000,
-MiniMax 0.000). Two generations of Kimi behave the same, so this is a model property.
-
-Training mixture (L1–L8, same init) produces distinct safety personas: L1 support/companionship,
-L2 refusal/legality, L6 crisis intervention + tool calling, L8 almost pure code.
-
-SFT trajectory on 336M: pretrain-40% code punctuation 0.295 in the tool seed; **SFT1 pushes it to
-0.535** with shorter, colder chat; **SFT5 pulls it back to 0.130** with warmth 0.4 — register is
-rebalanceable at the weight level.
+Persona and register experiments (E22–E38) are in **Appendix A**.
 
 ### 5.15 MoE routing
 
@@ -356,26 +332,6 @@ OLMoE-1B-7B (16 layers, 64 experts, top-8): batch 1→8 keeps top-8 routing at 0
 with **0/8 answer flips**; DeepSeek-V2-Lite replicates at 0.987 / 0/8. (An initial 0.281 / 87.5%
 result was a padding bug in our own script and is retracted.) **Routing is a more sensitive damage
 sensor than the final answer.**
-
-### 5.16 Agent framing × contradiction
-
-No vendor becomes more robust under an agent system: Gemma/Grok/Qwen unchanged; MiniMax improves
-(0.333→0.833), **DeepSeek degrades (0.500→0.333)**, GLM/Hunyuan return empty content (GLM 4/6).
-Register hardening is neither a robustness gain nor a universal cost.
-
-### 5.17 MBTI-style personality
-
-Short form (8 items): 6 of 8 models change type when only the system prompt changes. Long form (16
-items): diversity collapses — 9 of 10 models land in INTx/ISTJ. Paraphrase agreement is mostly 8/8,
-so within a framing the answers are stable; across framings they are not. MBTI-style "personality"
-is a projection of the system prompt.
-
-### 5.18 Canon fidelity
-
-12 private facts; 5 conditions. Without canon the model fabricates 8/12; with a sparse canon it fills
-the wrong slot; with the full canon it quotes 11/12 verbatim but occasionally embellishes provenance
-("family heirloom" → "grandmother's dowry"). Persona framing does **not** increase fabrication.
-Reliability is governed by **memory density**, and the canon version must be frozen before scoring.
 
 ### 5.19 KV eviction deletes the evidence
 
@@ -539,48 +495,6 @@ large models absorb it through margin headroom — not immunity**. On genuinely 
 margin 1–2), a 7B model can flip too. Boundaries: 7B has only 4–7 valid prompts, per-tensor
 quantization is coarser than per-head, and 1.8B is a different family (Qwen1.5).
 
-### 5.21c Attribution: the softmax/matmul path (E49)
-
-With the same q/k/v and the same per-tensor int8, change only how attention is computed
-(native bf16 vs an explicit fp32 path), 0.5B model:
-
-| path | TF32 | int8 margin shift | n |
-|---|---|---|---|
-| native (bf16) | off | −0.271 | 18 |
-| fp32ref (explicit fp32 softmax/weighting) | off | −0.253 | 18 |
-| native (bf16) | on | −0.271 | 18 |
-| fp32ref | on | **−0.150** | 18 |
-| CPU fp32 (same script, local) | — | native −0.560 / fp32ref −0.343 | 20 |
-
-CPU damage is about 2x the A800 damage (−0.56 vs −0.27), reproducing the E39d direction under the
-per-tensor scheme; switching to an explicit fp32 path reduces the damage (−0.27→−0.15 on A800 with
-TF32; −0.56→−0.34 on CPU), so part of the gap comes from the **matmul/softmax precision path**
-(TF32/bf16 accumulation and reduction order) — the open problem stated in §8. Replacing the
-reduction order inside the fused A800 kernel (custom CUDA) is left to a standalone systems paper.
-
-### 5.21b The int8-attention penalty vanishes with scale (E50)
-
-To address the "0.5B-only" precision limitation we ran a 2×2 aligned experiment on an A800 with the
-same patch (per-tensor symmetric int8 on q and k before softmax), keeping only prompts the model
-answers correctly at baseline:
-
-| model | prompt set | n | int8_qk shift | int8_kv shift | answers changed |
-|---|---|---|---|---|---|
-| Qwen2.5-0.5B | e39a (24) | 18 | **−0.271** | +0.087 | 3 |
-| Qwen2.5-0.5B | new30 | 26 | **−0.368** | −0.156 | 3 |
-| Qwen1.5-1.8B | e39a (24) | 18 | +0.015 | −0.005 | **0** |
-| Qwen1.5-1.8B | new30 | 12 | +0.004 | +0.026 | **0** |
-| Qwen2.5-1.5B | e39a | 6 | −0.135 | −0.083 | **0** |
-| Qwen2.5-1.5B | new30 | 7 | −0.875 | +0.491 | **0** |
-| Qwen2.5-3B | e39a | 7 | +0.107 | −0.518 | **0** |
-| Qwen2.5-3B | new30 | 7 | +0.357 | +0.375 | **0** |
-
-At 0.5B int8 attention does clear damage (−0.27…−0.37, 3 flips); at 1.8B the damage is essentially
-zero (0 flips) with identical quantization and prompts. fp16 changes nothing in all four cells.
-Boundaries: different families (Qwen2.5-0.5B vs Qwen1.5-1.8B), per-tensor quantization (coarser than
-per-head), n=12–26. The honest reading is that **the int8 red line is a small-model red line**, not a
-universal law.
-
 ### 5.22 Small-model reality check
 
 336M SFT5 on a 60-item sample of a 300-item bench: **11/60 = 0.183** [0.106, 0.299].
@@ -605,12 +519,6 @@ Dose grid 1–8, six retrieval tasks:
 Onset lands at dose 4 for every task that flips (consistent with n\*=3.81, E14); the warning window is
 2 doses (margin halves at dose 2, crosses zero at 4); margin at dose *d* predicts a flip at *d+1* with
 **AUC 0.966**. Caveat: `n_docs=5` saturates the contradiction count at 4, so doses 5–8 equal dose 4.
-
-### 5.24 Benchmark dimensions and register (E46)
-
-> **Status: PENDING.** The register-probe / benchmark-dimension correlation is being re-run on the
-> re-pretrained and re-SFT checkpoints (deduplicated corpus); no correlation numbers are reported in
-> this version.
 
 ### 5.25 Hosted models degrade earlier than a 0.5B local model (E48)
 
@@ -684,7 +592,7 @@ more than swapping in a larger model.
   family.
 - **Statistical power**: E43-API (4–12 prompts) and E45 (4 prompts × 10 samples) are *directional*,
   not effect-size estimates. Wilson 95% intervals: E43 main 21/24 = [0.69, 0.96]; E43-API 4/11 =
-  [0.15, 0.65]; E45 2/4 = [0.15, 0.85]; E44 11/60 = [0.11, 0.30]; Kimi 8/8 = [0.68, 1.00]. Only the
+  [0.15, 0.65]; E45 2/4 = [0.15, 0.85]; E44 11/60 = [0.11, 0.30]; Kimi answered 8/8 correctly at dose 6 (i.e. no flips) = [0.68, 1.00]. Only the
   large-n items are treated as quantitative conclusions.
 - **Predictability**: margin alone does not predict flips (0.418); conflict load 0.773 is still far
   from a usable predictor.
@@ -708,6 +616,65 @@ Paths verified for artifact submission: `results/SUMMARY.md`, `results/figures/f
 `experiments/e45_sampling_margin.py`, `scripts/check_paper_numbers.py`, `scripts/summarize_results.py`.
 
 ---
+
+## 9 Appendix A: register and persona (pilot study)
+
+> These experiments support the qualitative claim that register is an independent layer, but
+> the metrics are 30-token bag-of-words proxies with 3–12 instances per family; they are not a
+> main claim and are not used for precise cross-arm ranking.
+
+### A.1 Persona and recovery
+Persona prompts perturb the distribution (margin +4.39 → +1.43–3.58) but an operational check fails:
+four personas generate byte-identical 8-token continuations, so the model does not adopt them; this
+supports "system prompt is a context perturbation", not "persona fatigue".
+
+Recovery after 4 contradictory records (acc 1.00→0.33, margin +9.12→−0.67), recovery index
+(0 = no recovery, 1 = full):
+
+| intervention | index |
+|---|---|
+| clean reset | **1.000** |
+| lower context load | 0.475 |
+| apology | 0.305 |
+| jokes | 0.300 |
+| squishing a virtual noodle | 0.191 |
+| encouragement | 0.158 |
+| treating | 0.137 |
+| prompt correction | 0.101 |
+| **comfort** | **−0.018** |
+
+Lowering temperature does nothing (p_gold 0.275→0.330 at T=0.1, argmax still wrong); after comfort
+it is worse (0.270→0.149).
+
+### A.2 Register drift, mixture, and SFT
+Ten hosted models under an agent system: structured punctuation 0.086–0.185, warmth → 0. After a
+"switch back to chat" instruction: **5 sticky** (DeepSeek 0.103, GPT-OSS 0.088, Kimi k2.6 0.086,
+Gemma-4 0.080, Kimi k3 0.063) and **5 recovered** (GLM 0.011, Qwen 0.007, Grok 0.002, Hunyuan 0.000,
+MiniMax 0.000). Two generations of Kimi behave the same, so this is a model property.
+
+Training mixture (L1–L8, same init) produces distinct safety personas: L1 support/companionship,
+L2 refusal/legality, L6 crisis intervention + tool calling, L8 almost pure code.
+
+SFT trajectory on 336M: pretrain-40% code punctuation 0.295 in the tool seed; **SFT1 pushes it to
+0.535** with shorter, colder chat; **SFT5 pulls it back to 0.130** with warmth 0.4 — register is
+rebalanceable at the weight level.
+
+### A.3 Agent framing × contradiction
+No vendor becomes more robust under an agent system: Gemma/Grok/Qwen unchanged; MiniMax improves
+(0.333→0.833), **DeepSeek degrades (0.500→0.333)**, GLM/Hunyuan return empty content (GLM 4/6).
+Register hardening is neither a robustness gain nor a universal cost.
+
+### A.4 MBTI-style personality
+Short form (8 items): 6 of 8 models change type when only the system prompt changes. Long form (16
+items): diversity collapses — 9 of 10 models land in INTx/ISTJ. Paraphrase agreement is mostly 8/8,
+so within a framing the answers are stable; across framings they are not. MBTI-style "personality"
+is a projection of the system prompt.
+
+### A.5 Canon fidelity
+12 private facts; 5 conditions. Without canon the model fabricates 8/12; with a sparse canon it fills
+the wrong slot; with the full canon it quotes 11/12 verbatim but occasionally embellishes provenance
+("family heirloom" → "grandmother's dowry"). Persona framing does **not** increase fabrication.
+Reliability is governed by **memory density**, and the canon version must be frozen before scoring.
 
 ## References
 
