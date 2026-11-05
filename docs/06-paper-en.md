@@ -12,8 +12,7 @@
 **Language models get workplace injuries too: miscalculation (precision), over-exposure
 (contradictory context), and being pushed over the line (margin crossing zero).** Semantic drift —
 the measurable shift of a model's next-token distribution relative to a reference condition, with
-weights and intent held almost fixed — is what these three physical processes leave behind. of a model's next-token distribution
-relative to a reference condition, with weights and intent held almost fixed. Across 600+
+weights and intent held almost fixed — is what these three physical processes leave behind. Across 600+
 controlled interventions on Qwen2.5-0.5B/1.5B/14B, 10 hosted models, and three platforms
 (CPU, A800, Ascend 910B3), we measure candidate-restricted JSD, margin, and accuracy.
 
