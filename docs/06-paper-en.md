@@ -525,7 +525,9 @@ Dose 1–6, 3 retrieval tasks, 6 samples per cell, `margin_hat = log((n_gold+0.5
 
 | model | dose1 | dose3 | dose6 | onset | flip@6 |
 |---|---|---|---|---|---|
-| **DeepSeek-Flash** | −0.76 | −2.56 | −2.56 | **1.0** | 1.00 |
+| **DeepSeek-Chat (2026-10, old)** | −0.76 | −2.56 | −2.56 | **1.0** | 1.00 |
+| **DeepSeek-Flash (2026-11, new)** | +2.51 | +2.51 | +0.63 | **4.0** | 0.17 |
+| **DeepSeek-V4-Pro (2026-11, new)** | +2.56 | +2.56 | +2.56 | **never** | 0.00 |
 | Grok-4.20 | +2.14 | −2.14 | −2.56 | 2.0 | 1.00 |
 | MiniMax M3 | +0.85 | +1.72 | +1.06 | 3.0 | **0.00** |
 | GLM-5.3-Flash | +2.11 | +0.28 | +0.00 | 4.0 | 0.67 |
@@ -537,6 +539,19 @@ Dose 1–6, 3 retrieval tasks, 6 samples per cell, `margin_hat = log((n_gold+0.5
 DeepSeek flips on the **first** contradictory record; Grok at dose 2; **Kimi and MiniMax never flip by
 dose 6**. Bigger models are **not** more robust — two hosted models collapse earlier than the 0.5B
 local model, consistent with E39c and E18. Caveats: 4–6 samples per cell, 3 tasks, saturation at ±2.565.
+
+**Version sensitivity (E55).** A vendor version update changes the conclusion outright: the old
+`deepseek-chat` flipped at dose 1 on all three tasks (onset 1.0, 18 flips); the 2026-11
+`deepseek-flash` has onset 4.0 with 1 flip in 18 cells; `deepseek-v4-pro` flips 0/18. E43-API moves
+in step: the old model was wrong on 11/12 prompts with record detection 4/11; flash is wrong on 1/12
+(1/1); v4-pro is correct on 12/12 (no failures to detect).
+
+**Protocol trap (must record).** Both new models are *reasoning* models: at `max_tokens=32` the
+thinking consumes the budget and `content` is empty (`finish_reason=length`), which reads as
+"all wrong" or "instant flip". Our first run produced exactly that artefact (a spurious onset of 1);
+only after raising the budget to ≥1024 and checking `finish_reason` did the table above appear.
+**Any API comparison must record `max_tokens` and `finish_reason`.**
+
 
 ---
 

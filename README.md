@@ -50,7 +50,7 @@ find where it breaks.
 | 9 | **Register hardens under agent framing; recovery is vendor-specific** | 10 models: structured output 0.086–0.185, warmth → 0; "switch back" leaves 5 sticky vs 5 recovered |
 | 10 | **Small-model reality check** | 336M SFT5 passes 11/60 (18.3%) of a 300-item bench; failures are content-driven (56/62 missing keywords), not format; safety/empathy ≈ 0 |
 | 11 | **Degradation has a measurable onset** | E47a: margin halves 2 doses before it crosses zero; onset = 4 for all flipping tasks, prediction of the next dose AUC **0.966** |
-| 12 | **Hosted models degrade earlier than a 0.5B local model** | E48: DeepSeek flips at dose **1**, Grok at 2, MiniMax at 3, Kimi never; bigger is not more robust |
+| 12 | **Hosted models degrade earlier than a 0.5B local model — version-dependent** | E48: DeepSeek-Chat (2026-10) flips at dose **1** (18/18), but 2026-11 DeepSeek-Flash at 4 (1/18) and V4-Pro never (0/18); Grok at 2, MiniMax at 3, Kimi never. Reasoning models need `max_tokens` ≥1024 or the answer is empty (E55) |
 | 13 | **Real record-level eviction reproduces the simulation** | E51: drop contradictions → acc 1.00 / margin +6.79; drop evidence → 0.00 / −4.41; mass-ranked keep → 0.625, between full (0.75) and random (0.50) |
 
 ## What is in the box
