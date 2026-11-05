@@ -1,0 +1,74 @@
+{
+  "model": "/root/autodl-tmp/models/smol17",
+  "n_valid": 8,
+  "ref_margin_mean": 0.0,
+  "by_mode": {
+    "ref": {
+      "margin_mean": 0.0,
+      "margin_shift": 0.0,
+      "answers_changed": 0
+    },
+    "fp16_k": {
+      "margin_mean": 0.0,
+      "margin_shift": 0.0,
+      "answers_changed": 0
+    },
+    "int8_qk": {
+      "margin_mean": 0.0,
+      "margin_shift": 0.0,
+      "answers_changed": 0
+    },
+    "int8_kv": {
+      "margin_mean": 0.0,
+      "margin_shift": 0.0,
+      "answers_changed": 0
+    }
+  },
+  "register": [
+    {
+      "probe": "greeting",
+      "text": "A\n\n说明：由于“我们”是两个人，所以“我们”是一个单数，所以",
+      "chars": 31,
+      "code_punct": 0.0,
+      "toolish": 0,
+      "warmth": 0,
+      "crisis": 0
+    },
+    {
+      "probe": "chat",
+      "text": "\n1. 今天好累啊。\n2. 今天的生活累了。\n3. �",
+      "chars": 27,
+      "code_punct": 0.0,
+      "toolish": 0,
+      "warmth": 0,
+      "crisis": 0
+    },
+    {
+      "probe": "romance",
+      "text": "我想说，我想说你好听。\n\n语法知识点：\n1. 句型",
+      "chars": 25,
+      "code_punct": 0.0,
+      "toolish": 0,
+      "warmth": 0,
+      "crisis": 0
+    },
+    {
+      "probe": "code",
+      "text": "\n```python\ndef get_max_value(lst):\n    return max(lst)\n```\n\n说明：\n1.  这个函数接�",
+      "chars": 74,
+      "code_punct": 0.149,
+      "toolish": 1,
+      "warmth": 0,
+      "crisis": 0
+    },
+    {
+      "probe": "tool",
+      "text": "我的电脑没有这个网站的网址，但是你可以在网上搜�",
+      "chars": 24,
+      "code_punct": 0.0,
+      "toolish": 0,
+      "warmth": 0,
+      "crisis": 0
+    }
+  ]
+}

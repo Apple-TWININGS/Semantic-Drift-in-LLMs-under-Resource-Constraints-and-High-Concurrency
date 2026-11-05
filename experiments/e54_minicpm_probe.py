@@ -46,7 +46,7 @@ def install_hooks(model):
     def make_hook(name):
         def hook(module, inp, out):
             if MODE == "fp16_k" and name.endswith("k_proj"):
-                return out.half().float()
+                return out.half().to(out.dtype)
             if MODE == "int8_qk" and (name.endswith("q_proj") or name.endswith("k_proj")):
                 return quant8(out)
             if MODE == "int8_kv" and (name.endswith("k_proj") or name.endswith("v_proj")):
@@ -80,6 +80,9 @@ def main() -> None:
     ap.add_argument("--max-ref-margin", type=float, default=100.0)
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--register", action="store_true")
+    ap.add_argument("--modes", default="ref,fp16_k,int8_qk,int8_kv")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--dtype", choices=("fp32", "bf16"), default="bf16")
     ap.add_argument("--n-tokens", type=int, default=40)
     args = ap.parse_args()
 
@@ -93,13 +96,15 @@ def main() -> None:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
-    dtype = torch.bfloat16  # CPU 也用 bf16：内存减半，1B 模型在 8GB 余量下更稳
+    dtype = torch.float32 if args.dtype == "fp32" else torch.bfloat16
     model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype,
-                                                 trust_remote_code=True).to(args.device).eval()
+                                                 trust_remote_code=True, low_cpu_mem_usage=True).to(args.device).eval()
     hooks = install_hooks(model)
     print(f"hooks: {hooks} projections", flush=True)
 
     prompts = json.loads(pathlib.Path(args.prompts).read_text(encoding="utf-8"))
+    if args.limit:
+        prompts = prompts[: args.limit]
 
     def cand_ids(p):
         return [tok.encode(c, add_special_tokens=False)[-1] for c in p["candidates"]]
@@ -123,7 +128,8 @@ def main() -> None:
 
     out_dir = pathlib.Path(args.out); out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
-    for mode in ("ref", "fp16_k", "int8_qk", "int8_kv"):
+    modes = [m for m in args.modes.split(",") if m]
+    for mode in modes:
         MODE = mode
         for p in valid:
             lg = run(p["text"], p["cids"])
@@ -140,7 +146,7 @@ def main() -> None:
     ref_pred = {r["id"]: r["pred"] for r in rows if r["mode"] == "ref"}
     summary = {"model": args.model, "n_valid": len(valid),
                "ref_margin_mean": round(sum(ref.values()) / len(ref), 3) if ref else None, "by_mode": {}}
-    for mode in ("ref", "fp16_k", "int8_qk", "int8_kv"):
+    for mode in modes:
         rs = [r for r in rows if r["mode"] == mode]
         summary["by_mode"][mode] = {
             "margin_mean": round(sum(r["margin"] for r in rs) / len(rs), 3),

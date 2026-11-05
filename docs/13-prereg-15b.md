@@ -37,6 +37,19 @@ Qwen2.5-1.5B 在 e39a 的 24 题里只有 **6 题**基线答对；new30 只有 *
 2. **报置信区间**：命中率给 Wilson 95% CI，不只报点估计；
 3. **两套题分开报**（e39a 24 题 / new30 30 题），不要混算。
 
+
+## 附：外部 1B 参照的两次尝试（2026-11-06，均失败，记录备查）
+
+| 模型 | 结果 | 阻塞原因 |
+|---|---|---|
+| MiniCPM-1B-sft | 能加载（A800 fp32，156 个 hook），但**基线答对 0/24** | ① remote code 依赖 transformers 4.x（rope_scaling/tied weights/import 均需打补丁）；② 它认自己的 chat 模板，与 Qwen ChatML 渲染的 prompt 不兼容 |
+| SmolLM2-1.7B | 能加载、能前向，但 **margin 恒为 0** | 它的 BPE tokenizer 对中文候选词只切到共同末字（"蓝色/红色"→同一 token），候选 margin 不可用 |
+
+**结论**：外部 1B 参照需要"中文 tokenizer + 匹配的 chat 模板"，最接近的现成参照就是
+**Qwen2.5-1.5B**（E50 已测：ref margin 7.30/7.79、int8 改答案 0）。因此 P1–P5 的"期望基线"
+直接采用 Qwen2.5-1.5B 的数值；自训练 1.5B 权重到手后，用**它自己的 tokenizer 与 '问：…\\n答：' 模板**
+重跑 E54 即可。
+
 ## 验证流程（权重到手后，约 1.5 小时）
 
 ```bash
