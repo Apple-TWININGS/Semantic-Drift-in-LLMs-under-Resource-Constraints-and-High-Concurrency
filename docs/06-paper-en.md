@@ -33,8 +33,9 @@ central tension of the paper.
 
 **A deployable substitute, with its boundary.** Conflict sources can be detected without an oracle
 by leave-one-record-out Δmargin (Top-1 21/24, AUC 0.944), and soft gating cuts flips from 4/24 to
-1/24 — **but it needs logits**; on answer-only APIs detection degrades to 0.36, and sampling-based
-margins only partially substitute (Top-1 2/4, AUC 0.719). On precision: truncating K to fp16 changes **no answers in any condition** (E39/E50); int8 `q·k`
+1/24 — **but it needs logits**; on answer-only APIs detection degrades to 0.36 for the 2026-10 model — the 2026-11 versions answer
+so many prompts correctly that there is nothing left to detect (E55) — and sampling-based margins only
+partially substitute (Top-1 2/4, AUC 0.719). On precision: truncating K to fp16 changes **no answers in any condition** (E39/E50); int8 `q·k`
 under the three-platform simulation (per-head, 24 prompts) shifts the margin by **−0.45…−0.88** and
 changes **4–8/24** answers (E39a/c/b), while the same-patch, per-tensor 2×2 alignment (E50) gives
 −0.27/−0.37 with **5–6** changes at 0.5B and **0–1** changes from 1.5B to 14B. The int8 red line is
@@ -195,6 +196,7 @@ checkpoints, loaded with the training repo's loaders.
 | Structure | E29/E32/E34/E35 | mixture→persona; K/V dose; MoE routing drifts first |
 | Register | E36–E38 | canon density; agent framing; MBTI is a projection |
 | Precision | E39a–E39d/E40/E41 | int8 attention is the red line; fp16 harmless |
+| Version | E54/E55 | external 1B references unusable (template/tokenizer); a DeepSeek version update moves onset 1→4/never |
 | Deployment | E42/E42b/E43/E45 | eviction deletes evidence; detection needs margin |
 | Small models | E33-SFT/E44/E46 | SFT rebalances register; bench 18.3%; dims correlate with register |
 
@@ -294,7 +296,7 @@ Drift agrees within 1.07×, but fake-quant overestimates flips and underestimate
 
 ### 5.10 Hosted models
 
-All three DeepSeek variants replicate the qualitative pattern (dilution harmless, contradiction
+All three DeepSeek variants (collected 2026-10; version drift in E55/§5.25) replicate the qualitative pattern (dilution harmless, contradiction
 harmful). Restricted to the **5 common tasks**, contradiction numbers become identical (correct 0.60 /
 flip 0.40): earlier differences came from task subsets, so cross-vendor comparisons must align tasks.
 After alignment, **Kimi k2.6 flips 0.80** — twice DeepSeek. API top-logprobs floor non-chosen tokens
@@ -373,10 +375,12 @@ Leave-one-record-out, Δ = margin(without record k) − margin(all):
 | AUC | 0.944 |
 | detector + gating | flips 4/24 → 1/24 |
 
-On answer-only APIs the signal degrades: DeepSeek 4/11 [0.15, 0.65]; GLM 2/2 (n too small);
+On answer-only APIs the signal degrades, and it *moves with model versions*: DeepSeek-Chat (2026-10)
+4/11 [0.15, 0.65]; DeepSeek-Flash (2026-11) wrong on 1/12 → record hit 1/1; DeepSeek-V4-Pro (2026-11)
+0/12 wrong (nothing to detect); GLM 2/2 (n too small);
 Kimi answered all 8 sampled prompts correctly, so there was nothing to detect — and as a reasoning
 model it returns empty `content` unless `max_tokens` covers the thinking (2048 needed). Sampling-based
-margins (E45) partially recover the signal (Top-1 2/4 [0.15, 0.85], AUC 0.719) but saturate at high
+margins (E45, 2026-10 model) partially recover the signal (Top-1 2/4 [0.15, 0.85], AUC 0.719) but saturate at high
 doses.
 
 ### 5.21 The red line is int8 attention
@@ -536,8 +540,8 @@ Dose 1–6, 3 retrieval tasks, 6 samples per cell, `margin_hat = log((n_gold+0.5
 | **Kimi k2.6** | +2.20 | +2.20 | **+1.75** | **never** | **0.00** |
 | local 0.5B (E47a) | — | — | −1.7 | 4.0 | 0.5 |
 
-DeepSeek flips on the **first** contradictory record; Grok at dose 2; **Kimi and MiniMax never flip by
-dose 6**. Bigger models are **not** more robust — two hosted models collapse earlier than the 0.5B
+The **old** DeepSeek-Chat flips on the first contradictory record, but the 2026-11 Flash version only at dose 4
+and V4-Pro never (E55); Grok flips at dose 2; **Kimi and MiniMax never flip by dose 6**. Bigger models are **not** more robust — two hosted models collapse earlier than the 0.5B
 local model, consistent with E39c and E18. Caveats: 4–6 samples per cell, 3 tasks, saturation at ±2.565.
 
 **Version sensitivity (E55).** A vendor version update changes the conclusion outright: the old
@@ -604,6 +608,12 @@ more than swapping in a larger model.
   are still ongoing.
 - **Statistics**: 3–12 instances per family; threshold models are identifiable only in the retrieval
   family.
+- **API results are version-sensitive**: a vendor version update can move onset from 1 to "never" (E55).
+  Every hosted result must record the model id and collection date; the tables above label 2026-10/2026-11.
+- **External 1B references were unusable**: MiniCPM-1B's remote code is incompatible with transformers 5.x and
+  its chat template does not match our prompts (0/24 baseline-correct); SmolLM2-1.7B's BPE collapses the Chinese
+  candidate words onto the same final token (margin identically zero). Qwen2.5-1.5B serves as the 1B-class
+  reference (E54).
 - **Statistical power**: E43-API (4–12 prompts) and E45 (4 prompts × 10 samples) are *directional*,
   not effect-size estimates. Wilson 95% intervals: E43 main 21/24 = [0.69, 0.96]; E43-API 4/11 =
   [0.15, 0.65]; E45 2/4 = [0.15, 0.85]; E44 11/60 = [0.11, 0.30]; Kimi answered 8/8 correctly at dose 6 (i.e. no flips) = [0.68, 1.00]. Only the
