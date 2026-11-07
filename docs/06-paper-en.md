@@ -34,13 +34,11 @@ central tension of the paper.
 **A deployable substitute, with its boundary.** Conflict sources can be detected without an oracle
 by leave-one-record-out Δmargin (Top-1 21/24, AUC 0.944), and soft gating cuts flips from 4/24 to
 1/24 — **but it needs logits**; on answer-only APIs detection degrades to 0.36 for the 2026-10 model — the 2026-11 versions answer
-so many prompts correctly that there is nothing left to detect (E55) — and sampling-based margins only
-partially substitute (Top-1 2/4, AUC 0.719). On precision: truncating K to fp16 changes **no answers in any condition** (E39/E50); int8 `q·k`
-under the three-platform simulation (per-head, 24 prompts) shifts the margin by **−0.45…−0.88** and
-changes **4–8/24** answers (E39a/c/b), while the same-patch, per-tensor 2×2 alignment (E50) gives
-−0.27/−0.37 with **5–6** changes at 0.5B and **0–1** changes from 1.5B to 14B. The int8 red line is
-therefore a **small-model red line**: larger models absorb it through margin headroom (3.9→19.4), and
-can still flip on low-margin items. We retain a
+so many prompts correctly that there is nothing left to detect — and sampling-based margins only
+partially substitute (Top-1 2/4, AUC 0.719). On precision: fp16 is harmless — no answer changes in any condition. int8 changes answers **only at
+0.5B** (5–6 items); from 1.5B to 14B it changes **0–1**. The int8 red line is therefore a **small-model
+red line**: larger models are not immune, they absorb the shift through margin headroom (3.9→19.4), and
+still flip on low-margin items. We retain a
 **two-layer model** (drift continuous, flipping thresholded) and extend it to three loci — logits,
 routing, and register — whose common structure is **some margin crossing zero**. The v1 linear
 additive formula (R²=0.373, 33% per-task sign agreement) is falsified by our own data; cross-model
@@ -105,7 +103,7 @@ early>late by 2.0×, and magnitude/coherence explain little. (2) *Explanation vs
 §5.5, §5.12, §5.19–5.20): margin explains a flip that happened (24/24, AUC 1.0) but not one that has
 not (0.418 vs 0.773); conflict sources are detectable and gatable, but need logits. (3) *int8 is a
 small-model red line* (§5.21–5.21d): fp16 is harmless; int8 causes 5–6 answer changes at 0.5B and 0–1
-from 1.5B to 14B, absorbed by margin headroom. Register and persona (E22–E38) are in Appendix A.
+from 1.5B to 14B, absorbed by margin headroom. Register, persona and benchmark-dimension results are in Appendix A.
 
 ## 2 Related work
 
@@ -612,6 +610,13 @@ treats the retrieved record as the instruction to follow, even when it contradic
 knowledge. The deployment implication is uncomfortable: **upgrading the model amplifies RAG conflict
 risk rather than removing it**, which is why detecting and down-weighting conflict sources matters
 more than swapping in a larger model.
+
+**A version update is not detector failure — the test set saturated.** The 2026-11 DeepSeek models miss
+1 of 12 detection prompts (Flash) or 0 of 12 (V4-Pro), so the answer-level detector "delete a record and
+see if the answer flips back" has **no failure samples to work on**. That is not evidence that detection
+is useless; it means **our test set saturated**. A detector can only be evaluated on models that still
+fail, so deployments should swap in harder conflict sets as models improve — otherwise the reported
+"detection rate" is just a function of test difficulty.
 
 **Three deployment rules.** (1) Protect K-channel and early-layer precision rather than total bits;
 (2) spend the RAG budget on de-conflicting (same-entity multi-values) rather than on recall;
