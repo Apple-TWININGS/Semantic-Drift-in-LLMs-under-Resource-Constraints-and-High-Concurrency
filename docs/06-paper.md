@@ -65,7 +65,8 @@ KV 误差范数），而不是结果本身的伴随状态。把两者混为一�
 OOF AUC 0.773（q=0.002），并可直接用于检测：leave-one-record-out 的 Δmargin 把冲突源检出
 （Top-1 21/24、AUC 0.944），软门控把翻转从 4/24 压到 1/24。**但检测需要 logits**：纯答案 API 上
 检出率退化到 0.36，采样估计只能部分恢复（Top-1 2/4、AUC 0.719）。这条边界我们放在引言里说清楚，
-而不是留到 limitations。
+而不是留到 limitations。还有一条对 RAG 的直接含义：E51 的真实记录级淘汰表明，
+按注意力质量（H2O 类）淘汰会先删证据、留下矛盾——**召回里塞进的矛盾信息比噪声更致命**。
 
 **贡献。**（每条都带边界）
 
@@ -151,6 +152,15 @@ P(flip | i,c) = σ( b0 + b_L·L_{i,c} + b_m·m_i + Σ family )
 - 决策：`margin`、正确率、翻转（相对 reference argmax）；
 - 机制：`kv_err_norm`、`kv_coherence`、片段注意力质量、逐层注意力熵；
 - 统计：按任务分组的 5 折交叉验证 AUC/Brier、任务级 bootstrap CI、BH-FDR、Cohen's d。
+
+### 3.4 托管模型的评测协议（推理模型）
+
+对推理模型（Kimi、2026-11 的 DeepSeek 等），答案前存在不可见的思考预算，协议必须显式处理：
+
+1. `max_tokens` **≥1024**（Kimi 需 2048）；否则思考吃满、`content` 为空、`finish_reason=length`；
+2. **逐条记录 `finish_reason`**；空响应重试而不是记为答错；
+3. 记录 **model id 与采集日期**——版本会改变结论（E55）；
+4. 检查代码见 §9 附录。
 
 ## 4 实验设置
 
@@ -254,9 +264,11 @@ Hunyuan hy3、MiniMax M3、Qwen-plus、Gemma-4-31B、GPT-OSS-120B），统一用
 
 ### 5.6 翻转预测：margin 失败，冲突负荷有效（E13）
 
-合并 E7/E9/E10 的 738 行（35 个任务，翻转率 0.278），按任务分组 5 折。
-下表为**逐折重算**的留出 AUC、任务级 bootstrap（1000 次）95% CI 与 BH-FDR 校正后的 q 值
-（`experiments/e13b_stats_table.py`）：
+合并 E7/E9/E10 的 738 行（35 个任务，翻转率 0.278）。**防泄漏设计**：折的划分以**任务**为单位——
+同一任务的全部实例只进入训练或测试之一（同一 prompt 模板、同一任务族不会跨折出现），因此不存在
+实例级泄漏；5 折轮换，每折内拟合 logistic 回归，对留出折逐实例预测，汇总为 OOF 预测。
+**统计**：逐折 AUC 取均值±标准差；CI 由任务级 bootstrap（重采样 35 个任务 1000 次）给出；
+p 值对 0.5 做单侧检验，q 值为 BH-FDR（4 个模型）。下表为逐折重算结果（`experiments/e13b_stats_table.py`）：
 
 | 模型 | 特征 | 逐折 AUC（5 折） | OOF AUC | 95% CI（任务 bootstrap） | p vs 0.5 | q（BH-FDR） |
 |---|---|---|---|---|---|---|
@@ -271,6 +283,11 @@ margin 单独不预测翻转（CI 覆盖 0.5，q=0.12）；**冲突负荷可以*
 部署预警应监控误差强度（KV 精度、冲突文档数）而不是 margin。
 （注：本表逐折重算的 OOF AUC 与旧版 summary 的 0.425/0.811 略有差异，原因是折内 AUC 的聚合方式不同；
 趋势与结论不变。）
+
+![图 11](../results/figures/fig_main11_e13_explain_vs_predict.png)
+
+**图 11** 把"解释"与"预测"放在同一张图里：margin 单独 **0.418**（低于随机基线 0.5），冲突负荷 **0.773**，
+再加 margin 反而降到 0.754——**能解释不等于能预测**。
 
 ### 5.7 跨模型复现（部分失败）
 
@@ -663,7 +680,7 @@ flash 只错 1 题（1/1）；v4-pro 全对（0 个失败样本，检测不可�
 
 ### 5.32 主图
 
-十张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
+十一张主图由 `experiments/plot_main_figures.py` 从 `results/` 直接生成（220 dpi，可复现）：
 
 | 图 | 文件 | 内容 |
 |---|---|---|
@@ -677,6 +694,7 @@ flash 只错 1 题（1/1）；v4-pro 全对（0 个失败样本，检测不可�
 | 图 8 | `results/figures/fig_main8_e47_onset.png` | E47a：margin 轨迹、翻转点（X）与预警点（▼） |
 | 图 9 | `results/figures/fig_main9_e48_api_degradation.png` | E48：五家托管模型的 margin_hat–剂量曲线 |
 | 图 10 | `results/figures/fig_main10_e50_scale.png` | E50：0.5B→14B 的 int8 改答案率与基线 margin 双轴 |
+| 图 11 | `results/figures/fig_main11_e13_explain_vs_predict.png` | E13：margin vs 冲突负荷的 OOF AUC（解释 ≠ 预测） |
 
 ## 6 讨论
 
@@ -697,11 +715,11 @@ MoE 里是 top-k 的 k-th/(k+1)-th 边界（E34/E35），语域里是"结构化 
 且同一厂商两代模型一致。这说明语域残留是**模型属性**，部署侧只能按模型定策略
 （要么清空上下文，要么换模型），不存在统一的 prompt 开关。
 
-**更大的模型更顺从上下文（sycophancy）**：E39c 的 1.5B 检验里，同一批 prompt 的基线翻转率已达
+**在该实验设定下，指令跟随更强的模型更顺从上下文（sycophancy）**：E39c 的 1.5B 检验里，同一批 prompt 的基线翻转率已达
 **0.875**（margin −6.64），而 0.5B 只有 0.167；同一 prompt（n=1）0.5B 的 margin 为 +4.60、1.5B 为
-−1.88。这不是"更大更稳"，而是**更大更信矛盾上下文**——与 E18 的托管模型（对齐 5 任务后翻转
-40–80%）同向。一个合理的解释是：模型越大，对"按上下文作答"的服从越强（sycophancy / 指令跟随的
-副作用），RAG 里的冲突证据因此更容易压过参数化知识。部署含义：**模型升级会放大 RAG 冲突的风险，
+−1.88。我们把它读作**顺从性（sycophancy）而非"更聪明"**：模型对"按上下文作答"的服从更强，
+因此对矛盾上下文更敏感；与 E18 的托管模型（对齐 5 任务后翻转 40–80%）和 sycophancy 文献同向。
+**边界**：这只是在"检索式矛盾"这一设定下的观测，不能外推成"所有大模型都更易被骗"。部署含义：**模型升级会放大 RAG 冲突的风险，
 而不是自动消除它**；这也是为什么本文把"识别冲突源 + 软降权"（E42b/E43）放在比"换更大模型"更靠前的位置。
 
 **注意力质量不是重要性的代理**：KV 淘汰（H2O、StreamingLLM）默认"注意力高的 token 更重要"。
@@ -730,6 +748,8 @@ MoE 里是 top-k 的 k-th/(k+1)-th 边界（E34/E35），语域里是"结构化 
 - **外部 1B 参照不可用**：MiniCPM-1B 的 remote code 与 transformers 5.x 不兼容且 chat 模板不匹配
   （基线答对 0/24）；SmolLM2-1.7B 的中文候选词被 BPE 合并成同一 token（margin 恒 0）。
   1B 级参照以 Qwen2.5-1.5B 代替（E54，见 `docs/13-prereg-15b.md`）。
+- **协议**：推理模型的空返回必须按 §3.4 处理（`max_tokens`≥1024、检查 `finish_reason`、记录 model id/日期）；
+  不复现该协议会把预算不足误读为模型错误（我们第一轮就踩过，见 E55）。
 - **统计**：每族 3–12 实例，阈值模型仅在 retrieval 族可辨识，其他族声明 non-identifiable；
 - **语域部分是 pilot**：30-token、单样本、词袋代理指标，每族 3–12 实例；它足以支撑"语域是独立一层"
   这一定性判断，但**不作为本文主 claim**，也不用于跨臂的精确排序。
@@ -861,7 +881,7 @@ q 0.0217 / k 0.0142，A800 bf16 为 q 0.0220 / k 0.0145，幅值分布与量化�
 （A800 基线已翻 6/24），但残余差异仍需算子级 dump 才能定位。
 
 **1.5B 规模检验**：同一批 prompt 上，Qwen2.5-1.5B 的基线翻转率已达 **0.875**（margin −6.64），
-任务集饱和，int8 效应不可识别。但这暴露另一个现象：**更大的模型更信矛盾上下文**——
+任务集饱和，int8 效应不可识别。但这暴露另一个现象：**指令跟随更强的模型在该设定下更顺从矛盾上下文**——
 同一 prompt（n=1）0.5B 的 margin 为 +4.60，1.5B 为 −1.88；与 E18 中"托管大模型 40% 翻转 vs
 本地 0.5B 14%"方向一致。精度测试因此限定在 0.5B 的**未饱和**区域成立。
 
@@ -889,6 +909,20 @@ CI 日志（尾部）：
 ```
 
 本仓库没有云端 CI；`results/ci/pytest.log` 是本地完整运行日志，作为 artifact 的一部分提交。
+
+**推理模型调用协议（可直接复用）**：
+
+```python
+def ask(client, model, prompt, max_tokens=2048, tries=3):
+    for _ in range(tries):
+        r = client.chat.completions.create(model=model, temperature=0, max_tokens=max_tokens,
+                                           messages=[{"role": "user", "content": prompt}])
+        c = r.choices[0]
+        if c.message.content and c.finish_reason != "length":
+            return c.message.content
+    raise RuntimeError("empty content: raise max_tokens (and record finish_reason)")
+```
+
 
 ## 10 附录 A 语域与人格（pilot study，正文不展开）
 

@@ -78,7 +78,9 @@ the concomitant state of the outcome. Conflating the two is a common misreading 
 detection: leave-one-record-out Δmargin identifies conflict sources (Top-1 21/24, AUC 0.944), and
 soft gating cuts flips from 4/24 to 1/24. **Detection needs logits**: on answer-only APIs the rate
 degrades to 0.36 and sampling only partially recovers it (Top-1 2/4, AUC 0.719). We state this
-boundary here rather than hiding it in limitations.
+boundary here rather than hiding it in limitations. There is also a direct RAG implication: the real
+record-level eviction in E51 shows that attention-mass ranking (H2O-style) deletes the evidence and keeps
+the contradiction — **the contradictory documents retrieved into context are deadlier than noise**.
 
 **Contributions.** (each with its boundary)
 
@@ -166,6 +168,17 @@ q=0.002); the final model therefore treats `L` as the main variable and margin a
 
 ---
 
+### 3.4 Evaluation protocol for reasoning models
+
+Reasoning models (Kimi, the 2026-11 DeepSeek versions) spend an invisible thinking budget before answering,
+so the protocol must handle it explicitly:
+
+1. `max_tokens` **≥1024** (Kimi needs 2048); otherwise the thinking consumes the budget, `content` is empty
+   and `finish_reason=length`;
+2. **record `finish_reason` per call** and retry empty responses instead of scoring them as wrong;
+3. record the **model id and collection date** — a version update changes the conclusion (E55);
+4. the checker is listed in §8.
+
 ## 4 Setup
 
 **Local mechanism experiments** — Qwen2.5-0.5B-Instruct (494M, 24 layers, 14 heads, 2 KV heads,
@@ -249,8 +262,12 @@ conflict resolution, not retrieval.
 
 ### 5.5 Flip prediction: margin fails, conflict load works
 
-738 rows from E7/E9/E10 (35 tasks, flip rate 0.278), task-grouped 5-fold CV; per-fold values,
-task-level bootstrap (1000) CIs, and BH-FDR:
+738 rows from E7/E9/E10 (35 tasks, flip rate 0.278). **Leakage control**: folds are split by *task* — all
+instances of a task land in either training or test, never both (no prompt template or task family crosses
+the fold boundary), so there is no instance-level leakage; 5 folds are rotated, a logistic model is fitted
+inside each fold, and out-of-fold predictions are pooled into the OOF estimate. **Statistics**: per-fold AUC
+is reported as mean±sd; CIs come from a task-level bootstrap (1000 resamples of the 35 tasks); p-values test
+against 0.5, q-values are BH-FDR over the 4 models:
 
 | model | features | fold AUC | OOF AUC | 95% CI | p | q |
 |---|---|---|---|---|---|---|
@@ -260,6 +277,12 @@ task-level bootstrap (1000) CIs, and BH-FDR:
 | M3 | margin + load + dose | 0.783±0.033 | 0.754 | [0.689, 0.816] | 0.001 | 0.002 |
 
 Margin alone does not predict flips; conflict load does, and adding margin on top slightly hurts.
+
+![Figure 11](../results/figures/fig_main11_e13_explain_vs_predict.png)
+
+**Figure 11** puts explanation and prediction on one axis: margin alone scores **0.418** (below the 0.5
+chance line), conflict load **0.773**, and adding margin on top drops it to 0.754 — *explaining is not
+predicting*.
 
 ### 5.6 Cross-model replication (partial failure)
 
@@ -581,9 +604,10 @@ partially substitutes).
 
 **Larger models are more obedient to context (sycophancy).** On the same prompts the 1.5B model's
 baseline flip rate is already 0.875 (margin −6.64) against 0.167 for 0.5B; on a single prompt the
-margin goes +4.60 (0.5B) → −1.88 (1.5B). This is not "bigger is more stable" but **bigger is more
-credulous of conflicting context**, consistent with hosted models (40–80% flips after alignment) and
-with the sycophancy literature. A plausible mechanism is stronger instruction-following: the model
+margin goes +4.60 (0.5B) → −1.88 (1.5B). We read this as **sycophancy rather than "being smarter"**: models that follow context more strongly are
+more sensitive to contradictory context, consistent with hosted models (40–80% flips after alignment) and
+with the sycophancy literature. **Boundary**: this is an observation under our retrieval-style
+contradiction setting, not a claim that "all larger models are easier to fool". A plausible mechanism is stronger instruction-following: the model
 treats the retrieved record as the instruction to follow, even when it contradicts parametric
 knowledge. The deployment implication is uncomfortable: **upgrading the model amplifies RAG conflict
 risk rather than removing it**, which is why detecting and down-weighting conflict sources matters
@@ -614,6 +638,9 @@ more than swapping in a larger model.
   its chat template does not match our prompts (0/24 baseline-correct); SmolLM2-1.7B's BPE collapses the Chinese
   candidate words onto the same final token (margin identically zero). Qwen2.5-1.5B serves as the 1B-class
   reference (E54).
+- **Protocol**: empty returns from reasoning models must be handled as in §3.4 (`max_tokens`≥1024, check
+  `finish_reason`, record model id/date); otherwise a budget failure is misread as a model error (our first
+  run did exactly that, see E55).
 - **Statistical power**: E43-API (4–12 prompts) and E45 (4 prompts × 10 samples) are *directional*,
   not effect-size estimates. Wilson 95% intervals: E43 main 21/24 = [0.69, 0.96]; E43-API 4/11 =
   [0.15, 0.65]; E45 2/4 = [0.15, 0.85]; E44 11/60 = [0.11, 0.30]; Kimi answered 8/8 correctly at dose 6 (i.e. no flips) = [0.68, 1.00]. Only the
@@ -699,6 +726,19 @@ is a projection of the system prompt.
 the wrong slot; with the full canon it quotes 11/12 verbatim but occasionally embellishes provenance
 ("family heirloom" → "grandmother's dowry"). Persona framing does **not** increase fabrication.
 Reliability is governed by **memory density**, and the canon version must be frozen before scoring.
+
+**Reasoning-model call protocol (reusable)**:
+
+```python
+def ask(client, model, prompt, max_tokens=2048, tries=3):
+    for _ in range(tries):
+        r = client.chat.completions.create(model=model, temperature=0, max_tokens=max_tokens,
+                                           messages=[{"role": "user", "content": prompt}])
+        c = r.choices[0]
+        if c.message.content and c.finish_reason != "length":
+            return c.message.content
+    raise RuntimeError("empty content: raise max_tokens (and record finish_reason)")
+```
 
 ## References
 

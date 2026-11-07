@@ -379,6 +379,27 @@ def fig10_scale() -> None:
     fig.savefig(OUT / "fig_main10_e50_scale.png", bbox_inches="tight")
     plt.close(fig)
 
+def fig11_explain_predict() -> None:
+    import json as _json
+    st = _json.loads((R / "flip_prediction" / "stats_table.json").read_text(encoding="utf-8"))
+    m = st["models"]
+    names = ["M1_margin", "M2_load", "M3_full"]
+    labels = ["margin 单独", "冲突负荷 L", "margin + L + 剂量"]
+    vals = [m[n]["auc_oof"] for n in names]
+    colors = [MUTED, BLUE, ACCENT]
+    fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    bars = ax.bar(range(len(vals)), vals, color=colors, width=0.62)
+    ax.axhline(0.5, color=INK, lw=1, ls="--", label="随机基线 0.5")
+    for i, v in enumerate(vals):
+        ax.text(i, v + 0.015, f"{v:.3f}", ha="center", fontsize=9)
+    ax.set_xticks(range(len(vals))); ax.set_xticklabels(labels, fontsize=9)
+    ax.set_ylim(0, 1.0); ax.set_ylabel("OOF AUC（按任务分组 5 折）")
+    ax.set_title("E13  解释 ≠ 预测：margin 低于随机，冲突负荷可用", fontsize=10)
+    ax.legend(frameon=False, fontsize=8, loc="upper left")
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_main11_e13_explain_vs_predict.png", bbox_inches="tight")
+    plt.close(fig)
+
 if __name__ == "__main__":
     fig1_margin()
     fig2_routing()
@@ -390,5 +411,6 @@ if __name__ == "__main__":
     fig8_onset()
     fig9_api_degradation()
     fig10_scale()
+    fig11_explain_predict()
     for f in sorted(OUT.glob("fig_main*.png")):
         print(f.name, f.stat().st_size // 1024, "KB")

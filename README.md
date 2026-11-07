@@ -79,8 +79,9 @@ results/             rows.jsonl (source of truth) · summary.json · figures/ ·
 | 8 | `results/figures/fig_main8_e47_onset.png` | where degradation starts: margin trajectory, flips (X), warnings (▼) |
 | 9 | `results/figures/fig_main9_e48_api_degradation.png` | five hosted models: margin_hat vs dose |
 | 10 | `results/figures/fig_main10_e50_scale.png` | E50: int8 answer-change rate and baseline margin from 0.5B to 14B |
+| 11 | `results/figures/fig_main11_e13_explain_vs_predict.png` | E13: margin vs conflict load OOF AUC — explaining is not predicting |
 
-Regenerate all ten with `python experiments/plot_main_figures.py`.
+Regenerate all eleven with `python experiments/plot_main_figures.py`.
 
 ## Quickstart
 
@@ -103,7 +104,7 @@ python experiments/e47_onset.py            # degradation onset / warning window 
 python experiments/e49c_softmax_order.py   # reduction-order / exp bisection (GPU)
 python experiments/e50_gpu_int8.py         # int8 attention scale series (GPU)
 python experiments/e51_eviction_v2.py      # real record-level KV eviction (GPU)
-python experiments/plot_main_figures.py    # ten main figures
+python experiments/plot_main_figures.py    # eleven main figures
 ```
 
 Defaults assume `Qwen/Qwen2.5-0.5B-Instruct` locally (see `configs/models.yaml`); set
