@@ -496,6 +496,8 @@ reduction order inside the fused A800 kernel (custom CUDA) is left to a standalo
 Same patch (per-tensor symmetric int8 on q,k before softmax), same prompt sets, only
 baseline-correct prompts, on an A800:
 
+| model (Qwen2.5) | set | n | ref margin | int8_qk shift | answers changed |
+|---|---|---|---|---|---|
 | **0.5B** | e39a | 18 | 3.93 | **−0.271** | **5** |
 | 1.5B | e39a | 6 | 7.30 | −0.135 | 0 |
 | 3B | e39a | 7 | 9.02 | +0.107 | 0 |
